@@ -17,6 +17,7 @@ import shutil
 from datetime import date
 
 import markdown
+import hashlib
 from jinja2 import Environment, FileSystemLoader, pass_context
 from markupsafe import Markup
 
@@ -52,6 +53,16 @@ for d in DEMOS:
 # --------------------------------------------------------------------------
 # Blog: src/blog/<idioma>/<archivo>.md con cabecera simple
 # --------------------------------------------------------------------------
+_VERSIONS = {}
+
+
+def file_version(path):
+    if path not in _VERSIONS:
+        with open(os.path.join(ROOT, 'static', path), 'rb') as f:
+            _VERSIONS[path] = hashlib.sha256(f.read()).hexdigest()[:10]
+    return _VERSIONS[path]
+
+
 def read_posts():
     posts = {l: [] for l in LANGS}
     for lang in LANGS:
@@ -137,7 +148,12 @@ def make_env():
 
     @pass_context
     def asset(ctx, path):
-        return rel(ctx['page_path'], path)
+        # Los .js y .css llevan una marca de versión (?v=...) para que el navegador
+        # descargue siempre la copia nueva después de cada cambio.
+        out = rel(ctx['page_path'], path)
+        if path.endswith(('.js', '.css')):
+            out += '?v=' + file_version(path)
+        return out
 
     env.globals.update(t=t, url=url, asset=asset, config=CONFIG, demos=DEMOS, year=date.today().year)
     return env
