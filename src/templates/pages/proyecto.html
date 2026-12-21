@@ -56,21 +56,19 @@
     </div>
 
     <div class="config" id="configurador">
-      <div class="config__stage" data-stage>
+      <div class="preview" data-preview>
         <script type="application/json" data-demo-urls>{ {% for d in demos %}"{{ d.id }}": "{{ url('demo-' + d.id) }}"{% if not loop.last %}, {% endif %}{% endfor %} }</script>
-        <div class="config__views" role="group" aria-label="{{ t('Dispositivo', 'Device') }}">
-          <button type="button" data-view="both" aria-pressed="true">{{ t('Ambos', 'Both') }}</button>
-          <button type="button" data-view="laptop" aria-pressed="false">{{ t('Ordenador', 'Desktop') }}</button>
-          <button type="button" data-view="phone" aria-pressed="false">{{ t('Móvil', 'Mobile') }}</button>
-        </div>
-        <div class="stage3d" data-stage3d data-view="both">
-          <div class="lap">
-            <div class="lap__lid"><div class="lap__bezel"><div class="lap__screen"><iframe class="site-frame" data-frame="desktop" title="{{ t('Vista previa de tu web en ordenador', 'Desktop preview of your website') }}" loading="lazy"></iframe></div></div></div>
-            <div class="lap__base" aria-hidden="true"><div class="lap__keys"></div><div class="lap__pad"></div></div>
+        <div class="preview__bar">
+          <div class="preview__views" role="group" aria-label="{{ t('Ver como', 'View as') }}">
+            <button type="button" data-view="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{{ t('Ordenador', 'Desktop') }}</button>
+            <button type="button" data-view="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{{ t('Móvil', 'Mobile') }}</button>
           </div>
-          <div class="ph"><div class="ph__screen"><iframe class="site-frame" data-frame="mobile" title="{{ t('Vista previa de tu web en móvil', 'Mobile preview of your website') }}" loading="lazy"></iframe></div></div>
+          <span class="preview__url" data-preview-url>tunegocio.es</span>
+          <a class="preview__open" href="#" target="_blank" rel="noopener" data-preview-open>{{ t('Pantalla completa', 'Full screen') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <p class="config__hint"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ t('Navega por tu web dentro de la pantalla · arrastra fuera de ella para girar', 'Browse your site inside the screen · drag outside it to rotate') }}</p>
+        <div class="preview__stage" data-view="desktop">
+          <iframe class="preview__frame" data-frame title="{{ t('Vista previa de tu web', 'Preview of your website') }}"></iframe>
+        </div>
       </div>
 
       <div class="config__panel" data-config>

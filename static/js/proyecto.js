@@ -149,9 +149,12 @@
   const STYLE_FONT = { elegante: 'elegante', atrevido: 'fuerte', tecnico: 'moderna' };
   const DEMO_URLS = JSON.parse($('[data-demo-urls]').textContent);
   const cfg = { name: '', look: 'lumen', accent: '', mode: 'claro', font: '', sections: [] };
-  const frames = $$('.site-frame');
+  const frame = $('[data-frame]');
+  const frames = [frame];
   const panel = $('[data-config]');
-  const stage = $('[data-stage]'), s3 = $('[data-stage3d]');
+  const pstage = $('.preview__stage');
+  const openLink = $('[data-preview-open]');
+  const urlLabel = $('[data-preview-url]');
   let shownLook = null;
 
   function texts() {
@@ -179,10 +182,13 @@
   }
 
   function paint() {
+    const url = demoURL();
+    openLink.href = url;
+    const slug = (cfg.name || T('tu negocio', 'your business')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+    urlLabel.textContent = (slug || 'tunegocio') + '.es';
     if (cfg.look !== shownLook) {
       shownLook = cfg.look;
-      const src = demoURL();
-      frames.forEach(f => { f.src = src; });
+      frames.forEach(f => { f.src = url; });
     } else {
       frames.forEach(f => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* aún cargando */ } });
     }
@@ -194,27 +200,12 @@
     $$('[data-cfg-group="sections"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(cfg.sections.includes(b.dataset.v))));
   }
 
-  // Ajuste de la web al tamaño de cada pantalla y del conjunto al espacio disponible
-  function fit() {
-    frames.forEach((f) => {
-      const scr = f.parentElement;
-      const w = f.dataset.frame === 'mobile' ? 390 : 1280;
-      const s = scr.clientWidth / w;
-      f.style.width = w + 'px';
-      f.style.height = (scr.clientHeight / s) + 'px';
-      f.style.transform = `scale(${s})`;
-    });
-    const r = stage.getBoundingClientRect();
-    const view = s3.dataset.view;
-    const box = view === 'phone' ? [300, 480] : view === 'laptop' ? [800, 780] : [920, 800];
-    const sc = Math.min(1.3, (r.width - 24) / box[0], (r.height - 90) / box[1]);
-    s3.style.setProperty('--s', Math.max(0.2, sc).toFixed(3));
-  }
+  // Vista Ordenador / Móvil: la plantilla se muestra tal cual, a tamaño real
   function setView(v) {
-    s3.dataset.view = v;
-    $$('[data-view]', stage).forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
-    fit();
+    pstage.dataset.view = v;
+    $$('.preview__views [data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
   }
+  function fit() { /* la plantilla se adapta sola al ancho disponible */ }
 
   function setupPanel() {
     const secField = steps.flatMap(s => s.fields).find(f => f.id === 'secciones');
@@ -237,32 +228,9 @@
     frames.forEach(f => f.addEventListener('load', () => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* nada */ } }));
   }
 
-  // Girar los dispositivos arrastrando fuera de las pantallas
   function setupStage() {
-    let ry = -16, rx = -20, drag = false, sx = 0, sy = 0, bry = 0, brx = 0, idle = true, hover = false;
-    const apply = () => { s3.style.setProperty('--ry', ry.toFixed(2) + 'deg'); s3.style.setProperty('--rx', rx.toFixed(2) + 'deg'); };
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      drag = true; idle = false; sx = e.clientX; sy = e.clientY; bry = ry; brx = rx; stage.classList.add('is-drag'); stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener('pointermove', (e) => {
-      if (drag) { ry = clamp(bry + (e.clientX - sx) * 0.25, -55, 40); rx = clamp(brx - (e.clientY - sy) * 0.15, -40, -4); apply(); }
-    });
-    const end = () => { drag = false; stage.classList.remove('is-drag'); };
-    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-    $$('.lap__screen, .ph__screen', s3).forEach(el => { el.addEventListener('pointerenter', () => { hover = true; }); el.addEventListener('pointerleave', () => { hover = false; }); });
-    $$('button[data-view]', stage).forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); if (b.dataset.view !== 'both') { ry = -6; rx = -10; idle = false; apply(); } }));
-    const reduced = window.Noba && window.Noba.reduced();
-    if (!reduced) {
-      const t0 = performance.now();
-      const loop = (now) => { if (idle && !hover) { ry = -16 + Math.sin((now - t0) / 2600) * 8; apply(); } requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
-    }
-    apply();
-    s3.style.setProperty('--lid', '-88deg');
-    setTimeout(() => s3.style.setProperty('--lid', '0deg'), reduced ? 0 : 400);
-    new ResizeObserver(fit).observe(stage);
-    setView(stage.clientWidth < 640 ? 'phone' : 'both');
+    $$('.preview__views [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    setView(innerWidth < 700 ? 'mobile' : 'desktop');
   }
 
   /* ------------------------------------------------------------- Final */
