@@ -6,6 +6,7 @@
   <title>{% block title %}{{ t('Noba — Diseño web y apps en Burgos', 'Noba — Web design and apps in Burgos, Spain') }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t('Estudio de diseño web y desarrollo de apps en Burgos. Webs y aplicaciones a medida para autónomos y pymes, en Burgos y en remoto para toda España.', 'Web design and app development studio in Burgos, Spain. Custom websites and apps for freelancers and small businesses, locally and remotely.') }}{% endblock %}">
   <meta name="theme-color" content="#0A0A0A">
+  {% if page_id == 'home' %}<meta name="claude:search" content="Web de Noba, estudio de diseño web y apps en Burgos. Portada con logo en 3D, portátil y móvil en 3D que muestran plantillas por sector, recomendador rápido, mapa 3D de Burgos, blog y contacto. Diseño minimalista en negro y crema con detalles verdes y azules; versión en español e inglés.">{% endif %}
   {% if abs_url %}
   <link rel="canonical" href="{{ abs_url[lang] }}">
   {% for l, u in abs_url.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
