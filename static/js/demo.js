@@ -14,7 +14,16 @@
   if (params.has('preview')) {
     const root = document.documentElement, body = document.body;
     root.classList.add('is-preview');
-    root.classList.remove('is-entering');
+    // Botón fijo para volver a la propuesta en la web de Noba
+    const badge = $('.noba-badge');
+    const back = params.get('back') || '';
+    if (badge && back.startsWith('/') && !back.startsWith('//')) {
+      badge.href = back;
+      badge.classList.add('noba-badge--back');
+      badge.setAttribute('aria-label', 'Volver a Noba');
+      const txt = $('span', badge);
+      if (txt) txt.innerHTML = '<b>Tu plantilla personalizada · </b>Volver a Noba';
+    }
     const FONTS = {
       moderna: ['Manrope:wght@500;700;800', "'Manrope', sans-serif"],
       elegante: ['Cormorant+Garamond:ital,wght@0,500;0,600;1,500', "'Cormorant Garamond', serif"],
@@ -76,7 +85,7 @@
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a');
       const href = a && a.getAttribute('href');
-      if (href && !href.startsWith('#')) { e.preventDefault(); e.stopPropagation(); }
+      if (href && !href.startsWith('#') && !a.classList.contains('noba-badge')) { e.preventDefault(); e.stopPropagation(); }
     }, true);
   }
 

@@ -147,15 +147,12 @@
   // Sectores sin plantilla propia usan "Estudio", que se rellena con los textos del cliente
   const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', creativo: 'estudio', comercio: 'estudio', servicios: 'estudio', otro: 'estudio' };
   const STYLE_FONT = { elegante: 'elegante', atrevido: 'fuerte', tecnico: 'moderna' };
-  const DEMO_URLS = JSON.parse($('[data-demo-urls]').textContent);
+  const DEMOS = JSON.parse($('[data-demos]').textContent);
   const cfg = { name: '', look: 'lumen', accent: '', mode: 'claro', font: '', sections: [] };
-  const frame = $('[data-frame]');
-  const frames = [frame];
   const panel = $('[data-config]');
-  const pstage = $('.preview__stage');
-  const openLink = $('[data-preview-open]');
-  const urlLabel = $('[data-preview-url]');
-  let shownLook = null;
+  const openLinks = $$('[data-tlink-open]');
+  const STORE_KEY = 'noba-proyecto';
+  const save = () => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ answers, cfg })); } catch (e) { /* sin almacenamiento */ } };
 
   function texts() {
     const sector = answers.sector || 'otro';
@@ -175,23 +172,22 @@
   }
   const payload = () => ({ name: cfg.name, accent: cfg.accent, font: cfg.font, mode: cfg.mode, sections: cfg.sections, ...texts() });
   function demoURL() {
-    const u = new URL(DEMO_URLS[cfg.look], location.href);
+    const u = new URL(DEMOS[cfg.look].url, location.href);
+    const back = new URL(location.pathname + '?vuelta=1#configurador', location.href);
     u.searchParams.set('preview', '1');
     u.searchParams.set('cfg', JSON.stringify(payload()));
+    u.searchParams.set('back', back.pathname + back.search + back.hash);
     return u.href;
   }
 
   function paint() {
     const url = demoURL();
-    openLink.href = url;
-    const slug = (cfg.name || T('tu negocio', 'your business')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
-    urlLabel.textContent = (slug || 'tunegocio') + '.es';
-    if (cfg.look !== shownLook) {
-      shownLook = cfg.look;
-      frames.forEach(f => { f.src = url; });
-    } else {
-      frames.forEach(f => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* aún cargando */ } });
-    }
+    const D = DEMOS[cfg.look];
+    openLinks.forEach(l => { l.href = url; });
+    const img = $('[data-tlink-img]');
+    if (img.getAttribute('src') !== D.img) img.src = D.img;
+    $('[data-tlink-sector]').textContent = D.sector;
+    save();
     $('[data-cfg="name"]', panel).value = cfg.name;
     $$('[data-cfg-group="look"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cfg.look)));
     $$('[data-cfg-group="accent"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v.toLowerCase() === (cfg.accent || '').toLowerCase())));
@@ -199,13 +195,6 @@
     $$('[data-cfg-group="font"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cfg.font)));
     $$('[data-cfg-group="sections"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(cfg.sections.includes(b.dataset.v))));
   }
-
-  // Vista Ordenador / Móvil: la plantilla se muestra tal cual, a tamaño real
-  function setView(v) {
-    pstage.dataset.view = v;
-    $$('.preview__views [data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-  }
-  function fit() { /* la plantilla se adapta sola al ancho disponible */ }
 
   function setupPanel() {
     const secField = steps.flatMap(s => s.fields).find(f => f.id === 'secciones');
@@ -225,16 +214,10 @@
       paint();
     });
     $('[data-cfg="accent-custom"]', panel).addEventListener('input', (e) => { cfg.accent = e.target.value; paint(); });
-    frames.forEach(f => f.addEventListener('load', () => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* nada */ } }));
-  }
-
-  function setupStage() {
-    $$('.preview__views [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-    setView(innerWidth < 700 ? 'mobile' : 'desktop');
   }
 
   /* ------------------------------------------------------------- Final */
-  function finish() {
+  function finish(keepCfg) {
     bar.style.width = '100%';
     $$('li', rail).forEach(li => { li.classList.add('is-done'); li.classList.remove('is-current'); });
     const rec = recommend();
@@ -244,21 +227,22 @@
     $('[data-prop-title]').textContent = R.title;
     $('[data-prop-desc]').textContent = R.desc;
     $('[data-prop-list]').innerHTML = R.list.map(t => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${esc(t)}</span></li>`).join('');
-    cfg.name = name;
-    cfg.look = SECTOR_LOOK[answers.sector] || 'estudio';
-    cfg.font = STYLE_FONT[answers.estilo] || '';
-    cfg.mode = answers.modo || (LOOKS[cfg.look].dark ? 'oscuro' : 'claro');
-    cfg.accent = answers.color || '';
-    cfg.sections = (answers.secciones || []).slice();
+    if (!keepCfg) {
+      cfg.name = name;
+      cfg.look = SECTOR_LOOK[answers.sector] || 'estudio';
+      cfg.font = STYLE_FONT[answers.estilo] || '';
+      cfg.mode = answers.modo || (LOOKS[cfg.look].dark ? 'oscuro' : 'claro');
+      cfg.accent = answers.color || '';
+      cfg.sections = (answers.secciones || []).slice();
+    }
     cfg.rec = rec;
     const sec = $('#propuesta');
     const first = sec.hidden;
     sec.hidden = false;
-    shownLook = null;
-    if (first) { setupPanel(); setupStage(); if (window.Noba) window.Noba.observeReveals(sec); }
+    if (first) { setupPanel(); if (window.Noba) window.Noba.observeReveals(sec); }
     paint();
-    fit();
-    requestAnimationFrame(() => { window.Noba ? window.Noba.scrollToEl(sec) : sec.scrollIntoView(); });
+    const target = keepCfg ? $('#configurador') : sec;
+    requestAnimationFrame(() => { window.Noba ? window.Noba.scrollToEl(target) : target.scrollIntoView(); });
     dispatchEvent(new Event('resize'));
   }
 
@@ -300,5 +284,20 @@
     });
   }
 
-  renderStep();
+  // Al volver desde la plantilla, se recupera la propuesta tal y como estaba
+  let restored = false;
+  if (params.get('vuelta')) {
+    try {
+      const st = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
+      if (st && st.answers) {
+        Object.assign(answers, st.answers);
+        Object.assign(cfg, st.cfg || {});
+        step = steps.length - 1;
+        renderStep();
+        finish(true);
+        restored = true;
+      }
+    } catch (e) { /* nada */ }
+  }
+  if (!restored) renderStep();
 })();

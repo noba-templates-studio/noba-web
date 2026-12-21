@@ -99,5 +99,11 @@ canvas[data-scene] { display: block; }
 }
 
 /* Vista previa dentro del configurador */
-.is-preview .noba-badge, .is-preview .demo-legal, .is-preview .curtain { display: none !important; }
+.is-preview .demo-legal { display: none !important; }
+.noba-badge--back { padding: 12px 18px 12px 14px; font-size: 14px; }
+@media (max-width: 900px) {
+  .noba-badge.noba-badge--back span { display: inline; }
+  .noba-badge--back span b, .noba-badge--back .noba-badge__mark { display: none; }
+}
+.noba-badge--back .noba-badge__back { opacity: 1; order: -1; }
 .is-preview .d-foot { padding-bottom: 36px; }

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}{{ t('Diseña tu proyecto — Noba, diseño web en Burgos', 'Plan your project — Noba, web design in Burgos') }}{% endblock %}
-{% block description %}{{ t('Responde unas preguntas sobre tu negocio, recibe una recomendación y mira al momento cómo podría ser tu web en ordenador y móvil.', 'Answer a few questions about your business, get a recommendation and instantly see how your website could look on desktop and mobile.') }}{% endblock %}
+{% block description %}{{ t('Responde unas preguntas sobre tu negocio, recibe una recomendación y abre al momento una plantilla con tu nombre, tus textos y tu estilo.', 'Answer a few questions about your business, get a recommendation and instantly open a template with your name, copy and style.') }}{% endblock %}
 {% block head %}<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Cormorant+Garamond:wght@600&family=Unbounded:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">{% endblock %}
 {% block main %}
   <section class="phero" data-theme="dark">
@@ -56,18 +56,15 @@
     </div>
 
     <div class="config" id="configurador">
-      <div class="preview" data-preview>
-        <script type="application/json" data-demo-urls>{ {% for d in demos %}"{{ d.id }}": "{{ url('demo-' + d.id) }}"{% if not loop.last %}, {% endif %}{% endfor %} }</script>
-        <div class="preview__bar">
-          <div class="preview__views" role="group" aria-label="{{ t('Ver como', 'View as') }}">
-            <button type="button" data-view="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{{ t('Ordenador', 'Desktop') }}</button>
-            <button type="button" data-view="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{{ t('Móvil', 'Mobile') }}</button>
-          </div>
-          <span class="preview__url" data-preview-url>tunegocio.es</span>
-          <a class="preview__open" href="#" target="_blank" rel="noopener" data-preview-open>{{ t('Pantalla completa', 'Full screen') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="preview__stage" data-view="desktop">
-          <iframe class="preview__frame" data-frame title="{{ t('Vista previa de tu web', 'Preview of your website') }}"></iframe>
+      <div class="tlink" data-tlink>
+        <script type="application/json" data-demos>{ {% for d in demos %}"{{ d.id }}": {"url": "{{ url('demo-' + d.id) }}", "img": "{{ asset('assets/demos/' + d.id + '-desktop.jpg') }}", "name": "{{ d.name }}", "sector": "{{ d.sector[lang] }}"}{% if not loop.last %}, {% endif %}{% endfor %} }</script>
+        <a class="tlink__media" href="#" data-tlink-open aria-hidden="true" tabindex="-1"><img src="" alt="" data-tlink-img width="1440" height="900"></a>
+        <div class="tlink__body">
+          <p class="label">{{ t('Tu plantilla', 'Your template') }}</p>
+          <h3 class="tlink__title"><span data-tlink-sector></span></h3>
+          <p class="tlink__text">{{ t('Ábrela para verla y navegarla como una web real, con tu nombre, tus textos, tu color y tus secciones. Desde la plantilla puedes volver aquí cuando quieras.', 'Open it to see and browse it like a real website, with your name, copy, colour and sections. From the template you can come back here at any time.') }}</p>
+          <a class="btn" href="#" data-tlink-open data-magnetic><span>{{ t('Ver mi plantilla', 'See my template') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="tlink__hint">{{ t('Usa el panel para cambiar el color, la letra o las secciones antes de abrirla.', 'Use the panel to change the colour, type or sections before opening it.') }}</p>
         </div>
       </div>
 
