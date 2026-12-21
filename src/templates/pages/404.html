@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada — Noba</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{{ base }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ base }}css/styles.css">
+</head>
+<body>
+  {% include 'partials/icons.html' %}
+  <main class="notfound">
+    <div>
+      <svg class="big" viewBox="0 0 100 113" aria-hidden="true"><use href="#mark"/></svg>
+      <h1>404</h1>
+      <p>Esta página no existe, pero tu próxima web sí puede.<br><span lang="en">This page doesn't exist, but your next website can.</span></p>
+      <a class="btn" href="{{ base }}"><span>Volver al inicio · Home</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </main>
+</body>
+</html>

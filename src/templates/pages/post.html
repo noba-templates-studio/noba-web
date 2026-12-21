@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — Noba{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block main %}
+  <article class="article">
+    <header class="article__head" data-theme="dark">
+      <div class="wrap article__wrap">
+        <a class="article__back" href="{{ url('blog') }}"><svg aria-hidden="true"><use href="#back"/></svg>Blog</a>
+        <div class="post-card__meta"><span>{{ post.tag }}</span><span>{{ post.minutes }} {{ t('min de lectura', 'min read') }}</span></div>
+        <h1 class="article__title">{{ post.title }}</h1>
+        <p class="article__lead">{{ post.excerpt }}</p>
+      </div>
+    </header>
+    <div class="article__body" data-theme="light">
+      <div class="wrap article__wrap prose">{{ post.html|safe }}</div>
+      <div class="wrap article__wrap">
+        <div class="article__cta">
+          <p>{{ t('¿Quieres aplicarlo a tu negocio?', 'Want to apply this to your business?') }}</p>
+          <a class="btn btn--dark" href="{{ url('proyecto') }}" data-magnetic><span>{{ t('Diseñar mi proyecto', 'Plan my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="blog-teaser" data-theme="dark">
+    <div class="wrap">
+      <p class="label">{{ t('Sigue leyendo', 'Keep reading') }}</p>
+      {% set teaser = posts|rejectattr('key', 'equalto', post.key)|list %}
+      {% include 'partials/post_cards.html' %}
+    </div>
+  </section>
+{% endblock %}

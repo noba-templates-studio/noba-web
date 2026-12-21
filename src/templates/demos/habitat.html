@@ -1,0 +1,108 @@
+{% extends 'demos/_demo.html' %}
+{% block fonts %}<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">{% endblock %}
+{% block style %}
+.demo--habitat{--bg:#EDEBE6;--bg2:#F7F6F2;--fg:#1B1B1B;--mut:#666159;--line:#D3CFC6;--ac:#E2A400;--ac2:#1B1B1B;--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Space Grotesk',system-ui,sans-serif;--r:6px}
+.h-hero{position:relative;height:260vh}
+.h-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.h-sticky canvas{position:absolute;right:0;top:0;width:62%;height:100%}
+.h-copy{position:relative;z-index:2;padding-left:max(20px,calc((100vw - 1280px)/2));padding-top:60px}
+.h-title{font:700 clamp(52px,7.4vw,118px)/.9 var(--fd);letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.h-title mark{background:var(--ac);color:var(--fg);padding:0 .08em}
+.h-lead{font-size:19px;color:var(--mut);max-width:420px;margin:24px 0 32px}
+.h-meter{position:absolute;left:max(20px,calc((100vw - 1280px)/2));bottom:36px;right:max(20px,calc((100vw - 1280px)/2));display:flex;gap:24px;font:600 13px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.h-meter span{flex:1;padding-top:12px;border-top:2px solid var(--line);color:var(--mut);transition:color .3s,border-color .3s}
+.h-meter span.is-on{border-color:var(--fg);color:var(--fg)}
+.h-serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--fg)}
+.h-serv article{padding:28px 24px 32px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-height:300px}
+.h-serv article+article{padding-left:24px}.h-serv article:last-child{border-right:0}
+.h-serv b{font:700 56px/1 var(--fd);letter-spacing:-.04em}
+.h-serv h3{font:700 24px/1.1 var(--fd);margin:auto 0 0;text-transform:uppercase}.h-serv p{margin:0;color:var(--mut)}
+.h-ba{position:relative;aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;user-select:none;--p:50%}
+.h-ba__room{position:absolute;inset:0}
+.h-ba__before{background:linear-gradient(#b9b2a6 0 62%,#8d8273 62%);filter:saturate(.6)}
+.h-ba__before::before{content:"";position:absolute;left:10%;bottom:38%;width:30%;height:26%;background:#7a7064;border-top:8px solid #6a5f54}
+.h-ba__before::after{content:"";position:absolute;right:14%;top:14%;width:16%;height:30%;background:#cfc6b6;border:6px solid #9a8f80}
+.h-ba__after{background:linear-gradient(#F4F1EA 0 62%,#D9CBB4 62%);clip-path:inset(0 0 0 var(--p))}
+.h-ba__after::before{content:"";position:absolute;left:8%;bottom:38%;width:40%;height:24%;background:#2a2a2a;border-top:10px solid #E2A400;border-radius:2px}
+.h-ba__after::after{content:"";position:absolute;right:12%;top:10%;width:22%;height:40%;background:linear-gradient(#cfe3ee,#eaf3f7);border:8px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.h-ba__line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--fg)}
+.h-ba__knob{position:absolute;top:50%;left:var(--p);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.h-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.h-ba__tag{position:absolute;top:16px;font:700 12px/1 var(--fd);letter-spacing:.1em;text-transform:uppercase;background:var(--fg);color:var(--bg);padding:8px 12px}
+.h-quote{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;background:var(--fg);color:var(--bg);padding:56px;border-radius:var(--r)}
+.h-quote .d-kicker{color:var(--ac)}.h-quote .d-field span{color:#A9A398}.h-quote .d-field input{color:var(--bg);border-color:#3a3a3a}
+.h-quote .d-chip{border-color:#3a3a3a;color:var(--bg)}.h-quote .d-chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--fg)}
+.h-range{display:flex;align-items:center;gap:16px;margin:8px 0 20px}.h-range input{flex:1;accent-color:var(--ac)}.h-range output{font:700 28px/1 var(--fd);min-width:90px}
+.h-zone{display:flex;flex-wrap:wrap;gap:10px}.h-zone span{border:1px solid var(--line);padding:10px 16px;font-weight:600}
+@media (max-width:900px){.h-hero{height:auto}.h-sticky{position:relative;grid-template-columns:1fr;height:auto;padding:90px 0 40px}.h-sticky canvas{position:relative;width:100%;height:46svh}.h-meter{display:none}.h-serv{grid-template-columns:1fr 1fr}.h-serv article{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important;min-height:220px}.h-quote{grid-template-columns:1fr;padding:32px}}
+{% endblock %}
+{% block body %}
+<header class="d-nav">
+  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.02em"><span style="display:inline-block;width:16px;height:16px;background:var(--ac);margin-right:10px;vertical-align:-1px"></span>Hábitat</a>
+  <nav class="d-links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#presupuesto">Presupuesto</a><a href="#zona">Zona</a></nav>
+  <a class="d-btn d-btn--dark" href="#presupuesto">Pedir presupuesto</a>
+  <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="h-hero" data-pin>
+    <div class="h-sticky">
+      <div class="h-copy">
+        <p class="d-kicker">Reformas integrales · Burgos</p>
+        <h1 class="h-title">Tu casa,<br><mark>como la</mark><br>imaginas.</h1>
+        <p class="h-lead">Cocinas, baños y reformas completas con un único responsable, plazos por escrito y obra limpia.</p>
+        <a class="d-btn d-btn--dark" href="#presupuesto">Presupuesto en 24 h<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <canvas data-scene="habitat" aria-hidden="true"></canvas>
+      <div class="h-meter" aria-hidden="true"><span class="is-on">01 Cimientos</span><span>02 Estructura</span><span>03 Acabados</span><span>04 Llaves en mano</span></div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="servicios">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Servicios</p><h2 class="d-h2" style="text-transform:uppercase">Lo que reformamos.</h2></div>
+      <div class="h-serv">
+        {% for n, t, d in [('01','Cocinas','Diseño, muebles, encimeras y electrodomésticos.'),('02','Baños','Platos de ducha, alicatado y fontanería nueva.'),('03','Integrales','Toda la vivienda, con un único plan de obra.'),('04','Fachadas','Aislamiento, impermeabilización y pintura.')] %}
+        <article data-reveal><b>{{ n }}</b><h3>{{ t }}</h3><p>{{ d }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="proyectos">
+    <div class="d-wrap">
+      <div class="d-head d-head--split"><div><p class="d-kicker">Antes y después</p><h2 class="d-h2" style="text-transform:uppercase">Desliza y compara.</h2></div><p class="d-note">Cocina en el centro de Burgos · 3 semanas de obra.</p></div>
+      <div class="h-ba" data-ba>
+        <div class="h-ba__room h-ba__before"></div>
+        <div class="h-ba__room h-ba__after"></div>
+        <span class="h-ba__tag" style="left:16px">Antes</span><span class="h-ba__tag" style="right:16px;background:var(--ac);color:var(--fg)">Después</span>
+        <div class="h-ba__line"></div><div class="h-ba__knob" aria-hidden="true">⇆</div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="presupuesto">
+    <div class="d-wrap">
+      <div class="h-quote">
+        <div><p class="d-kicker">Presupuesto</p><h2 class="d-h2" style="text-transform:uppercase">Sin vueltas.</h2><p style="color:#A9A398">Cuéntanos qué quieres reformar y te llamamos en 24 horas para visitar la obra.</p></div>
+        <form class="d-form" data-demo-form>
+          <span class="d-field"><span>¿Qué quieres reformar?</span></span>
+          <div class="d-chips" data-pick-group style="margin:8px 0 20px">{% for o in ['Cocina','Baño','Vivienda completa','Fachada','Otro'] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-pick>{{ o }}</button>{% endfor %}</div>
+          <span class="d-field"><span>Superficie aproximada</span></span>
+          <div class="h-range" data-range><input type="range" min="5" max="200" value="15" aria-label="Metros cuadrados"><output>15 m²</output></div>
+          <label class="d-field"><span>Nombre y teléfono</span><input type="text" required></label>
+          <button class="d-btn d-btn--ac" type="submit" style="margin-top:12px">Quiero mi presupuesto</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="zona">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Zona de trabajo</p><h2 class="d-h2" style="text-transform:uppercase">Burgos y provincia.</h2></div>
+      <div class="h-zone">{% for z in ['Burgos capital','Aranda de Duero','Miranda de Ebro','Briviesca','Lerma','Villarcayo','Medina de Pomar','Salas de los Infantes'] %}<span>{{ z }}</span>{% endfor %}</div>
+    </div>
+  </section>
+</main>
+<footer class="d-foot"><div class="d-wrap"><span style="font-weight:700;text-transform:uppercase">Hábitat Reformas</span><span>Empresa ficticia · Plantilla de Noba</span></div></footer>
+{% endblock %}

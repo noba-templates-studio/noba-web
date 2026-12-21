@@ -1,0 +1,33 @@
+<footer class="footer" data-theme="dark">
+  <div class="wrap footer__top">
+    <div class="footer__col">
+      <p class="label">{{ t('Navegación', 'Navigation') }}</p>
+      <a href="{{ url('home', anchor='servicios') }}">{{ t('Servicios', 'Services') }}</a>
+      <a href="{{ url('plantillas') }}">{{ t('Plantillas', 'Templates') }}</a>
+      <a href="{{ url('proyecto') }}">{{ t('Tu proyecto', 'Your project') }}</a>
+      <a href="{{ url('sobre') }}">{{ t('Sobre Noba', 'About') }}</a>
+      <a href="{{ url('blog') }}">Blog</a>
+    </div>
+    <div class="footer__col">
+      <p class="label">{{ t('Contacto', 'Contact') }}</p>
+      <a href="#" data-mail><span data-mail-text></span></a>
+      <a href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" data-booking target="_blank" rel="noopener">{{ t('Reservar una llamada', 'Book a call') }}</a>
+      <span class="footer__place"><svg aria-hidden="true"><use href="#pin"/></svg>{{ t('Burgos · y en remoto', 'Burgos, Spain · and remote') }}</span>
+    </div>
+    <div class="footer__col">
+      <p class="label">Legal</p>
+      <a href="{{ url('aviso') }}">{{ t('Aviso legal', 'Legal notice') }}</a>
+      <a href="{{ url('privacidad') }}">{{ t('Privacidad', 'Privacy') }}</a>
+      <a href="{{ url('cookies') }}">Cookies</a>
+    </div>
+    <button class="totop" type="button" aria-label="{{ t('Volver arriba', 'Back to top') }}" data-magnetic><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="footer__word" aria-hidden="true">
+    <svg class="footer__mark" viewBox="0 0 100 113"><use href="#mark"/></svg><span>noba</span>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© {{ year }} Noba · {{ t('Diseño web y apps en Burgos', 'Web design and apps in Burgos') }}</span>
+    <span>{{ t('Hecho en familia, en Burgos', 'Made by family, in Burgos') }}</span>
+  </div>
+</footer>

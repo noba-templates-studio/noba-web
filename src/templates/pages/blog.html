@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Blog — Noba, diseño web y apps en Burgos', 'Blog — Noba, web design and apps in Burgos') }}{% endblock %}
+{% block description %}{{ t('Ideas y guías sencillas sobre webs, apps y presencia online para autónomos y pymes.', 'Simple ideas and guides about websites, apps and online presence for freelancers and small businesses.') }}{% endblock %}
+{% block main %}
+  <section class="phero phero--short" data-theme="dark">
+    <div class="wrap phero__grid">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span>Blog</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Ideas para', 'Ideas for') }}</span></span><span class="line"><span class="grad">{{ t('tu negocio.', 'your business.') }}</span></span></h1>
+      </div>
+      <div class="phero__side"><p class="phero__lead">{{ t('Guías claras, sin tecnicismos, para que tomes buenas decisiones sobre tu web y tus herramientas digitales.', 'Clear, jargon-free guides to help you make good decisions about your website and digital tools.') }}</p></div>
+    </div>
+  </section>
+  <section class="blog-list" data-theme="light">
+    <div class="wrap">
+      {% if posts %}
+      {% set first = posts[0] %}
+      <a class="feature-post" href="{{ url('post-' + first.key) }}" data-reveal data-cursor="{{ t('Leer', 'Read') }}">
+        <div class="post-card__art post-card__art--0 feature-post__art" aria-hidden="true"><span></span><span></span></div>
+        <div class="feature-post__copy">
+          <div class="post-card__meta"><span>{{ first.tag }}</span><span>{{ first.minutes }} min</span></div>
+          <h2>{{ first.title }}</h2>
+          <p>{{ first.excerpt }}</p>
+          <span class="link-arrow">{{ t('Leer artículo', 'Read article') }}<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </div>
+      </a>
+      {% set teaser = posts[1:] %}
+      {% include 'partials/post_cards.html' %}
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

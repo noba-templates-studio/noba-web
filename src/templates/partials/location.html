@@ -1,0 +1,17 @@
+<section class="location" id="burgos" data-theme="dark">
+  <div class="location__map">
+    <canvas class="location__gl" data-scene="map" aria-hidden="true"></canvas>
+    <p class="location__note">{{ t('Mapa ilustrativo de Burgos: el río Arlanzón, la catedral y el castillo.', 'Illustrated map of Burgos: the Arlanzón river, the cathedral and the castle.') }}</p>
+  </div>
+  <div class="wrap location__grid">
+    <div class="location__copy">
+      <p class="label">(09) {{ t('Dónde estamos', 'Where we are') }}</p>
+      <h2 class="title" data-reveal>{{ t('Desde Burgos,<br>para todas partes.', 'From Burgos,<br>to anywhere.') }}</h2>
+      <p class="location__lead" data-reveal>{{ t('Si estás en la ciudad, nos tomamos un café y lo vemos en persona. Si no, trabajamos en remoto contigo desde cualquier punto de España, con el mismo trato cercano.', "If you're in town, let's grab a coffee and talk in person. If not, we work remotely with you from anywhere in Spain, just as closely.") }}</p>
+      <ul class="location__modes" data-reveal>
+        <li><svg aria-hidden="true"><use href="#pin"/></svg><div><b>{{ t('En persona', 'In person') }}</b><span>{{ t('Burgos y alrededores', 'Burgos and surroundings') }}</span></div></li>
+        <li><svg aria-hidden="true"><use href="#globe"/></svg><div><b>{{ t('En remoto', 'Remote') }}</b><span>{{ t('Toda España, por videollamada', 'All of Spain, by video call') }}</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>

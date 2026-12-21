@@ -1,0 +1,37 @@
+[
+  {
+    "id": "nocta",
+    "name": "NOCTA",
+    "sector": {"es": "Discoteca y club", "en": "Nightclub"},
+    "line": {"es": "Eventos, entradas y reservados VIP con un club que se mueve en 3D.", "en": "Events, tickets and VIP tables with a club that moves in 3D."},
+    "bg": "#07060B", "fg": "#F4F1FF", "accent": "#B06CFF"
+  },
+  {
+    "id": "brasa",
+    "name": "Brasa & Barra",
+    "sector": {"es": "Gastrobar", "en": "Gastrobar"},
+    "line": {"es": "Carta viva, reservas de mesa y una copa en 3D que pide brindar.", "en": "A living menu, table bookings and a 3D glass that asks for a toast."},
+    "bg": "#1C1511", "fg": "#F6EBDD", "accent": "#E8893B"
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen Dental",
+    "sector": {"es": "Clínica dental", "en": "Dental clinic"},
+    "line": {"es": "Tratamientos claros, confianza y cita online en tres pasos.", "en": "Clear treatments, trust and online booking in three steps."},
+    "bg": "#F4F8FA", "fg": "#0E2230", "accent": "#2BA3B8"
+  },
+  {
+    "id": "habitat",
+    "name": "Hábitat",
+    "sector": {"es": "Reformas", "en": "Renovations"},
+    "line": {"es": "Una casa que se construye mientras bajas y presupuestos sin vueltas.", "en": "A house that builds itself as you scroll, and straightforward quotes."},
+    "bg": "#EDEBE6", "fg": "#1B1B1B", "accent": "#E2A400"
+  },
+  {
+    "id": "atelier",
+    "name": "Atelier Nº5",
+    "sector": {"es": "Estética y peluquería", "en": "Beauty salon"},
+    "line": {"es": "Servicios, equipo y reserva de cita con una forma líquida que respira.", "en": "Services, team and booking with a liquid shape that breathes."},
+    "bg": "#F3E9E2", "fg": "#2A1D1A", "accent": "#B5786A"
+  }
+]

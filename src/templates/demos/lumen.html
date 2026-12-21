@@ -1,0 +1,110 @@
+{% extends 'demos/_demo.html' %}
+{% block fonts %}<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">{% endblock %}
+{% block style %}
+.demo--lumen{--bg:#F4F8FA;--bg2:#FFFFFF;--fg:#0E2230;--mut:#557080;--line:#DCE7EC;--ac:#2BA3B8;--ac2:#1E6F8C;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,sans-serif;--r:28px}
+.l-hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:110px 0 60px;overflow:hidden}
+.l-hero::before{content:"";position:absolute;right:-10%;top:8%;width:60vw;height:60vw;max-width:820px;max-height:820px;border-radius:50%;background:radial-gradient(circle,#D7F0F4,transparent 65%)}
+.l-hero canvas{position:absolute;right:0;top:0;width:55%;height:100%}
+.l-copy{position:relative;z-index:2;padding-left:max(20px,calc((100vw - 1280px)/2))}
+.l-title{font:800 clamp(52px,7vw,112px)/.95 var(--fd);letter-spacing:-.045em;margin:0}
+.l-title span{color:var(--ac)}
+.l-lead{font-size:19px;color:var(--mut);max-width:440px;margin:24px 0 32px}
+.l-trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.l-trust div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.l-trust i{width:36px;height:36px;border-radius:50%;background:#DDF2F5;display:grid;place-items:center;color:var(--ac2);font-style:normal}
+.l-treat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.l-card{background:var(--bg2);border-radius:var(--r);padding:32px;border:1px solid var(--line);transition:transform .6s var(--e),box-shadow .6s var(--e);display:flex;flex-direction:column;gap:12px;min-height:250px}
+.l-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -20px rgba(14,34,48,.18)}
+.l-card h3{font:700 22px/1.2 var(--fd);margin:auto 0 0}.l-card p{margin:0;color:var(--mut);font-size:15px}
+.l-ic{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#E3F5F8,#C9ECF2);display:grid;place-items:center;color:var(--ac2)}
+.l-ic svg{width:26px;height:26px}
+.l-card--big{grid-row:span 2;background:var(--fg);color:#fff;border:0;justify-content:flex-end}
+.l-card--big p{color:#A8C3CF}.l-card--big .l-ic{background:rgba(255,255,255,.1);color:#7FD6E3}
+.l-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.l-steps li{list-style:none;border-top:2px solid var(--line);padding-top:24px;position:relative}
+.l-steps li::before{counter-increment:s;content:"0" counter(s);font:800 14px/1 var(--fd);color:var(--ac)}
+.l-steps li::after{content:"";position:absolute;left:0;top:-2px;height:2px;width:30%;background:var(--ac)}
+.l-steps h3{font:700 22px/1.2 var(--fd);margin:14px 0 8px}.l-steps p{margin:0;color:var(--mut)}
+.l-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.l-doc{border-radius:var(--r);overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.l-doc__pic{aspect-ratio:4/3.4;background:radial-gradient(circle at 50% 38%,#cfe7ee 0 18%,transparent 18.5%),radial-gradient(ellipse at 50% 100%,#b9dbe5 0 42%,transparent 42.5%),linear-gradient(#EAF4F7,#DDEEF3)}
+.l-doc div{padding:20px 24px}.l-doc h3{margin:0;font:700 19px/1.2 var(--fd)}.l-doc p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.l-book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.l-widget{background:var(--bg2);border-radius:var(--r);padding:32px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(14,34,48,.2)}
+.l-wstep{font:700 13px/1 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--ac2);margin:0 0 12px}
+.l-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.l-days .d-chip{flex-direction:column;height:auto;padding:12px 0;gap:2px;border-radius:16px}.l-days b{font-size:20px}
+.l-widget .d-chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (max-width:900px){.l-hero{grid-template-columns:1fr;padding-top:90px}.l-hero canvas{position:relative;width:100%;height:46svh;order:-1}.l-treat,.l-steps,.l-team,.l-book{grid-template-columns:1fr}.l-card--big{grid-row:auto}}
+{% endblock %}
+{% block body %}
+<header class="d-nav">
+  <a class="d-logo" href="#top" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px"><span style="width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--ac),#7FD6E3,var(--ac))"></span>Lumen<span style="font-weight:500;color:var(--mut)">Dental</span></a>
+  <nav class="d-links"><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#equipo">Equipo</a><a href="#cita">Cita online</a></nav>
+  <a class="d-btn d-btn--ac" href="#cita">Pedir cita</a>
+  <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="l-hero">
+    <div class="l-copy">
+      <p class="d-kicker">Clínica dental · Burgos</p>
+      <h1 class="l-title">Sonríe<br>sin <span>miedo.</span></h1>
+      <p class="l-lead">Odontología cercana y sin prisas. Te explicamos cada paso y el precio antes de empezar.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="d-btn d-btn--dark" href="#cita">Reservar primera visita<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="d-btn d-btn--line" href="#tratamientos">Tratamientos</a></div>
+      <div class="l-trust"><div><i>✓</i>Diagnóstico digital</div><div><i>✓</i>Financiación a medida</div><div><i>✓</i>Urgencias en el día</div></div>
+    </div>
+    <canvas data-scene="lumen" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="d-sec" id="tratamientos">
+    <div class="d-wrap">
+      <div class="d-head d-head--split"><div><p class="d-kicker">Tratamientos</p><h2 class="d-h2">Todo lo que tu sonrisa necesita.</h2></div><p class="d-note">Cada tratamiento empieza con un diagnóstico completo y un plan por escrito.</p></div>
+      <div class="l-treat">
+        <article class="l-card l-card--big" data-reveal><span class="l-ic"><svg viewBox="0 0 24 24"><path d="M7 4c-2 0-3.5 1.6-3.5 4 0 3 1.5 4 2 7.5.4 2.6 1 4.5 2.2 4.5 1.5 0 1.3-4.5 4.3-4.5s2.8 4.5 4.3 4.5c1.2 0 1.8-1.9 2.2-4.5.5-3.5 2-4.5 2-7.5 0-2.4-1.5-4-3.5-4-2 0-3 1-5 1s-3-1-5-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>Implantes dentales</h3><p>Recupera piezas perdidas con implantes de titanio y coronas a medida, planificados en 3D.</p></article>
+        {% for n, d in [('Ortodoncia invisible','Alineadores transparentes y cómodos que casi nadie notará.'),('Estética dental','Blanqueamiento, carillas y contornos para una sonrisa natural.'),('Odontopediatría','Primeras visitas tranquilas para que los peques no le cojan miedo.'),('Higiene y prevención','Limpiezas, revisiones y consejos para que no haga falta más.')] %}
+        <article class="l-card" data-reveal><span class="l-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12.5l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>{{ n }}</h3><p>{{ d }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="visita" style="background:var(--bg2)">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Tu primera visita</p><h2 class="d-h2">Sin sorpresas, en tres pasos.</h2></div>
+      <ol class="l-steps" style="padding:0;margin:0">
+        <li data-reveal><h3>Te escuchamos</h3><p>Nos cuentas qué te preocupa y revisamos tu historial con calma.</p></li>
+        <li data-reveal><h3>Diagnóstico digital</h3><p>Radiografía y escáner intraoral, sin moldes incómodos.</p></li>
+        <li data-reveal><h3>Plan y presupuesto</h3><p>Te damos un plan claro, por escrito, con opciones de financiación.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="d-sec" id="equipo">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Equipo</p><h2 class="d-h2">Manos expertas, trato humano.</h2></div>
+      <div class="l-team">
+        {% for n, r in [('Dra. Laura Martín','Directora · Implantología'),('Dr. Pablo Ruiz','Ortodoncia'),('Marta Gómez','Higienista dental')] %}
+        <article class="l-doc" data-reveal><div class="l-doc__pic" aria-hidden="true"></div><div><h3>{{ n }}</h3><p>{{ r }}</p></div></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="cita">
+    <div class="d-wrap l-book">
+      <div><p class="d-kicker">Cita online</p><h2 class="d-h2">Reserva en<br>un minuto.</h2><p style="color:var(--mut);max-width:380px">Elige el motivo, el día y la hora. Te confirmamos por SMS.</p><p style="margin-top:24px;font-weight:600">Avenida del Cid, 40 · Burgos<br>L–V 9:00–20:00</p></div>
+      <form class="l-widget d-form" data-demo-form>
+        <p class="l-wstep">1 · Motivo</p>
+        <div class="d-chips" data-pick-group style="margin-bottom:20px">{% for m in ['Revisión','Limpieza','Ortodoncia','Implantes','Urgencia'] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-pick>{{ m }}</button>{% endfor %}</div>
+        <p class="l-wstep">2 · Día</p>
+        <div class="l-days" data-pick-group>{% for d, n in [('Lun','12'),('Mar','13'),('Mié','14'),('Jue','15'),('Vie','16')] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if loop.index == 2 else 'false' }}" data-pick><span>{{ d }}</span><b>{{ n }}</b></button>{% endfor %}</div>
+        <p class="l-wstep">3 · Hora</p>
+        <div class="d-chips" data-pick-group style="margin-bottom:20px">{% for h in ['9:30','10:15','11:00','16:30','17:15','18:45'] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if h == '17:15' else 'false' }}" data-pick>{{ h }}</button>{% endfor %}</div>
+        <label class="d-field"><span>Nombre y móvil</span><input type="text" required></label>
+        <button class="d-btn d-btn--dark" type="submit" style="width:100%;margin-top:12px">Confirmar cita</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="d-foot"><div class="d-wrap"><span style="font-weight:800">Lumen Dental</span><span>Nº de registro sanitario: ejemplo</span></div></footer>
+{% endblock %}

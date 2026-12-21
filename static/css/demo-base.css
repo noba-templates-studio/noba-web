@@ -1,0 +1,99 @@
+/* Base común de las plantillas de sector. Cada plantilla define sus colores y letras en :root de su página. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.demo { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--fb); -webkit-font-smoothing: antialiased; overflow-x: clip; --e: cubic-bezier(.2, .8, .2, 1); }
+img, svg { display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+::selection { background: var(--ac); color: var(--bg); }
+
+.d-wrap { width: min(1280px, 100% - 40px); margin-inline: auto; }
+.d-sec { padding: clamp(90px, 11vw, 160px) 0; }
+.d-head { margin-bottom: clamp(40px, 6vw, 72px); }
+.d-head--split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.d-kicker { font: 600 13px/1 var(--fb); letter-spacing: .16em; text-transform: uppercase; color: var(--ac); margin: 0 0 18px; }
+.d-h2 { font: 700 clamp(38px, 5vw, 76px)/1 var(--fd); letter-spacing: -.03em; margin: 0; }
+.d-note { max-width: 360px; color: var(--mut); margin: 0; }
+
+/* Navegación */
+.d-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 16px max(20px, calc((100vw - 1280px) / 2)); transition: background .4s, transform .5s var(--e), box-shadow .4s; }
+.d-nav.is-scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.d-nav.is-hidden { transform: translateY(-110%); }
+.d-logo { text-decoration: none; margin-right: auto; }
+.d-links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+.d-links a { text-decoration: none; opacity: .8; transition: opacity .3s; }
+.d-links a:hover { opacity: 1; }
+.d-burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; }
+.d-burger span { width: 18px; height: 1.5px; background: currentColor; transition: transform .3s var(--e); }
+.d-nav.is-open .d-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.d-nav.is-open .d-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+/* Botones */
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--r, 999px); border: 1px solid transparent; cursor: pointer; text-decoration: none; font: 600 15px/1 var(--fb); transition: transform .4s var(--e), background .3s, color .3s, box-shadow .3s; white-space: nowrap; }
+.d-btn svg { width: 18px; height: 18px; transition: transform .4s var(--e); }
+.d-btn:hover { transform: translateY(-2px); }
+.d-btn:hover svg { transform: translateX(4px); }
+.d-btn--ac { background: var(--ac); color: var(--bg); }
+.d-btn--ac:hover { box-shadow: 0 12px 30px -10px var(--ac); }
+.d-btn--dark { background: var(--fg); color: var(--bg); }
+.d-btn--light { background: var(--bg); color: var(--fg); }
+.d-btn--line { border-color: color-mix(in srgb, var(--fg) 35%, transparent); background: transparent; }
+.d-btn--line:hover { border-color: var(--fg); }
+
+/* Chips, campos */
+.d-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 15px; transition: background .3s, color .3s, border-color .3s; }
+.d-chip:hover { border-color: var(--fg); }
+.d-chip[aria-pressed="true"], .d-chip[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.d-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.d-field > span { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--mut); }
+.d-field input, .d-field select { height: 50px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); font: 400 17px var(--fb); border-radius: 0; padding: 0; }
+.d-field input:focus { outline: none; border-bottom-color: var(--ac); }
+.d-form [type="submit"] { justify-self: start; }
+
+/* Pie y avisos */
+.d-foot { border-top: 1px solid var(--line); padding: 36px 0 110px; font-size: 14px; color: var(--mut); }
+.d-foot .d-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.d-foot span:first-child { color: var(--fg); }
+.demo-legal { position: relative; text-align: center; font-size: 12px; color: var(--mut); margin: -80px 0 0; padding: 0 20px 90px; }
+.d-toast { position: fixed; left: 50%; bottom: 96px; z-index: 90; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); padding: 14px 20px; border-radius: 14px; font-size: 15px; transition: opacity .4s, transform .5s var(--e); box-shadow: 0 20px 40px rgba(0,0,0,.25); max-width: calc(100% - 40px); text-align: center; }
+.d-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Distintivo de Noba */
+.noba-badge { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; border-radius: 999px; background: #0A0A0A; color: #FAF4ED; text-decoration: none; font: 500 13px/1.2 'Inter', system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .5s cubic-bezier(.2,.8,.2,1), padding .4s; }
+.noba-badge:hover { transform: translateY(-3px); }
+.noba-badge__mark { width: 18px; height: 20px; fill: #FAF4ED; }
+.noba-badge b { font-weight: 600; }
+.noba-badge__back { width: 16px; height: 16px; opacity: .7; }
+.noba-badge::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(90deg, #22C55E, #3B82F6); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+/* Telón de transición (igual que en la web de Noba) */
+.curtain { position: fixed; inset: 0; z-index: 200; background: #0A0A0A; display: grid; place-items: center; pointer-events: none; transform: translateY(100%); }
+.curtain__mark { width: 64px; height: 72px; fill: #FAF4ED; }
+.is-entering .curtain { transform: none; }
+.curtain.is-in { animation: curtainIn .6s cubic-bezier(.76, 0, .24, 1) forwards; pointer-events: auto; }
+.curtain.is-out { animation: curtainOut .8s cubic-bezier(.76, 0, .24, 1) forwards; }
+@keyframes curtainIn { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes curtainOut { from { transform: none; } to { transform: translateY(-100%); } }
+
+/* Revelado */
+.js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--e), transform .9s var(--e); transition-delay: var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@keyframes dmarq { to { transform: translateX(-50%); } }
+
+canvas[data-scene] { display: block; }
+
+@media (max-width: 900px) {
+  .d-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); padding: 8px 20px 20px; box-shadow: 0 20px 30px rgba(0,0,0,.12); }
+  .d-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+  .d-nav.is-open .d-links { display: flex; }
+  .d-nav > .d-btn { display: none; }
+  .d-burger { display: flex; }
+  .noba-badge span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

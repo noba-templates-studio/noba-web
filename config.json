@@ -1,0 +1,12 @@
+{
+  "siteUrl": "https://noba-templates-studio.github.io/noba-web",
+  "basePath": "/noba-web/",
+  "email": "",
+  "whatsapp": "",
+  "web3formsKey": "",
+  "bookingUrl": "",
+  "analytics": {
+    "provider": "",
+    "id": ""
+  }
+}

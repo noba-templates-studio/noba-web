@@ -1,0 +1,10 @@
+<div class="posts">
+  {% for p in teaser %}
+  <a class="post-card" href="{{ url('post-' + p.key) }}" data-reveal data-cursor="{{ t('Leer', 'Read') }}">
+    <div class="post-card__art post-card__art--{{ loop.index0 % 3 }}" aria-hidden="true"><span></span><span></span></div>
+    <div class="post-card__meta"><span>{{ p.tag }}</span><span>{{ p.minutes }} min</span></div>
+    <h3 class="post-card__title">{{ p.title }}</h3>
+    <p class="post-card__excerpt">{{ p.excerpt }}</p>
+  </a>
+  {% endfor %}
+</div>

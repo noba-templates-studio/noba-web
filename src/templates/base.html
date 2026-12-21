@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('Noba — Diseño web y apps en Burgos', 'Noba — Web design and apps in Burgos, Spain') }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t('Estudio de diseño web y desarrollo de apps en Burgos. Webs y aplicaciones a medida para autónomos y pymes, en Burgos y en remoto para toda España.', 'Web design and app development studio in Burgos, Spain. Custom websites and apps for freelancers and small businesses, locally and remotely.') }}{% endblock %}">
+  <meta name="theme-color" content="#0A0A0A">
+  {% if abs_url %}
+  <link rel="canonical" href="{{ abs_url[lang] }}">
+  {% for l, u in abs_url.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ abs_url['es'] or abs_url[lang] }}">
+  {% endif %}
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ asset('assets/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ 'es_ES' if lang == 'es' else 'en_GB' }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:image" content="{{ config.siteUrl }}/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+  {% block head %}{% endblock %}
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('noba-nav') === '1') document.documentElement.classList.add('is-entering'); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Noba","url":"{{ config.siteUrl }}/",
+   "description":"{{ t('Estudio de diseño web y desarrollo de apps para autónomos y pymes.', 'Web design and app development studio for freelancers and small businesses.') }}",
+   "address":{"@type":"PostalAddress","addressLocality":"Burgos","addressRegion":"Castilla y León","addressCountry":"ES"},
+   "areaServed":[{"@type":"City","name":"Burgos"},{"@type":"Country","name":"España"}],
+   "knowsLanguage":["es","en"],"logo":"{{ config.siteUrl }}/assets/icon-512.png"}
+  </script>
+  {% if config.analytics.provider == 'cloudflare' and config.analytics.id %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ config.analytics.id }}"}'></script>
+  {% elif config.analytics.provider == 'goatcounter' and config.analytics.id %}
+  <script data-goatcounter="https://{{ config.analytics.id }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% elif config.analytics.provider == 'umami' and config.analytics.id %}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ config.analytics.id }}"></script>
+  {% endif %}
+</head>
+<body class="page-{{ page_id }} {% block body_class %}{% endblock %}">
+  {% include 'partials/icons.html' %}
+  <a class="skip" href="#main">{{ t('Saltar al contenido', 'Skip to content') }}</a>
+
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__mark" viewBox="0 0 100 113"><use href="#mark"/></svg>
+  </div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  {% include 'partials/nav.html' %}
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  {% block footer %}{% include 'partials/footer.html' %}{% endblock %}
+
+  <script id="noba-config" type="application/json">{{ public_config|tojson }}</script>
+  <script src="{{ asset('js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Plantillas web por sector — Noba, Burgos', 'Website templates by sector — Noba, Burgos') }}{% endblock %}
+{% block description %}{{ t('Cinco plantillas web de ejemplo para discotecas, gastrobares, clínicas, reformas y estética. Ábrelas y navega como lo haría tu cliente.', 'Five example website templates for nightclubs, gastrobars, clinics, renovations and beauty salons. Open them and browse as your customers would.') }}{% endblock %}
+{% block main %}
+  <section class="phero" data-theme="dark">
+    <div class="wrap phero__grid">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span>{{ t('5 sectores, 5 personalidades', '5 sectors, 5 personalities') }}</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Plantillas', 'Templates') }}</span></span><span class="line"><span class="grad">{{ t('con carácter.', 'with character.') }}</span></span></h1>
+      </div>
+      <div class="phero__side">
+        <p class="phero__lead">{{ t('Webs completas de ejemplo, cada una con la estética de su sector y su propio elemento en 3D. Ábrelas y navega como lo haría un cliente: así podría ser la tuya.', 'Complete example websites, each with the look of its sector and its own 3D element. Open them and browse like a customer would: yours could look like this.') }}</p>
+        {% if lang == 'en' %}<p class="phero__note">The templates are demo sites for Spanish businesses, so their content is in Spanish.</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="tpls tpls--page" data-theme="light">
+    <div class="wrap">
+      {% include 'partials/tpl_grid.html' %}
+      <div class="tpls__how">
+        <div data-reveal><span class="tpls__k">01</span><h3>{{ t('Tu marca', 'Your brand') }}</h3><p>{{ t('Colores, tipografía y logo se adaptan a tu negocio.', 'Colours, type and logo are adapted to your business.') }}</p></div>
+        <div data-reveal><span class="tpls__k">02</span><h3>{{ t('Tu contenido', 'Your content') }}</h3><p>{{ t('Textos, fotos, servicios y secciones a tu medida.', 'Copy, photos, services and sections made for you.') }}</p></div>
+        <div data-reveal><span class="tpls__k">03</span><h3>{{ t('Tu ritmo', 'Your pace') }}</h3><p>{{ t('Empieza con lo esencial y añade funciones cuando las necesites.', 'Start with the essentials and add features when you need them.') }}</p></div>
+      </div>
+      <div class="cta-band" data-reveal>
+        <h2>{{ t('¿Ninguna encaja del todo?', 'None quite fits?') }}</h2>
+        <p>{{ t('Diseñamos la tuya desde cero. Cuéntanos tu negocio y mira una vista previa al momento.', 'We design yours from scratch. Tell us about your business and see a preview instantly.') }}</p>
+        <a class="btn btn--dark" href="{{ url('proyecto') }}" data-magnetic><span>{{ t('Diseñar mi proyecto', 'Plan my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

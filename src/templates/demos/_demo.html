@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ demo.name }} — {{ t('Plantilla de ejemplo de Noba', 'Noba example template') }}</title>
+  <meta name="description" content="{{ demo.line['es'] }} Plantilla de ejemplo diseñada por Noba, Burgos.">
+  <meta name="theme-color" content="{{ demo.bg }}">
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% block fonts %}{% endblock %}
+  <link rel="stylesheet" href="{{ asset('css/demo-base.css') }}">
+  <style>{% block style %}{% endblock %}</style>
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('noba-nav') === '1') document.documentElement.classList.add('is-entering'); } catch (e) {}
+  </script>
+</head>
+<body class="demo demo--{{ demo.id }}">
+  {% include 'partials/icons.html' %}
+  <div class="curtain" aria-hidden="true"><svg class="curtain__mark" viewBox="0 0 100 113"><use href="#mark"/></svg></div>
+  <a class="noba-badge" href="{{ url('plantillas') }}" aria-label="Plantilla de ejemplo de Noba. Volver a las plantillas">
+    <svg class="noba-badge__mark" viewBox="0 0 100 113" aria-hidden="true"><use href="#mark"/></svg>
+    <span><b>Plantilla de ejemplo</b> · diseñada por Noba</span>
+    <svg class="noba-badge__back" aria-hidden="true"><use href="#back"/></svg>
+  </a>
+  {% block body %}{% endblock %}
+  <p class="demo-legal">Negocio ficticio. Nombres, precios y datos son de ejemplo. · <a href="{{ url('home') }}">Noba — diseño web en Burgos</a></p>
+  <script id="noba-config" type="application/json">{{ public_config|tojson }}</script>
+  <script src="{{ asset('js/main.js') }}" defer></script>
+  <script src="{{ asset('js/demo.js') }}" defer></script>
+  <script type="module" src="{{ asset('js/3d/demo.js') }}"></script>
+</body>
+</html>

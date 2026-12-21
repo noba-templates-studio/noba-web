@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Diseña tu proyecto — Noba, diseño web en Burgos', 'Plan your project — Noba, web design in Burgos') }}{% endblock %}
+{% block description %}{{ t('Responde unas preguntas sobre tu negocio, recibe una recomendación y mira al momento cómo podría ser tu web en ordenador y móvil.', 'Answer a few questions about your business, get a recommendation and instantly see how your website could look on desktop and mobile.') }}{% endblock %}
+{% block head %}<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Cormorant+Garamond:wght@600&family=Unbounded:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">{% endblock %}
+{% block main %}
+  <section class="phero" data-theme="dark">
+    <div class="wrap phero__grid">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span>{{ t('Unos 4 minutos', 'About 4 minutes') }}</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Diseña tu', 'Plan your') }}</span></span><span class="line"><span class="grad">{{ t('proyecto.', 'project.') }}</span></span></h1>
+      </div>
+      <div class="phero__side">
+        <p class="phero__lead">{{ t('Las mismas preguntas que te haríamos en la primera reunión. Al terminar verás nuestra recomendación y una vista previa de tu web que podrás ajustar a tu gusto.', "The same questions we'd ask in a first meeting. At the end you'll see our recommendation and a preview of your website you can fine-tune.") }}</p>
+        <ul class="phero__steps">
+          <li><b>1</b>{{ t('Cuéntanos tu negocio', 'Tell us about your business') }}</li>
+          <li><b>2</b>{{ t('Recibe una recomendación', 'Get a recommendation') }}</li>
+          <li><b>3</b>{{ t('Mira y ajusta tu web en vivo', 'See and adjust your site live') }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wizard" data-theme="light" id="cuestionario">
+    <div class="wrap">
+      <div class="wizard__box" data-wizard>
+        <script type="application/json" data-wizard-data>{{ data.proyecto[lang]|tojson }}</script>
+        <script type="application/json" data-wizard-results>{{ data.quiz[lang].results|tojson }}</script>
+        <aside class="wizard__rail" aria-hidden="true"><ol data-wizard-rail></ol></aside>
+        <div class="wizard__main">
+          <div class="wizard__top"><span data-wizard-count></span><div class="wizard__progress"><span></span></div></div>
+          <form class="wizard__form" data-wizard-form novalidate></form>
+          <p class="wizard__error" role="alert" data-wizard-error></p>
+          <div class="wizard__nav">
+            <button type="button" class="btn btn--line" data-wizard-back hidden><svg aria-hidden="true"><use href="#back"/></svg><span>{{ t('Atrás', 'Back') }}</span></button>
+            <button type="button" class="btn btn--dark" data-wizard-next data-magnetic><span>{{ t('Siguiente', 'Next') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proposal" id="propuesta" data-theme="dark" hidden>
+    <div class="wrap">
+      <div class="proposal__head">
+        <p class="label">{{ t('Tu propuesta', 'Your proposal') }}</p>
+        <h2 class="title"><span data-prop-hello></span></h2>
+        <div class="proposal__rec">
+          <div>
+            <p class="proposal__kicker">{{ t('Te recomendamos', 'We recommend') }}</p>
+            <h3 data-prop-title></h3>
+            <p data-prop-desc></p>
+          </div>
+          <ul data-prop-list></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="config" id="configurador">
+      <div class="config__stage" data-stage>
+        <div class="stage3d" data-stage3d>
+          <div class="lap" aria-hidden="true">
+            <div class="lap__lid"><div class="lap__bezel"><div class="lap__screen"><div class="site-frame" data-frame="desktop"></div></div></div></div>
+            <div class="lap__base"><div class="lap__keys"></div><div class="lap__pad"></div></div>
+          </div>
+          <div class="ph" aria-hidden="true"><div class="ph__screen"><div class="site-frame" data-frame="mobile"></div></div></div>
+        </div>
+        <p class="config__hint"><svg aria-hidden="true"><use href="#arrow"/></svg>{{ t('Arrastra para girar los dispositivos', 'Drag to rotate the devices') }}</p>
+      </div>
+
+      <div class="config__panel" data-config>
+        <p class="label">{{ t('Configurador en vivo', 'Live configurator') }}</p>
+        <div class="cfg">
+          <label class="cfg__label" for="cfg-name">{{ t('Nombre', 'Name') }}</label>
+          <input class="cfg__input" id="cfg-name" type="text" data-cfg="name" autocomplete="off">
+        </div>
+        <div class="cfg">
+          <span class="cfg__label">{{ t('Ambiente', 'Look') }}</span>
+          <div class="cfg__chips" data-cfg-group="look">
+            {% for v, l in [('nocta', t('Nocturno', 'Night')), ('brasa', t('Cálido', 'Warm')), ('lumen', t('Limpio', 'Clean')), ('habitat', t('Industrial', 'Industrial')), ('atelier', t('Elegante', 'Elegant')), ('noba', 'Noba')] %}
+            <button type="button" class="chip chip--sm" aria-pressed="false" data-v="{{ v }}">{{ l }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="cfg">
+          <span class="cfg__label">{{ t('Color', 'Colour') }}</span>
+          <div class="cfg__swatches" data-cfg-group="accent">
+            {% for c in ['#2563EB', '#16A34A', '#E8893B', '#B06CFF', '#2BA3B8', '#B5786A', '#E2A400', '#E11D48'] %}
+            <button type="button" class="swatch" style="--c: {{ c }}" aria-pressed="false" data-v="{{ c }}" aria-label="{{ t('Color', 'Colour') }} {{ c }}"></button>
+            {% endfor %}
+            <label class="swatch swatch--custom" aria-label="{{ t('Otro color', 'Other colour') }}"><input type="color" data-cfg="accent-custom" value="#22C55E"></label>
+          </div>
+        </div>
+        <div class="cfg cfg--row">
+          <div>
+            <span class="cfg__label">{{ t('Fondo', 'Background') }}</span>
+            <div class="cfg__seg" data-cfg-group="mode"><button type="button" aria-pressed="false" data-v="claro">{{ t('Claro', 'Light') }}</button><button type="button" aria-pressed="false" data-v="oscuro">{{ t('Oscuro', 'Dark') }}</button></div>
+          </div>
+          <div>
+            <span class="cfg__label">{{ t('Letra', 'Type') }}</span>
+            <div class="cfg__seg" data-cfg-group="font"><button type="button" aria-pressed="false" data-v="moderna">{{ t('Moderna', 'Modern') }}</button><button type="button" aria-pressed="false" data-v="elegante">{{ t('Elegante', 'Elegant') }}</button><button type="button" aria-pressed="false" data-v="fuerte">{{ t('Fuerte', 'Strong') }}</button></div>
+          </div>
+        </div>
+        <div class="cfg">
+          <span class="cfg__label">{{ t('Secciones', 'Sections') }}</span>
+          <div class="cfg__chips" data-cfg-group="sections" data-multi></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap send">
+      <div class="send__copy">
+        <h2 class="title">{{ t('¿Te gusta?<br>Hagámosla real.', 'Like it?<br>Let’s make it real.') }}</h2>
+        <p>{{ t('Envíanos tu proyecto con esta configuración y te respondemos en menos de 48 horas con los siguientes pasos. Sin compromiso.', "Send us your project with this setup and we'll reply within 48 hours with next steps. No commitment.") }}</p>
+        <a class="booking" href="#" data-booking target="_blank" rel="noopener" data-magnetic>
+          <svg aria-hidden="true"><use href="#calendar"/></svg>
+          <span><b>{{ t('Prefiero hablarlo: reservar llamada', "I'd rather talk: book a call") }}</b><small>{{ t('Elige día y hora', 'Pick a day and time') }}</small></span>
+          <svg class="booking__go" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <form class="form" data-form="proyecto" novalidate>
+        <div class="form__row">
+          <div class="field"><input id="p-name" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="p-name">{{ t('Tu nombre', 'Your name') }}</label></div>
+          <div class="field"><input id="p-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="p-mail">Email</label></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><input id="p-tel" name="telefono" type="tel" placeholder=" " autocomplete="tel"><label for="p-tel">{{ t('Teléfono (opcional)', 'Phone (optional)') }}</label></div>
+          <div class="field field--select"><select id="p-pref" name="preferencia"><option>{{ t('Llamada', 'Phone call') }}</option><option>Email</option><option>WhatsApp</option><option>{{ t('En persona en Burgos', 'In person in Burgos') }}</option><option>{{ t('Videollamada', 'Video call') }}</option></select><label for="p-pref">{{ t('¿Cómo prefieres que te contactemos?', 'How should we contact you?') }}</label></div>
+        </div>
+        <div class="field"><textarea id="p-msg" name="comentarios" rows="3" placeholder=" "></textarea><label for="p-msg">{{ t('¿Algo más que debamos saber?', 'Anything else we should know?') }}</label></div>
+        <label class="consent"><input type="checkbox" name="privacidad" required><span>{{ t('He leído y acepto la', 'I have read and accept the') }} <a href="{{ url('privacidad') }}">{{ t('política de privacidad', 'privacy policy') }}</a>.</span></label>
+        <div class="form__foot">
+          <button class="btn" type="submit" data-magnetic><span>{{ t('Enviar mi proyecto', 'Send my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ asset('js/proyecto.js') }}" defer></script>
+{% endblock %}

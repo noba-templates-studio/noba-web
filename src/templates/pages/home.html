@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% block body_class %}has-loader{% endblock %}
+{% block main %}
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark"><svg viewBox="0 0 100 113"><path class="loader__big" d="M0 0H100V96H88A88 86 0 0 1 0 10Z"/><path class="loader__small" d="M0 75A41 38 0 0 1 41 113H0Z"/></svg></div>
+    <div class="loader__meta"><span>noba</span><span><b data-count>0</b>%</span></div>
+  </div>
+
+  <!-- PORTADA -->
+  <section class="hero" id="inicio" data-theme="dark">
+    <canvas class="hero__gl" data-scene="hero" aria-hidden="true"></canvas>
+    <div class="hero__grid wrap">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow"><span class="pulse"></span>{{ t('Estudio digital en Burgos · Apps y webs a medida', 'Digital studio in Burgos · Custom apps and websites') }}</p>
+        <h1 class="hero__title">
+          <span class="line"><span>{{ t('Apps y webs', 'Websites and apps') }}</span></span>
+          <span class="line"><span>{{ t('que hacen que', 'that make') }}</span></span>
+          <span class="line"><span>{{ t('tu negocio', 'your business') }}</span></span>
+          <span class="line"><span><span class="rotator" aria-hidden="true">
+            {% if lang == 'es' %}<span class="rotator__word is-active">crezca.</span><span class="rotator__word">brille.</span><span class="rotator__word">venda más.</span><span class="rotator__word">ahorre tiempo.</span>
+            {% else %}<span class="rotator__word is-active">grow.</span><span class="rotator__word">shine.</span><span class="rotator__word">sell more.</span><span class="rotator__word">save time.</span>{% endif %}
+          </span><span class="sr-only">{{ t('crezca.', 'grow.') }}</span></span></span>
+        </h1>
+        <p class="hero__lead">{{ t('Diseñamos y programamos webs y aplicaciones para Android e iPhone para autónomos y pymes. Desde Burgos, para toda España.', 'We design and build websites and Android and iPhone apps for freelancers and small businesses. From Burgos, for anywhere in Spain.') }}</p>
+        <div class="hero__actions">
+          <a class="btn" href="{{ url('proyecto') }}" data-magnetic><span>{{ t('Diseña tu proyecto', 'Plan your project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn--ghost" href="{{ url('plantillas') }}" data-magnetic><span>{{ t('Ver plantillas', 'See templates') }}</span></a>
+        </div>
+      </div>
+      <div class="hero__slot" aria-hidden="true"><svg class="hero__fallback" viewBox="0 0 100 113"><use href="#mark"/></svg></div>
+    </div>
+    <div class="hero__foot wrap">
+      <span class="scroll-hint"><span class="scroll-hint__line"></span>{{ t('Desliza', 'Scroll') }}</span>
+      <span class="hero__clock">Burgos · <time data-clock>--:--</time></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {% for i in range(2) %}
+      <span>{{ t('Apps a medida', 'Custom apps') }}</span><i class="dot dot--g"></i><span>{{ t('Páginas web', 'Websites') }}</span><i class="dot dot--b"></i><span>Android + iPhone</span><i class="dot dot--g"></i><span>{{ t('Tiendas online', 'Online shops') }}</span><i class="dot dot--b"></i><span>{{ t('Mantenimiento', 'Maintenance') }}</span><i class="dot dot--g"></i>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ESTUDIO -->
+  <section class="manifesto" id="estudio" data-theme="dark">
+    <div class="wrap">
+      <p class="label">(01) {{ t('Estudio', 'Studio') }}</p>
+      <p class="manifesto__text" data-words data-keys="{{ t('detalles.|sencillas,|rápidas|bonitas,', 'detail.|simple,|fast|beautiful') }}">{{ t('Somos Noba, un estudio pequeño y obsesionado con los detalles. Convertimos el papeleo, las llamadas y las hojas de cálculo de tu negocio en herramientas digitales sencillas, rápidas y bonitas, para que dediques tu tiempo a lo que de verdad sabes hacer.', "We are Noba, a small studio obsessed with detail. We turn your business's paperwork, phone calls and spreadsheets into simple, fast and beautiful digital tools, so you can spend your time on what you do best.") }}</p>
+      <ul class="facts">
+        <li data-reveal><span class="facts__k">{{ t('Un desarrollo', 'One build') }}</span><span class="facts__v">{{ t('Tu app en Android y en iPhone con el mismo código.', 'Your app on Android and iPhone from the same code.') }}</span></li>
+        <li data-reveal><span class="facts__k">{{ t('Trato directo', 'Direct contact') }}</span><span class="facts__v">{{ t('Hablas siempre con quien diseña y programa.', 'You always talk to the people who design and build.') }}</span></li>
+        <li data-reveal><span class="facts__k">{{ t('Cerca de ti', 'Close to you') }}</span><span class="facts__v">{{ t('En persona en Burgos o por videollamada desde cualquier sitio.', 'In person in Burgos or by video call from anywhere.') }}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios" data-theme="light">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">(02) {{ t('Servicios', 'Services') }}</p>
+        <h2 class="title" data-reveal>{{ t('Lo que hacemos.', 'What we do.') }}</h2>
+      </div>
+      <ol class="svc-list">
+        <li class="svc" data-preview="app" data-reveal><span class="svc__n">01</span><h3 class="svc__t">{{ t('Apps a medida', 'Custom apps') }}</h3><p class="svc__d">{{ t('Presupuestos, facturas, inventario, clientes, citas… la herramienta exacta que tu oficio necesita, en Android e iPhone.', 'Quotes, invoices, stock, clients, appointments… the exact tool your trade needs, on Android and iPhone.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="web" data-reveal><span class="svc__n">02</span><h3 class="svc__t">{{ t('Páginas web', 'Websites') }}</h3><p class="svc__d">{{ t('Webs rápidas, impecables en el móvil y preparadas para Google, con formulario, WhatsApp y mapa para que te encuentren.', 'Fast websites, flawless on mobile and ready for Google, with a contact form, WhatsApp and a map so people find you.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="shop" data-reveal><span class="svc__n">03</span><h3 class="svc__t">{{ t('Tiendas online', 'Online shops') }}</h3><p class="svc__d">{{ t('Catálogo, pagos con tarjeta y envíos. Vende las 24 horas sin depender de marketplaces.', 'Catalogue, card payments and shipping. Sell around the clock without depending on marketplaces.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="care" data-reveal><span class="svc__n">04</span><h3 class="svc__t">{{ t('Mantenimiento', 'Maintenance') }}</h3><p class="svc__d">{{ t('Actualizaciones, copias de seguridad y pequeños cambios cada mes. Tú trabajas; nosotros lo mantenemos al día.', 'Updates, backups and small changes every month. You work; we keep everything up to date.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+      </ol>
+    </div>
+    <div class="svc-preview" aria-hidden="true">
+      <div class="pv pv--app"><div class="pv-phone"><i></i><b></b><b></b><b class="s"></b><b></b></div></div>
+      <div class="pv pv--web"><div class="pv-browser"><em><i></i><i></i><i></i></em><b class="h"></b><b></b><b class="s"></b><span><u></u><u></u><u></u></span></div></div>
+      <div class="pv pv--shop"><div class="pv-shop"><u></u><u></u><u></u><u></u><b></b></div></div>
+      <div class="pv pv--care"><div class="pv-care"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><path d="M50 26v24l16 10"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- DISPOSITIVOS 3D -->
+  <section class="devices" id="pantallas" data-theme="dark">
+    <div class="devices__sticky">
+      <canvas class="devices__gl" data-scene="devices" aria-hidden="true"></canvas>
+      <div class="wrap devices__grid">
+        <div class="devices__copy">
+          <p class="label">(03) {{ t('En todas las pantallas', 'On every screen') }}</p>
+          <h2 class="title">{{ t('Así se vería tu web.', 'This is how your site could look.') }}</h2>
+          <p class="devices__lead">{{ t('Cada negocio tiene su carácter. Estas son cinco plantillas de sector, pensadas para el ordenador y el móvil a la vez.', 'Every business has its own character. Here are five sector templates, designed for desktop and mobile at once.') }}</p>
+          <ol class="devices__list">
+            {% for d in demos %}
+            <li data-i="{{ loop.index0 }}" {% if loop.first %}class="is-active"{% endif %}>
+              <a href="{{ url('demo-' + d.id) }}" data-cursor="{{ t('Ver', 'View') }}"><span class="devices__n">0{{ loop.index }}</span><span class="devices__name">{{ d.name }}</span><span class="devices__sector">{{ d.sector[lang] }}</span></a>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+      <div class="wrap"><div class="devices__bar"><span></span></div></div>
+    </div>
+  </section>
+
+  <!-- PLANTILLAS -->
+  <section class="tpls" id="plantillas" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(04) {{ t('Plantillas', 'Templates') }}</p>
+          <h2 class="title" data-reveal>{{ t('Una web para cada sector.', 'A website for every sector.') }}</h2>
+        </div>
+        <a class="link-arrow" href="{{ url('plantillas') }}">{{ t('Ver todas', 'See all') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      {% include 'partials/tpl_grid.html' %}
+    </div>
+  </section>
+
+  <!-- RECOMENDADOR RÁPIDO -->
+  <section class="finder" id="encuentra" data-theme="dark">
+    <div class="wrap finder__grid">
+      <div class="finder__intro">
+        <p class="label">(05) {{ t('En un minuto', 'In one minute') }}</p>
+        <h2 class="title" data-reveal>{{ t('¿Qué necesita tu negocio?', 'What does your business need?') }}</h2>
+        <p class="finder__lead">{{ t('Seis preguntas rápidas y te decimos qué te conviene. Sin registrarte y sin compromiso.', "Six quick questions and we'll tell you what suits you. No sign-up, no commitment.") }}</p>
+      </div>
+      <div class="finder__box" data-finder>
+        <script type="application/json" data-finder-data>{{ data.quiz[lang]|tojson }}</script>
+        <div class="finder__progress"><span></span></div>
+        <div class="finder__stage" aria-live="polite"></div>
+        <div class="finder__nav">
+          <button type="button" class="finder__back" data-finder-back hidden><svg aria-hidden="true"><use href="#back"/></svg>{{ t('Atrás', 'Back') }}</button>
+          <span class="finder__count" data-finder-count></span>
+        </div>
+        <template data-finder-result>
+          <div class="finder__result">
+            <p class="label">{{ t('Nuestra recomendación', 'Our recommendation') }}</p>
+            <h3 class="finder__rec" data-rec-title></h3>
+            <p class="finder__desc" data-rec-desc></p>
+            <ul class="finder__incl" data-rec-list></ul>
+            <div class="finder__actions">
+              <a class="btn" href="{{ url('proyecto') }}" data-rec-link data-magnetic><span>{{ t('Diseñar mi proyecto', 'Plan my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button type="button" class="btn btn--ghost" data-finder-restart><span>{{ t('Repetir', 'Start again') }}</span></button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="process" id="proceso" data-theme="light">
+    <div class="process__sticky">
+      <div class="wrap process__head">
+        <p class="label">(06) {{ t('Proceso', 'Process') }}</p>
+        <h2 class="title">{{ t('Así trabajamos.', 'How we work.') }}</h2>
+      </div>
+      <div class="process__track">
+        <article class="step"><span class="step__n">01</span><h3>{{ t('Escuchamos', 'We listen') }}</h3><p>{{ t('Un café en Burgos o una videollamada. Nos cuentas cómo trabajas hoy y qué te quita tiempo.', 'A coffee in Burgos or a video call. You tell us how you work today and what wastes your time.') }}</p><span class="step__tag">{{ t('Gratis y sin compromiso', 'Free, no commitment') }}</span></article>
+        <article class="step"><span class="step__n">02</span><h3>{{ t('Diseñamos', 'We design') }}</h3><p>{{ t('Te enseñamos las pantallas tal y como serán antes de escribir una sola línea de código.', 'We show you the screens exactly as they will be before writing a single line of code.') }}</p><span class="step__tag">{{ t('Lo ves antes de construirlo', 'You see it before we build it') }}</span></article>
+        <article class="step"><span class="step__n">03</span><h3>{{ t('Construimos', 'We build') }}</h3><p>{{ t('Programamos por fases y pruebas versiones reales en tu propio móvil o navegador.', 'We build in stages and you test real versions on your own phone or browser.') }}</p><span class="step__tag">{{ t('Pruebas en tu móvil', 'Tested on your phone') }}</span></article>
+        <article class="step"><span class="step__n">04</span><h3>{{ t('Lanzamos y cuidamos', 'We launch and care') }}</h3><p>{{ t('Publicamos, te enseñamos a usarlo y seguimos a tu lado con el mantenimiento.', 'We launch, show you how to use it and stay by your side with maintenance.') }}</p><span class="step__tag">{{ t('Soporte continuo', 'Ongoing support') }}</span></article>
+        <div class="step step--end">
+          <svg viewBox="0 0 100 113" aria-hidden="true"><use href="#mark"/></svg>
+          <a class="btn btn--dark" href="{{ url('proyecto') }}" data-magnetic><span>{{ t('Empezamos', "Let's start") }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap"><div class="process__bar"><span></span></div></div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="results" data-theme="dark">
+    <div class="wrap results__grid">
+      <div>
+        <p class="label">(07) {{ t('Resultados reales', 'Real results') }}</p>
+        <h2 class="results__title" data-reveal>{{ t('Nuestro primer proyecto ya trabaja cada día en las obras.', 'Our first project is already at work on site every day.') }}</h2>
+      </div>
+      <article class="result" data-reveal>
+        <div class="result__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h3>NobaVolt <span>· {{ t('App de gestión', 'Management app') }}</span></h3>
+          <p>{{ t('Para Santa Olalla Montajes Eléctricos: presupuestos y facturas en PDF con su marca, inventario con avisos de stock y clientes. En Android y iPhone.', 'For Santa Olalla Montajes Eléctricos: quotes and invoices as branded PDFs, stock with low-level alerts and a client list. On Android and iPhone.') }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SOBRE NOBA (avance) -->
+  <section class="about-teaser" data-theme="light">
+    <div class="wrap about-teaser__grid">
+      <div class="about-teaser__art" aria-hidden="true">
+        <span class="cous cous--1"></span><span class="cous cous--2"></span><span class="cous cous--3"></span>
+      </div>
+      <div>
+        <p class="label">(08) {{ t('Sobre Noba', 'About Noba') }}</p>
+        <h2 class="title" data-reveal>{{ t('Tres primos.<br>Una misma idea.', 'Three cousins.<br>One shared idea.') }}</h2>
+        <p class="about-teaser__lead" data-reveal>{{ t('Somos una empresa pequeña, nacida en familia y con muchas aspiraciones: que cualquier negocio tenga la web y las herramientas que se merece.', 'We are a small company, born in the family and full of ambition: every business deserves the website and tools it needs.') }}</p>
+        <a class="link-arrow" href="{{ url('sobre') }}">{{ t('Conócenos', 'Meet us') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  {% include 'partials/location.html' %}
+
+  <!-- BLOG -->
+  <section class="blog-teaser" data-theme="dark">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(10) Blog</p>
+          <h2 class="title" data-reveal>{{ t('Ideas para tu negocio.', 'Ideas for your business.') }}</h2>
+        </div>
+        <a class="link-arrow" href="{{ url('blog') }}">{{ t('Todos los artículos', 'All articles') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      {% set teaser = posts[:3] %}
+      {% include 'partials/post_cards.html' %}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" data-theme="light">
+    <div class="wrap faq__grid">
+      <div class="section-head">
+        <p class="label">(11) {{ t('Preguntas', 'Questions') }}</p>
+        <h2 class="title" data-reveal>{{ t('Dudas<br>frecuentes.', 'Frequently<br>asked.') }}</h2>
+      </div>
+      <div class="faq__list">
+        {% set faqs = [
+          (t('¿Cuánto tarda en estar lista?', 'How long does it take?'), t('Una landing suele estar en una semana y una web corporativa en dos o tres. En una app depende de las funciones: la fecha de entrega va siempre por escrito antes de empezar.', 'A landing page usually takes about a week and a company website two or three. For an app it depends on the features: the delivery date is always agreed in writing before we start.')),
+          (t('¿Trabajáis fuera de Burgos?', 'Do you work outside Burgos?'), t('Sí. En Burgos podemos vernos en persona, y con el resto de España trabajamos en remoto por videollamada, email y WhatsApp, con el mismo trato.', 'Yes. In Burgos we can meet in person, and with the rest of Spain we work remotely by video call, email and WhatsApp, with the same care.')),
+          (t('¿La app funciona en Android y en iPhone?', 'Does the app work on Android and iPhone?'), t('Sí. Usamos Kotlin Multiplatform: un único desarrollo que funciona en los dos sistemas.', 'Yes. We use Kotlin Multiplatform: a single build that runs on both systems.')),
+          (t('¿Hay gastos aparte del desarrollo?', 'Are there costs besides development?'), t('Solo los de terceros, que siempre van a tu nombre: el dominio, el alojamiento si lo necesitas y las cuotas de las tiendas de apps si publicas una app.', 'Only third-party costs, always in your name: the domain, hosting if needed and app store fees if you publish an app.')),
+          (t('¿De quién es la web o la app?', 'Who owns the website or app?'), t('El dominio, las cuentas y los contenidos son tuyos desde el primer día. Las condiciones de uso del software quedan por escrito.', 'The domain, accounts and content are yours from day one. The software terms are agreed in writing.')),
+          (t('¿Qué incluye el mantenimiento?', 'What does maintenance include?'), t('Actualizaciones para nuevas versiones de Android, iOS y navegadores, copias de seguridad, corrección de errores, pequeños cambios y soporte directo.', 'Updates for new Android, iOS and browser versions, backups, bug fixes, small changes and direct support.')),
+          (t('No sé exactamente lo que necesito.', "I'm not sure what I need."), t('Es lo más habitual. Prueba el recomendador de arriba o cuéntanos tu caso en «Tu proyecto» y te proponemos la opción más sencilla que lo resuelva.', "That's very common. Try the quick finder above or tell us about your case in “Your project” and we will suggest the simplest option that works.")),
+        ] %}
+        {% for q, a in faqs %}
+        <details class="qa"><summary>{{ q }}<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>{{ a }}</p></div></details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include 'partials/contact.html' %}
+{% endblock %}
+{% block scripts %}
+  <script type="module" src="{{ asset('js/3d/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'demos/_demo.html' %}
+{% block fonts %}<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">{% endblock %}
+{% block style %}
+.demo--nocta{--bg:#07060B;--bg2:#100E18;--fg:#F4F1FF;--mut:#A9A3BF;--line:#25212F;--ac:#B06CFF;--ac2:#3DF5FF;--fd:'Unbounded','Inter',sans-serif;--fb:'Inter',system-ui,sans-serif;--r:18px}
+.n-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 0 56px}
+.n-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.n-hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.n-hero__in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;pointer-events:none}
+.n-hero__in a,.n-hero__in button{pointer-events:auto}
+.n-title{font:900 clamp(64px,12vw,190px)/.8 var(--fd);letter-spacing:-.04em;margin:0;color:transparent;-webkit-text-stroke:1.5px var(--fg);text-shadow:0 0 80px rgba(176,108,255,.35)}
+.n-title b{color:var(--fg);-webkit-text-stroke:0}
+.n-sub{font:500 15px/1.5 var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:24px 0 0}
+.n-next{background:rgba(16,14,24,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:24px;width:min(340px,100%)}
+.n-next small{color:var(--ac2);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.n-next h2{font:700 26px/1.1 var(--fd);margin:10px 0 6px}
+.n-next p{margin:0 0 18px;color:var(--mut);font-size:15px}
+.n-strip{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.n-strip div{display:inline-flex;gap:48px;animation:dmarq 30s linear infinite;font:700 22px/1 var(--fd);text-transform:uppercase}
+.n-strip i{color:var(--ac);font-style:normal}
+.n-events{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.n-ev{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:background .4s,padding .5s var(--e)}
+.n-ev:hover{background:linear-gradient(90deg,rgba(176,108,255,.12),transparent);padding-left:16px}
+.n-ev__d{font:900 44px/1 var(--fd)}.n-ev__d small{display:block;font:500 12px/1.6 var(--fb);letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.n-ev h3{font:700 clamp(22px,2.4vw,32px)/1.1 var(--fd);margin:0}.n-ev p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.n-ev__p{color:var(--ac2);font-weight:600;white-space:nowrap}
+.n-vip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.n-pack{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:32px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .4s,transform .6s var(--e)}
+.n-pack:hover{transform:translateY(-6px);border-color:var(--ac)}
+.n-pack[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 30px 80px -20px rgba(176,108,255,.5)}
+.n-pack::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);opacity:.6}
+.n-pack h3{font:700 24px/1 var(--fd);margin:0}.n-pack b{font:900 40px/1 var(--fd)}.n-pack ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.n-form{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.n-exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.n-exp article{border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);padding:28px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.n-exp h3{font:700 26px/1.1 var(--fd);margin:0 0 8px}.n-exp p{margin:0;color:var(--mut)}
+.n-bars{position:absolute;inset:28px 28px auto;height:150px;display:flex;align-items:flex-end;gap:6px}
+.n-bars i{flex:1;background:linear-gradient(var(--ac2),var(--ac));border-radius:4px;animation:eq 1.2s ease-in-out infinite alternate;transform-origin:bottom}
+.n-bars i:nth-child(2n){animation-duration:.8s}.n-bars i:nth-child(3n){animation-duration:1.5s}.n-bars i:nth-child(5n){animation-duration:.6s}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.n-beams{position:absolute;inset:0;background:conic-gradient(from 200deg at 50% -10%,transparent 0 10deg,rgba(176,108,255,.5) 12deg,transparent 16deg 30deg,rgba(61,245,255,.4) 32deg,transparent 36deg 50deg,rgba(176,108,255,.4) 52deg,transparent 56deg);animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(8deg)}}
+.n-glass{position:absolute;left:50%;top:44px;width:90px;height:120px;margin-left:-45px;border:2px solid var(--fg);border-top:0;border-radius:0 0 40px 40px;background:linear-gradient(transparent 40%,rgba(61,245,255,.6))}
+.n-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.n-gal div{border-radius:var(--r);position:relative;overflow:hidden;background:radial-gradient(circle at var(--x) var(--y),var(--c1),transparent 55%),radial-gradient(circle at 80% 90%,var(--c2),transparent 50%),#0D0B14}
+.n-gal div::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
+.n-gal div:nth-child(1){grid-row:span 2}.n-gal div:nth-child(4){grid-column:span 2}
+.n-gal span{position:absolute;left:16px;bottom:14px;font:600 13px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase}
+.n-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.n-info h3{font:700 18px/1 var(--fd);margin:0 0 16px;color:var(--ac)}.n-info p{margin:0 0 8px;color:var(--mut)}
+@media (max-width:900px){.n-hero__in{grid-template-columns:1fr}.n-ev{grid-template-columns:90px minmax(0,1fr);gap:12px 18px}.n-ev__p{grid-column:2}.n-ev .d-btn{grid-column:2;justify-self:start}.n-vip,.n-exp,.n-info{grid-template-columns:1fr}.n-form{grid-template-columns:1fr 1fr}.n-gal{grid-template-columns:1fr 1fr}.n-gal div:nth-child(4){grid-column:span 2}}
+{% endblock %}
+{% block body %}
+<header class="d-nav">
+  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</a>
+  <nav class="d-links"><a href="#eventos">Eventos</a><a href="#vip">Reservados</a><a href="#galeria">Galería</a><a href="#info">Info</a></nav>
+  <a class="d-btn d-btn--ac" href="#eventos">Entradas</a>
+  <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="n-hero">
+    <canvas data-scene="nocta" aria-hidden="true"></canvas>
+    <div class="d-wrap n-hero__in">
+      <div>
+        <h1 class="n-title">NOC<b>TA</b></h1>
+        <p class="n-sub">Club · Viernes y sábados · 00:00 – 06:30</p>
+      </div>
+      <div class="n-next" data-reveal>
+        <small>Este sábado</small>
+        <h2>Neón Session</h2>
+        <p>Residentes + invitado sorpresa. Techno y house hasta el amanecer.</p>
+        <a class="d-btn d-btn--ac" href="#eventos">Comprar entrada<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="n-strip" aria-hidden="true"><div><span>Neón Session</span><i>✦</i><span>Noche Latina</span><i>✦</i><span>Retro 2000</span><i>✦</i><span>Fin de año</span><i>✦</i><span>Neón Session</span><i>✦</i><span>Noche Latina</span><i>✦</i><span>Retro 2000</span><i>✦</i><span>Fin de año</span><i>✦</i></div></div>
+
+  <section class="d-sec" id="eventos">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Próximas fechas</p><h2 class="d-h2">Eventos</h2></div>
+      <div class="n-events">
+        {% for d, m, n, g, p in [('27','Sáb · Dic','Neón Session','Techno · House · Residentes','Desde 15 €'),('31','Mié · Dic','Fin de Año NOCTA','Cotillón, barra libre y show de luces','Desde 45 €'),('09','Vie · Ene','Noche Latina','Reggaetón · Salsa · Bachata','Desde 12 €'),('17','Sáb · Ene','Retro 2000','Los himnos de tu adolescencia','Desde 12 €')] %}
+        <article class="n-ev" data-reveal><div class="n-ev__d">{{ d }}<small>{{ m }}</small></div><div><h3>{{ n }}</h3><p>{{ g }}</p></div><span class="n-ev__p">{{ p }}</span><button class="d-btn d-btn--line" type="button" data-demo-toast>Entradas</button></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="vip">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Reservados</p><h2 class="d-h2">Tu noche, en mesa.</h2></div>
+      <div class="n-vip" data-pick-group>
+        {% for n, pr, c, l in [('Silver','150 €','rgba(200,200,220,.7)',['Hasta 6 personas','1 botella premium','Acceso preferente']),('Gold','280 €','rgba(255,196,80,.7)',['Hasta 10 personas','2 botellas premium','Zona elevada']),('Black','450 €','rgba(176,108,255,.9)',['Hasta 14 personas','3 botellas + champán','Junto a cabina'])] %}
+        <button type="button" class="n-pack" style="--glow:{{ c }}" aria-pressed="{{ 'true' if loop.index == 2 else 'false' }}" data-pick><h3>{{ n }}</h3><b>{{ pr }}</b><ul>{% for i in l %}<li>{{ i }}</li>{% endfor %}</ul></button>
+        {% endfor %}
+      </div>
+      <form class="n-form d-form" data-demo-form>
+        <label class="d-field"><span>Fecha</span><input type="date" required></label>
+        <label class="d-field"><span>Personas</span><input type="number" min="2" max="14" value="6" required></label>
+        <label class="d-field"><span>Nombre</span><input type="text" autocomplete="name" required></label>
+        <label class="d-field"><span>Teléfono</span><input type="tel" autocomplete="tel" required></label>
+        <button class="d-btn d-btn--ac" type="submit">Reservar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">La experiencia</p><h2 class="d-h2">Sonido. Luz. Barra.</h2></div>
+      <div class="n-exp">
+        <article data-reveal><div class="n-bars" aria-hidden="true">{% for i in range(16) %}<i></i>{% endfor %}</div><h3>Sonido envolvente</h3><p>Un sistema afinado para que la música se sienta, no solo se escuche.</p></article>
+        <article data-reveal><div class="n-beams" aria-hidden="true"></div><h3>Show de luces</h3><p>Láseres y focos sincronizados con cada sesión.</p></article>
+        <article data-reveal><div class="n-glass" aria-hidden="true"></div><h3>Coctelería de autor</h3><p>Clásicos y creaciones propias con nuestro equipo de barra.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="galeria">
+    <div class="d-wrap">
+      <div class="d-head"><p class="d-kicker">Galería</p><h2 class="d-h2">Así suenan las noches.</h2></div>
+      <div class="n-gal">
+        {% for l, x, y, c1, c2 in [('Cabina','30%','20%','#B06CFF','#3DF5FF'),('Pista','70%','30%','#3DF5FF','#B06CFF'),('Barra','40%','60%','#FF5FA2','#B06CFF'),('Fin de año','20%','40%','#B06CFF','#FFC450'),('Reservados','60%','20%','#3DF5FF','#FF5FA2'),('Láseres','50%','50%','#B06CFF','#3DF5FF')] %}
+        <div style="--x:{{ x }};--y:{{ y }};--c1:{{ c1 }};--c2:{{ c2 }}" data-reveal><span>{{ l }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="info">
+    <div class="d-wrap n-info">
+      <div><h3>Horario</h3><p>Viernes y sábados</p><p>00:00 – 06:30</p><p>Vísperas de festivo</p></div>
+      <div><h3>Dónde</h3><p>Calle de la Luna, 12</p><p>Burgos</p><p><a href="#info">Cómo llegar</a></p></div>
+      <div><h3>Normas</h3><p>Mayores de 18 años con DNI</p><p>Reservado el derecho de admisión</p><p>Dress code: smart casual</p></div>
+    </div>
+  </section>
+</main>
+<footer class="d-foot"><div class="d-wrap"><span style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</span><span>Instagram · TikTok · WhatsApp</span></div></footer>
+{% endblock %}

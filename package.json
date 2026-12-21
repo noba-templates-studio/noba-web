@@ -1,0 +1,12 @@
+{
+  "name": "noba-web",
+  "private": true,
+  "description": "Solo hace falta para volver a empaquetar las escenas 3D (src/3d). La web se genera con Python (build.py).",
+  "scripts": {
+    "build:3d": "node src/3d/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

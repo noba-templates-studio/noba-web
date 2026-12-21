@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://noba-templates-studio.github.io/noba-web/sitemap.xml

@@ -1,0 +1,95 @@
+{% extends 'demos/_demo.html' %}
+{% block fonts %}<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">{% endblock %}
+{% block style %}
+.demo--atelier{--bg:#F3E9E2;--bg2:#FBF6F2;--fg:#2A1D1A;--mut:#7D6660;--line:#E2D3C9;--ac:#B5786A;--ac2:#2A1D1A;--fd:'Cormorant Garamond',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--r:999px}
+.a-hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:100px 20px 60px}
+.a-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.a-copy{position:relative;z-index:2;pointer-events:none}.a-copy a{pointer-events:auto}
+.a-title{font:500 clamp(64px,10vw,168px)/.86 var(--fd);letter-spacing:-.02em;margin:0;mix-blend-mode:multiply}
+.a-title i{color:var(--ac)}
+.a-lead{font:300 19px/1.6 var(--fb);color:var(--mut);max-width:440px;margin:24px auto 32px}
+.a-serv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.a-list{border-top:1px solid var(--line)}
+.a-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.a-row h3{font:500 28px/1.1 var(--fd);margin:0}.a-row p{margin:0;color:var(--mut);font-weight:300}.a-row span{font:500 24px/1 var(--fd);grid-column:2;grid-row:1}
+.a-row small{grid-column:2;text-align:right;color:var(--mut);font-size:13px}
+.a-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.a-mate{text-align:center}
+.a-mate__pic{aspect-ratio:3/4;border-radius:999px 999px 24px 24px;background:radial-gradient(circle at 50% 36%,#e9d3c8 0 17%,transparent 17.5%),radial-gradient(ellipse at 50% 100%,#d8b9ab 0 40%,transparent 40.5%),linear-gradient(#efe0d6,#e5cfc3);margin-bottom:18px;transition:transform .8s var(--e)}
+.a-mate:hover .a-mate__pic{transform:translateY(-10px)}
+.a-mate h3{font:500 28px/1 var(--fd);margin:0}.a-mate p{margin:6px 0 0;color:var(--mut);font-weight:300}
+.a-book{background:var(--fg);color:var(--bg);border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.a-book .d-kicker{color:#D9A89B}.a-book .d-field span{color:#BFA9A2}.a-book .d-field input{color:var(--bg);border-color:#4a3a36}
+.a-book .d-chip{border-color:#4a3a36;color:var(--bg)}.a-book .d-chip[aria-pressed="true"]{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.a-gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.a-card{aspect-ratio:1.6;border-radius:24px;background:linear-gradient(135deg,#2A1D1A,#5a3b33 55%,#B5786A);color:var(--bg);padding:32px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px -30px rgba(42,29,26,.5);transform:rotate(-4deg);transition:transform .8s var(--e)}
+.a-card:hover{transform:rotate(0) scale(1.02)}
+.a-card b{font:500 40px/1 var(--fd)}.a-card span{font:300 14px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase}
+@media (max-width:900px){.a-serv,.a-book,.a-gift{grid-template-columns:1fr}.a-team{grid-template-columns:1fr 1fr}.a-book{padding:32px}}
+{% endblock %}
+{% block body %}
+<header class="d-nav">
+  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:.02em">Atelier <i style="color:var(--ac)">Nº5</i></a>
+  <nav class="d-links"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#cita">Cita</a><a href="#regalo">Regalar</a></nav>
+  <a class="d-btn d-btn--dark" href="#cita">Reservar</a>
+  <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="a-hero">
+    <canvas data-scene="atelier" aria-hidden="true"></canvas>
+    <div class="a-copy">
+      <p class="d-kicker">Peluquería y estética · Burgos</p>
+      <h1 class="a-title">El ritual<br>de <i>cuidarte.</i></h1>
+      <p class="a-lead">Corte, color y tratamientos en un espacio tranquilo, sin prisas y con productos de calidad.</p>
+      <a class="d-btn d-btn--dark" href="#cita">Reservar cita<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section class="d-sec" id="servicios">
+    <div class="d-wrap a-serv">
+      <div><p class="d-kicker">Servicios</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Hecho a tu medida.</h2>
+        <div class="d-chips" role="tablist" data-tabs style="margin-top:24px">{% for k, l in [('pelo','Peluquería'),('estetica','Estética'),('unas','Manos')] %}<button class="d-chip" role="tab" type="button" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="s-{{ k }}" id="ts-{{ k }}">{{ l }}</button>{% endfor %}</div></div>
+      <div>
+        {% set servs = {'pelo': [('Corte y peinado','Diagnóstico capilar incluido','38 €','45 min'),('Color','Tinte, baños de color o mechas','desde 55 €','90 min'),('Balayage','Iluminación natural a mano alzada','desde 95 €','2 h 30'),('Tratamiento de brillo','Hidratación profunda','30 €','30 min')],
+                        'estetica': [('Higiene facial','Limpieza, extracción y mascarilla','48 €','60 min'),('Diseño de cejas','Depilación y forma a medida','18 €','20 min'),('Lifting de pestañas','Efecto natural durante semanas','45 €','50 min')],
+                        'unas': [('Manicura semipermanente','Larga duración y brillo','28 €','45 min'),('Pedicura spa','Exfoliación y masaje','40 €','60 min')]} %}
+        {% for k, items in servs.items() %}
+        <div class="a-list" role="tabpanel" id="s-{{ k }}" aria-labelledby="ts-{{ k }}" {% if not loop.first %}hidden{% endif %}>{% for n, d, p, tm in items %}<div class="a-row"><h3>{{ n }}</h3><span>{{ p }}</span><p>{{ d }}</p><small>{{ tm }}</small></div>{% endfor %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="equipo">
+    <div class="d-wrap">
+      <div class="d-head" style="text-align:center"><p class="d-kicker">Equipo</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Manos que te escuchan.</h2></div>
+      <div class="a-team">{% for n, r in [('Clara','Color y balayage'),('Irene','Estética facial'),('Sofía','Corte y peinado')] %}<article class="a-mate" data-reveal><div class="a-mate__pic" aria-hidden="true"></div><h3>{{ n }}</h3><p>{{ r }}</p></article>{% endfor %}</div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="cita">
+    <div class="d-wrap">
+      <div class="a-book">
+        <div><p class="d-kicker">Cita</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Tu momento,<br>reservado.</h2><p style="color:#BFA9A2;font-weight:300">Martes a sábado · 10:00 – 20:00<br>Calle Santander, 21 · Burgos</p></div>
+        <form class="d-form" data-demo-form>
+          <span class="d-field"><span>Servicio</span></span>
+          <div class="d-chips" data-pick-group style="margin:8px 0 20px">{% for s in ['Corte','Color','Facial','Manicura'] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-pick>{{ s }}</button>{% endfor %}</div>
+          <span class="d-field"><span>Con</span></span>
+          <div class="d-chips" data-pick-group style="margin:8px 0 20px">{% for s in ['Sin preferencia','Clara','Irene','Sofía'] %}<button type="button" class="d-chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-pick>{{ s }}</button>{% endfor %}</div>
+          <label class="d-field"><span>Día</span><input type="date" required></label>
+          <label class="d-field"><span>Nombre y móvil</span><input type="text" required></label>
+          <button class="d-btn d-btn--light" type="submit" style="margin-top:12px">Reservar cita</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="d-sec" id="regalo">
+    <div class="d-wrap a-gift">
+      <div class="a-card" aria-hidden="true"><span>Tarjeta regalo</span><b>Atelier Nº5</b><span>Un ritual para alguien especial</span></div>
+      <div><p class="d-kicker">Regalar</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Regala tiempo<br>para ella, para él.</h2><p style="color:var(--mut);font-weight:300;max-width:420px">Tarjetas regalo del importe que quieras, válidas durante un año en cualquier servicio.</p><button class="d-btn d-btn--dark" type="button" data-demo-toast>Comprar tarjeta</button></div>
+    </div>
+  </section>
+</main>
+<footer class="d-foot"><div class="d-wrap"><span style="font-family:var(--fd);font-weight:600;font-size:22px">Atelier Nº5</span><span>Instagram · WhatsApp</span></div></footer>
+{% endblock %}

@@ -1,0 +1,17 @@
+<div class="tpl-grid">
+  {% for d in demos %}
+  <a class="tpl" href="{{ url('demo-' + d.id) }}" style="--tb: {{ d.bg }}; --tf: {{ d.fg }}; --ta: {{ d.accent }}" data-cursor="{{ t('Abrir', 'Open') }}" data-reveal>
+    <div class="tpl__media">
+      <img class="tpl__desk" src="{{ asset('assets/demos/' + d.id + '-desktop.jpg') }}" alt="{{ t('Vista de escritorio de la plantilla', 'Desktop view of the template') }} {{ d.name }}" loading="lazy" width="1440" height="900">
+      <img class="tpl__phone" src="{{ asset('assets/demos/' + d.id + '-mobile.jpg') }}" alt="" loading="lazy" width="390" height="844">
+    </div>
+    <div class="tpl__meta">
+      <span class="tpl__n">0{{ loop.index }}</span>
+      <h3 class="tpl__name">{{ d.name }}</h3>
+      <span class="tpl__sector">{{ d.sector[lang] }}</span>
+      <p class="tpl__line">{{ d.line[lang] }}</p>
+      <span class="tpl__go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+    </div>
+  </a>
+  {% endfor %}
+</div>

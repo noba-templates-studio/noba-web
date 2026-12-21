@@ -1,62 +1,77 @@
 # Noba — web
 
-Web de presentación de **Noba**, estudio de apps y webs a medida para autónomos y pymes.
+Web de **Noba**, estudio de diseño web y apps en Burgos. En español e inglés, con plantillas por sector, 3D, transiciones entre páginas y scroll con inercia.
 
-Hecha con **HTML, CSS y JavaScript puros**: sin dependencias ni paso de compilación. Se abre directamente en el navegador y se publica sola en GitHub Pages.
+**En línea:** https://noba-templates-studio.github.io/noba-web/
 
-## Secciones
+## Qué tiene
 
-| Sección | Qué tiene |
+| Página | Contenido |
 |---|---|
-| Precarga | El logo de Noba se monta pieza a pieza con contador (solo la primera visita de cada sesión) |
-| Hero | El logo formado por miles de partículas que reaccionan al ratón (y explotan al hacer clic), con palabra rotatoria |
-| Marquesina | Servicios en texto gigante que acelera con el scroll |
-| Estudio | Manifiesto que se ilumina palabra a palabra al hacer scroll |
-| Servicios | Lista grande con vista previa flotante que sigue al cursor |
-| Caso real | NobaVolt: sección fijada en la que el móvil cambia de pantalla con el scroll |
-| Proceso | 4 pasos en scroll horizontal (vertical en móvil) |
-| Tecnología | Herramientas que usamos |
-| Precios | Tarjetas con borde de luz verde y azul que sigue al cursor |
-| FAQ | Preguntas frecuentes desplegables |
-| Contacto | «¿Hablamos?» animado y formulario |
-| Pie | Logotipo gigante que aparece al llegar al final |
+| Inicio | Logo 3D con fondo animado, servicios, **portátil y móvil 3D** que muestran las plantillas con el scroll, recomendador rápido (6 preguntas), proceso, resultados (NobaVolt), avance de Sobre Noba, **mapa 3D de Burgos**, blog, FAQ y contacto |
+| Plantillas | 5 webs de ejemplo completas: NOCTA (discoteca), Brasa & Barra (gastrobar), Lumen Dental (clínica), Hábitat (reformas) y Atelier Nº5 (estética), cada una con su propio elemento 3D |
+| Tu proyecto | Cuestionario completo (6 pasos) → recomendación → **configurador en vivo** con portátil y móvil en 3D → envío del proyecto |
+| Sobre Noba | Historia, equipo (tres primos), valores, aspiraciones y mapa de Burgos |
+| Blog | 3 artículos en cada idioma |
+| Legal | Aviso legal, privacidad y cookies (plantillas para completar) |
 
-También incluye cursor personalizado, botones magnéticos, barra de progreso, reloj de España, menú móvil, páginas legales, 404, favicon, imagen para redes (`assets/og.png`), `sitemap.xml` y `robots.txt`.
+Además: transiciones entre páginas con telón, scroll con inercia, cursor propio, SEO local para Burgos (datos estructurados, `sitemap.xml` con idiomas) y analítica sin cookies opcional. Respeta la opción «reducir movimiento» del sistema.
 
-Respeta la opción del sistema **«reducir movimiento»**: en ese caso desaparecen las animaciones.
+## Configuración: `config.json`
 
-## Antes de enseñarla o publicarla
+Todo lo que cambia de un sitio a otro está en un solo archivo:
 
-1. **Datos de contacto:** edita `js/config.js` y pon el email y el WhatsApp. Mientras estén vacíos, los enlaces de contacto se ocultan y el formulario solo muestra un mensaje de agradecimiento, sin enviar nada.
-2. **Textos legales:** completa lo marcado en `aviso-legal.html` y `privacidad.html` (nombre, NIF y dirección).
-3. **Caso NobaVolt:** confirma con Santa Olalla que podéis mostrar su nombre.
-4. **Dominio propio:** cuando lo tengáis, cambia la URL en `index.html` (`canonical`), `robots.txt` y `sitemap.xml`.
+```json
+{
+  "siteUrl": "https://noba-templates-studio.github.io/noba-web",
+  "basePath": "/noba-web/",
+  "email": "hola@tudominio.es",
+  "whatsapp": "34600111222",
+  "web3formsKey": "la-clave-de-web3forms",
+  "bookingUrl": "https://calendly.com/tu-usuario",
+  "analytics": { "provider": "cloudflare", "id": "tu-token" }
+}
+```
 
-## Ver en local
+- **web3formsKey:** la clave de [web3forms.com](https://web3forms.com). Con ella, los formularios llegan directamente a vuestro correo. Sin ella, se abre el correo del visitante (si hay `email`) o solo se muestra un agradecimiento.
+- **bookingUrl:** el enlace de vuestro calendario (Calendly, Cal.com…) para «Reservar una llamada». Si está vacío, el botón lleva al formulario.
+- **analytics:** `provider` puede ser `cloudflare`, `goatcounter` o `umami`, con su identificador en `id`. Vacío = sin analítica.
+- **Dominio propio:** cambiad `siteUrl` (por ejemplo `https://noba.es`) y `basePath` a `/`.
 
-Abre `index.html` con doble clic, o, para que todo funcione igual que en Internet:
+## Dónde se editan los textos
+
+Los textos están en `src/templates/`, con los dos idiomas juntos:
+
+```html
+{{ t('Texto en español', 'Text in English') }}
+```
+
+- Páginas: `src/templates/pages/` (inicio, proyecto, sobre, blog, legal…)
+- Plantillas de sector: `src/templates/demos/`
+- Artículos del blog: `src/blog/es/` y `src/blog/en/` (Markdown)
+- Preguntas del recomendador y del cuestionario: `src/data/quiz.json` y `src/data/proyecto.json`
+- Estilos: `static/css/styles.css` (colores en `:root`)
+
+## Publicar
+
+Basta con `git push` a `main`: GitHub Actions genera la web y la publica (`.github/workflows/pages.yml`).
+
+## Verla en local
 
 ```bash
-python -m http.server 8000
-# y abre http://localhost:8000
+pip install jinja2 markdown
+python build.py
+cd dist && python -m http.server 8000
+# abrir http://localhost:8000
 ```
 
-## Publicación
+## Escenas 3D
 
-Cada `git push` a `main` publica la web con GitHub Actions (`.github/workflows/pages.yml`).
-La primera vez, en GitHub: **Settings → Pages → Source: GitHub Actions**.
+El código está en `src/3d/` y ya va empaquetado en `static/js/3d/`. Solo hay que volver a empaquetarlo si se cambia algo de `src/3d/`:
 
-Dirección: `https://noba-templates-studio.github.io/noba-web/`
-
-## Estructura
-
-```
-index.html          Página principal
-css/styles.css      Estilos (colores en :root)
-js/config.js        Email y WhatsApp
-js/main.js          Animaciones e interacción
-assets/             Favicon, iconos e imagen para redes
-aviso-legal.html · privacidad.html · cookies.html · 404.html
+```bash
+npm install
+npm run build:3d
 ```
 
-**Colores:** negro `#0A0A0A` y crema `#FAF4ED`. El verde `#22C55E` y el azul `#3B82F6` se usan solo en los detalles.
+Usa [Three.js](https://threejs.org) (licencia MIT).

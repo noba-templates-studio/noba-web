@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% set titles = {'aviso': t('Aviso legal', 'Legal notice'), 'privacidad': t('Política de privacidad', 'Privacy policy'), 'cookies': t('Política de cookies', 'Cookie policy')} %}
+{% block title %}{{ titles[doc] }} — Noba{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="legal" data-theme="light">
+  <div class="wrap legal__wrap prose">
+    <h1>{{ titles[doc] }}</h1>
+    <p class="meta">{{ t('Plantilla orientativa. Completa los datos <mark>resaltados</mark> y revísala con un asesor antes de publicar la web.', 'Template for guidance. Complete the <mark>highlighted</mark> details and review it with an adviser before going live.') }}</p>
+
+    {% if doc == 'aviso' %}
+    <h2>{{ t('1. Titular', '1. Owner') }}</h2>
+    <p>{{ t('En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI-CE), se informa de los datos del titular de esta web:', 'In accordance with article 10 of Spanish Law 34/2002 (LSSI-CE), the owner of this website is:') }}</p>
+    <ul>
+      <li>{{ t('Titular', 'Owner') }}: <mark>{{ t('[Nombre y apellidos o razón social]', '[Full name or company name]') }}</mark>, {{ t('con el nombre comercial Noba', 'trading as Noba') }}.</li>
+      <li>NIF: <mark>[NIF]</mark></li>
+      <li>{{ t('Domicilio', 'Address') }}: <mark>{{ t('[Dirección]', '[Address]') }}</mark>, Burgos ({{ t('España', 'Spain') }})</li>
+      <li>Email: <mark>{{ config.email or t('[email de contacto]', '[contact email]') }}</mark></li>
+    </ul>
+    <h2>{{ t('2. Objeto y uso', '2. Purpose and use') }}</h2>
+    <p>{{ t('Esta web presenta los servicios de diseño web, desarrollo de aplicaciones y mantenimiento de Noba y permite contactar para solicitar información. Su uso implica la aceptación de este aviso.', 'This website presents Noba’s web design, app development and maintenance services and allows visitors to get in touch. Using it implies acceptance of this notice.') }}</p>
+    <h2>{{ t('3. Plantillas de ejemplo', '3. Example templates') }}</h2>
+    <p>{{ t('Las plantillas por sector son demostraciones. Los negocios, nombres, precios y datos que aparecen en ellas son ficticios.', 'The sector templates are demonstrations. The businesses, names, prices and details shown in them are fictitious.') }}</p>
+    <h2>{{ t('4. Propiedad intelectual', '4. Intellectual property') }}</h2>
+    <p>{{ t('Los textos, diseños, logotipos y código de esta web pertenecen a su titular. No se permite su reproducción sin autorización.', 'The text, designs, logos and code on this website belong to its owner. Reproduction without permission is not allowed.') }}</p>
+    <h2>{{ t('5. Responsabilidad', '5. Liability') }}</h2>
+    <p>{{ t('El titular no responde de interrupciones del servicio ni del uso que terceros hagan de la información. Ninguna información de la web constituye una oferta vinculante: solo lo es el presupuesto aceptado por escrito.', 'The owner is not liable for service interruptions or for how third parties use the information. Nothing on this website is a binding offer: only a quote accepted in writing is.') }}</p>
+    <h2>{{ t('6. Legislación', '6. Governing law') }}</h2>
+    <p>{{ t('Este aviso se rige por la legislación española.', 'This notice is governed by Spanish law.') }}</p>
+
+    {% elif doc == 'privacidad' %}
+    <h2>{{ t('Responsable', 'Data controller') }}</h2>
+    <p><mark>{{ t('[Nombre o razón social]', '[Name or company name]') }}</mark> (Noba) · NIF <mark>[NIF]</mark> · Burgos · <mark>{{ config.email or t('[email de contacto]', '[contact email]') }}</mark></p>
+    <h2>{{ t('Qué datos tratamos y para qué', 'What data we process and why') }}</h2>
+    <p>{{ t('Los datos que nos envías en los formularios (nombre, email, teléfono, datos de tu negocio y respuestas sobre tu proyecto) se usan solo para responderte y, si lo pides, preparar una propuesta.', 'The data you send us through the forms (name, email, phone, business details and answers about your project) is used only to reply to you and, if you ask, prepare a proposal.') }}</p>
+    <h2>{{ t('Base legal', 'Legal basis') }}</h2>
+    <p>{{ t('Tu consentimiento al enviar el formulario y, si contratas, la ejecución del contrato.', 'Your consent when you submit the form and, if you hire us, the performance of the contract.') }}</p>
+    <h2>{{ t('Proveedores', 'Providers') }}</h2>
+    <ul>
+      <li>{{ t('Envío de formularios: Web3Forms, que reenvía tu mensaje a nuestro correo.', 'Form delivery: Web3Forms, which forwards your message to our inbox.') }}</li>
+      <li>{{ t('Alojamiento: GitHub Pages.', 'Hosting: GitHub Pages.') }}</li>
+      <li>{{ t('Reserva de llamadas: el servicio de calendario enlazado, si decides usarlo.', 'Call booking: the linked calendar service, if you choose to use it.') }}</li>
+      <li>{{ t('Analítica de visitas sin cookies y sin datos personales.', 'Visitor analytics without cookies and without personal data.') }}</li>
+    </ul>
+    <h2>{{ t('Conservación', 'Retention') }}</h2>
+    <p>{{ t('Mientras dure la relación y, después, durante los plazos legales.', 'For as long as the relationship lasts and then for the legally required periods.') }}</p>
+    <h2>{{ t('Tus derechos', 'Your rights') }}</h2>
+    <p>{{ t('Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a nuestro email. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).', 'You can exercise your rights of access, rectification, erasure, objection, restriction and portability by emailing us. You can also complain to the Spanish Data Protection Agency (aepd.es).') }}</p>
+
+    {% else %}
+    <h2>{{ t('¿Usa cookies esta web?', 'Does this website use cookies?') }}</h2>
+    <p>{{ t('No usamos cookies de publicidad ni de seguimiento. La analítica de visitas funciona sin cookies y sin identificarte. Solo guardamos en tu navegador, durante la sesión, si ya has visto la animación de entrada.', 'We do not use advertising or tracking cookies. Visitor analytics works without cookies and without identifying you. We only store in your browser, for the session, whether you have already seen the intro animation.') }}</p>
+    <h2>{{ t('Servicios de terceros', 'Third-party services') }}</h2>
+    <p>{{ t('Las tipografías se cargan desde Google Fonts. Si usas el enlace para reservar una llamada, se abre el servicio de calendario, con sus propias condiciones.', 'Fonts are loaded from Google Fonts. If you use the call booking link, the calendar service opens under its own terms.') }}</p>
+    <h2>{{ t('Cómo gestionarlas', 'Managing them') }}</h2>
+    <p>{{ t('Puedes borrar el almacenamiento de tu navegador desde su configuración en cualquier momento.', 'You can clear your browser storage from its settings at any time.') }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
