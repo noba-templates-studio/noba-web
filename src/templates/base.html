@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ t('Noba — Diseño web y apps en Burgos', 'Noba — Web design and apps in Burgos, Spain') }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ t('Estudio de diseño web y desarrollo de apps en Burgos. Webs y aplicaciones a medida para autónomos y pymes, en Burgos y en remoto para toda España.', 'Web design and app development studio in Burgos, Spain. Custom websites and apps for freelancers and small businesses, locally and remotely.') }}{% endblock %}">
+  <title>{% block title %}{{ t('Noba — Agencia de marketing en Burgos: web, vídeo y redes', 'Noba — Marketing agency in Burgos, Spain: web, video and social') }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t('Agencia de marketing en Burgos: páginas web y apps, vídeo y eventos con dron, y gestión de redes sociales y estrategias de crecimiento para negocios de toda España.', 'Marketing agency in Burgos, Spain: websites and apps, video and events with drone footage, and social media management and growth strategies for businesses across Spain.') }}{% endblock %}">
   <meta name="theme-color" content="#0A0A0A">
-  {% if page_id == 'home' %}<meta name="claude:search" content="Web de Noba, estudio de diseño web y apps en Burgos. Portada con logo en 3D, portátil y móvil en 3D que muestran plantillas por sector, recomendador rápido, mapa 3D de Burgos, blog y contacto. Diseño minimalista en negro y crema con detalles verdes y azules; versión en español e inglés.">{% endif %}
+  {% if page_id == 'home' %}<meta name="claude:search" content="Web de Noba, agencia de marketing en Burgos con tres áreas: web y apps, audiovisual (eventos, fiestas, vídeos publicitarios, dron y edición) y marketing (redes sociales y estrategias de crecimiento). Portada con logo en 3D, portátil y móvil, cámara de cine, dron y móvil de redes en 3D que se giran, recomendador rápido, mapa 3D de Burgos, blog y contacto. Diseño minimalista en negro y crema con detalles verdes y azules; versión en español e inglés.">{% endif %}
   {% if abs_url %}
   <link rel="canonical" href="{{ abs_url[lang] }}">
   {% for l, u in abs_url.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
@@ -33,7 +33,8 @@
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Noba","url":"{{ config.siteUrl }}/",
-   "description":"{{ t('Estudio de diseño web y desarrollo de apps para autónomos y pymes.', 'Web design and app development studio for freelancers and small businesses.') }}",
+   "description":"{{ t('Agencia de marketing: páginas web y apps, vídeo y eventos, redes sociales y estrategias de crecimiento.', 'Marketing agency: websites and apps, video and events, social media and growth strategies.') }}",
+   "knowsAbout":["{{ t('Diseño web', 'Web design') }}","{{ t('Desarrollo de apps', 'App development') }}","{{ t('Producción audiovisual', 'Video production') }}","{{ t('Grabación con dron', 'Drone filming') }}","{{ t('Marketing en redes sociales', 'Social media marketing') }}"],
    "address":{"@type":"PostalAddress","addressLocality":"Burgos","addressRegion":"Castilla y León","addressCountry":"ES"},
    "areaServed":[{"@type":"City","name":"Burgos"},{"@type":"Country","name":"España"}],
    "knowsLanguage":["es","en"],"logo":"{{ config.siteUrl }}/assets/icon-512.png"}

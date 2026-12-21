@@ -2,8 +2,10 @@
   <div class="wrap footer__top">
     <div class="footer__col">
       <p class="label">{{ t('Navegación', 'Navigation') }}</p>
-      <a href="{{ url('home', anchor='servicios') }}">{{ t('Servicios', 'Services') }}</a>
+      <a href="{{ url('web') }}">{{ t('Web y apps', 'Web & apps') }}</a>
       <a href="{{ url('plantillas') }}">{{ t('Plantillas', 'Templates') }}</a>
+      <a href="{{ url('audiovisual') }}">{{ t('Audiovisual', 'Video') }}</a>
+      <a href="{{ url('marketing') }}">Marketing</a>
       <a href="{{ url('proyecto') }}">{{ t('Tu proyecto', 'Your project') }}</a>
       <a href="{{ url('sobre') }}">{{ t('Sobre Noba', 'About') }}</a>
       <a href="{{ url('blog') }}">Blog</a>
@@ -27,7 +29,7 @@
     <svg class="footer__mark" viewBox="0 0 100 113"><use href="#mark"/></svg><span>noba</span>
   </div>
   <div class="wrap footer__bottom">
-    <span>© {{ year }} Noba · {{ t('Diseño web y apps en Burgos', 'Web design and apps in Burgos') }}</span>
+    <span>© {{ year }} Noba · {{ t('Agencia de marketing en Burgos', 'Marketing agency in Burgos') }}</span>
     <span>{{ t('Hecho en familia, en Burgos', 'Made by family, in Burgos') }}</span>
   </div>
 </footer>

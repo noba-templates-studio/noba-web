@@ -31,7 +31,7 @@ Te conviene una app si:
 - Tú o tu equipo trabajáis **fuera de la oficina**, en obras, rutas o visitas.
 - Tus clientes **repiten mucho** y les vendría bien tenerte a un toque.
 
-Es lo que hicimos con NobaVolt para un electricista: presupuestos y facturas en PDF desde el móvil, en la propia obra.
+Por ejemplo, un electricista puede hacer presupuestos y facturas en PDF desde el móvil, en la propia obra.
 
 ## ¿Y las dos?
 

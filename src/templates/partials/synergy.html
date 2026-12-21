@@ -1,0 +1,22 @@
+{# Sinergia entre las tres áreas. Variable: syn_n #}
+<section class="synergy" id="juntos" data-theme="dark">
+  <div class="wrap synergy__grid">
+    <div class="synergy__copy">
+      <p class="label">({{ syn_n }}) {{ t('Juntos', 'Together') }}</p>
+      <h2 class="title" data-reveal>{{ t('Por separado funcionan.<br><span class="grad">Juntas, multiplican.</span>', 'Each works alone.<br><span class="grad">Together, they multiply.</span>') }}</h2>
+      <ol class="synergy__list">
+        <li data-reveal data-syn="video"><b>{{ t('El vídeo', 'Video') }}</b><span>{{ t('hace que te recuerden y da contenido de calidad a tus redes.', 'makes people remember you and gives your social media quality content.') }}</span></li>
+        <li data-reveal data-syn="mkt"><b>{{ t('El marketing', 'Marketing') }}</b><span>{{ t('lleva ese contenido a la gente adecuada y la trae hasta ti.', 'takes that content to the right people and brings them to you.') }}</span></li>
+        <li data-reveal data-syn="web"><b>{{ t('La web', 'The website') }}</b><span>{{ t('convierte esas visitas en reservas, llamadas y ventas.', 'turns those visits into bookings, calls and sales.') }}</span></li>
+      </ol>
+      <a class="btn" href="{{ url('proyecto') }}?servicios=todo" data-magnetic><span>{{ t('Lo quiero todo', 'I want it all') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="venn" data-venn aria-hidden="true">
+      <div class="venn__c venn__c--web"><span>{{ t('Web y apps', 'Web and apps') }}</span></div>
+      <div class="venn__c venn__c--video"><span>{{ t('Audiovisual', 'Video') }}</span></div>
+      <div class="venn__c venn__c--mkt"><span>{{ t('Marketing', 'Marketing') }}</span></div>
+      <div class="venn__core"><svg viewBox="0 0 100 113"><use href="#mark"/></svg></div>
+      <svg class="venn__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="196"/></svg>
+    </div>
+  </div>
+</section>

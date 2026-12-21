@@ -1,0 +1,22 @@
+{# Portátil y móvil en 3D con una plantilla (se giran arrastrando). Variables: dev_n, dev_more #}
+<section class="devices" id="web" data-theme="dark">
+  <div class="wrap devices__grid">
+    <div class="devices__copy">
+      <p class="label">({{ dev_n }}) {{ t('Web y apps', 'Web and apps') }}</p>
+      <h2 class="title">{{ t('Webs y apps que trabajan por ti.', 'Websites and apps that work for you.') }}</h2>
+      <p class="devices__lead">{{ t('Diseñamos y programamos tu web, tu tienda online o la app de tu negocio, pensadas para el ordenador y el móvil a la vez. O empieza con una plantilla de tu sector.', 'We design and build your website, your online shop or your business app, made for desktop and mobile at once. Or start from a template for your sector.') }}</p>
+      <ul class="tags">
+        {% for x in [t('Páginas web', 'Websites'), t('Tiendas online', 'Online shops'), t('Apps Android e iPhone', 'Android and iPhone apps'), t('Plantillas por sector', 'Sector templates'), t('Mantenimiento', 'Maintenance')] %}<li>{{ x }}</li>{% endfor %}
+      </ul>
+      <div class="devices__actions">
+        {% if dev_more %}<a class="btn" href="{{ url('web') }}" data-magnetic><span>{{ t('Web y apps', 'Web and apps') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>{% endif %}
+        <a class="btn btn--ghost" href="{{ url('plantillas') }}" data-magnetic><span>{{ t('Ver plantillas', 'See templates') }}</span></a>
+      </div>
+    </div>
+    <div class="devices__stage stage3d" data-orbit data-cursor="{{ t('Girar', 'Rotate') }}">
+      <img class="devices__fallback" src="{{ asset('assets/demos/estudio-desktop.jpg') }}" alt="{{ t('Plantilla Ámbar Films en un ordenador', 'Ámbar Films template on a laptop') }}" loading="lazy" width="1440" height="900">
+      <canvas class="devices__gl stage3d__gl" data-scene="devices" data-template="estudio" aria-label="{{ t('Portátil y móvil en 3D con una plantilla de Noba. Arrastra para girarlos.', '3D laptop and phone showing a Noba template. Drag to rotate them.') }}" role="img"></canvas>
+      {% include 'partials/drag_hint.html' %}
+    </div>
+  </div>
+</section>

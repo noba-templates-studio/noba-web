@@ -1,6 +1,6 @@
 # Noba — web
 
-Web de **Noba**, estudio de diseño web y apps en Burgos. En español e inglés, con plantillas por sector, 3D, transiciones entre páginas y scroll con inercia.
+Web de **Noba**, agencia de marketing en Burgos con tres áreas: **web y apps**, **audiovisual** y **marketing**. En español e inglés, con 3D que se gira arrastrando, transiciones entre páginas y scroll con inercia.
 
 **En línea:** https://noba-templates-studio.github.io/noba-web/
 
@@ -8,10 +8,13 @@ Web de **Noba**, estudio de diseño web y apps en Burgos. En español e inglés,
 
 | Página | Contenido |
 |---|---|
-| Inicio | Logo 3D con fondo animado, servicios, **portátil y móvil 3D** que muestran las plantillas con el scroll, recomendador rápido (6 preguntas), proceso, resultados (NobaVolt), avance de Sobre Noba, **mapa 3D de Burgos**, blog, FAQ y contacto |
-| Plantillas | 5 webs de ejemplo completas: NOCTA (discoteca), Brasa & Barra (gastrobar), Lumen Dental (clínica), Hábitat (reformas) y Atelier Nº5 (estética), cada una con su propio elemento 3D |
-| Tu proyecto | Cuestionario completo (6 pasos) → recomendación → **configurador en vivo** con portátil y móvil en 3D → envío del proyecto |
-| Sobre Noba | Historia, equipo (tres primos), valores, aspiraciones y mapa de Burgos |
+| Inicio | Logo 3D, las tres áreas, portátil y móvil 3D (web y apps), cámara de cine y dron 3D (audiovisual), móvil de redes 3D (marketing), sinergia entre áreas, recomendador rápido, proceso, Sobre Noba, **mapa 3D de Burgos**, blog, FAQ y contacto |
+| Web y apps | Servicios, portátil y móvil 3D con una plantilla y las plantillas por sector |
+| Audiovisual | Cámara de cine 3D, qué grabamos (eventos, fiestas, publicidad, redes, dron), **mesa de edición interactiva**, dron 3D, equipo, showreel (próximamente) y proceso |
+| Marketing | Móvil de redes 3D, servicios, método en ciclo y **plan de ejemplo** interactivo por objetivo |
+| Plantillas | 6 webs de ejemplo completas, cada una con su propio elemento 3D |
+| Tu proyecto | Elige web, plantilla, app, vídeo, marketing o todo → preguntas según lo elegido → propuesta (y plantilla personalizada si hay web) → envío |
+| Sobre Noba | Historia, los tres primos y sus áreas, valores, aspiraciones y mapa de Burgos |
 | Blog | 3 artículos en cada idioma |
 | Legal | Aviso legal, privacidad y cookies (plantillas para completar) |
 

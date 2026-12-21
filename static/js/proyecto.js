@@ -14,7 +14,15 @@
   if (!box) return;
   const DATA = JSON.parse($('[data-wizard-data]', box).textContent);
   const RESULTS = JSON.parse($('[data-wizard-results]', box).textContent);
-  const steps = DATA.steps;
+  const ALL = DATA.steps;
+  // Servicios elegidos ("todo" equivale a web + vídeo + marketing)
+  const chosen = () => {
+    const v = answers.servicios || [];
+    return v.includes('todo') ? [...new Set([...v, 'web', 'video', 'marketing'])] : v;
+  };
+  // Solo se muestran los pasos que tienen que ver con lo elegido
+  let steps = ALL;
+  const refreshSteps = () => { const c = chosen(); steps = ALL.filter(s => !s.when || s.when.some(w => c.includes(w))); };
   const ui = DATA.ui;
   const form = $('[data-wizard-form]', box);
   const rail = $('[data-wizard-rail]', box);
@@ -29,19 +37,26 @@
   // Datos que llegan del recomendador rápido
   const params = new URLSearchParams(location.search);
   const quickRec = params.get('rec');
-  const sectorMap = { hosteleria: 'hosteleria', comercio: 'comercio', salud: 'salud', oficios: 'reformas', servicios: 'servicios', creativo: 'creativo', otro: 'otro' };
+  const sectorMap = { hosteleria: 'hosteleria', comercio: 'comercio', salud: 'salud', oficios: 'reformas', servicios: 'servicios', eventos: 'eventos', creativo: 'creativo', otro: 'otro' };
   if (sectorMap[params.get('sector')]) answers.sector = sectorMap[params.get('sector')];
+  // Servicios que llegan por enlace (?servicios=video) o desde el recomendador (?rec=...)
+  const REC_SERV = { landing: ['plantilla'], corporativa: ['web'], tienda: ['web'], app: ['app'], pack: ['web', 'app'], video: ['video'], marketing: ['marketing'], sinergia: ['todo'] };
+  const pre = (params.get('servicios') || '').split(',').filter(x => ['web', 'plantilla', 'app', 'video', 'marketing', 'todo'].includes(x));
+  if (pre.length) answers.servicios = pre;
+  else if (REC_SERV[quickRec]) answers.servicios = REC_SERV[quickRec].slice();
+  refreshSteps();
 
   const optLabel = (fieldId, v) => {
-    for (const s of steps) for (const f of s.fields) if (f.id === fieldId && f.options) {
+    for (const s of ALL) for (const f of s.fields) if (f.id === fieldId && f.options) {
       const o = f.options.find(x => x.v === v); if (o) return o.l;
     }
     return v;
   };
 
-  rail.innerHTML = steps.map((s, i) => `<li data-i="${i}"><i>${i + 1}</i>${esc(s.title)}</li>`).join('');
-
   function renderStep() {
+    refreshSteps();
+    if (step > steps.length - 1) step = steps.length - 1;
+    rail.innerHTML = steps.map((st, i) => `<li data-i="${i}"><i>${i + 1}</i>${esc(st.title)}</li>`).join('');
     const s = steps[step];
     count.textContent = ui.step.replace('{n}', step + 1).replace('{total}', steps.length);
     bar.style.width = (step / steps.length * 100) + '%';
@@ -87,8 +102,12 @@
           if (f.type === 'multi') {
             const set = new Set(answers[f.id] || []);
             set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
+            // "Todo junto" marca también web, vídeo y marketing
+            if (f.id === 'servicios' && b.dataset.v === 'todo') ['web', 'video', 'marketing'].forEach(x => (set.has('todo') ? set.add(x) : set.delete(x)));
+            if (f.id === 'servicios' && b.dataset.v !== 'todo' && !set.has(b.dataset.v)) set.delete('todo');
             answers[f.id] = [...set];
-            b.setAttribute('aria-pressed', String(set.has(b.dataset.v)));
+            $$('.wopt', q).forEach(x => x.setAttribute('aria-pressed', String(set.has(x.dataset.v))));
+            if (f.id === 'servicios') { refreshSteps(); renderRail(); }
           } else {
             answers[f.id] = b.dataset.v;
             $$('.wopt', q).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -96,6 +115,12 @@
         }));
       }
     });
+  }
+
+  function renderRail() {
+    rail.innerHTML = steps.map((st, i) => `<li data-i="${i}" class="${i < step ? 'is-done' : ''}${i === step ? ' is-current' : ''}"><i>${i + 1}</i>${esc(st.title)}</li>`).join('');
+    count.textContent = ui.step.replace('{n}', step + 1).replace('{total}', steps.length);
+    $('span', btnNext).textContent = step === steps.length - 1 ? ui.finish : ui.next;
   }
 
   function validStep() {
@@ -126,17 +151,28 @@
   btnBack.addEventListener('click', () => { if (step > 0) go(step - 1); });
 
   /* --------------------------------------------------------- Recomendación */
-  function recommend() {
-    const obj = answers.objetivos || [], fun = answers.funciones || [], sec = answers.secciones || [];
-    const wantsApp = fun.includes('app') || obj.includes('gestion');
-    const wantsWeb = obj.some(o => ['llamadas', 'reservas', 'trabajos', 'confianza', 'ventas'].includes(o));
+  function webRec() {
+    const obj = answers.objetivos || [], fun = answers.funciones || [], sec = answers.secciones || [], c = chosen();
+    const wantsApp = c.includes('app') || fun.includes('app') || obj.includes('gestion');
+    const wantsWeb = c.includes('web') || c.includes('plantilla');
     if (wantsApp && wantsWeb) return 'pack';
     if (wantsApp) return 'app';
     if (obj.includes('ventas') || sec.includes('catalogo') || fun.includes('pagos')) return 'tienda';
+    if (c.includes('plantilla') && !c.includes('web')) return 'landing';
     if (sec.length <= 3 && (answers.plazo === 'ya' || quickRec === 'landing')) return 'landing';
-    if (quickRec && RESULTS[quickRec] && sec.length === 0) return quickRec;
     return 'corporativa';
   }
+  // Devuelve la recomendación principal y las piezas que la forman
+  function recommend() {
+    const c = chosen(), parts = [];
+    if (c.some(x => ['web', 'plantilla', 'app'].includes(x))) parts.push(webRec());
+    if (c.includes('video')) parts.push('video');
+    if (c.includes('marketing')) parts.push('marketing');
+    if (!parts.length) parts.push('corporativa');
+    const main = (c.includes('todo') || parts.length >= 3) ? 'sinergia' : parts[0];
+    return { main, parts };
+  }
+  const hasWeb = () => chosen().some(x => ['web', 'plantilla'].includes(x));
 
   /* ------------------------------------------------------------ Configurador */
   // La vista previa es la plantilla real del sector, cargada dentro del portátil y del móvil.
@@ -145,7 +181,7 @@
     habitat: { dark: false, ac: '#E2A400' }, atelier: { dark: false, ac: '#B5786A' }, estudio: { dark: true, ac: '#FF6B3D' }
   };
   // Sectores sin plantilla propia usan "Estudio", que se rellena con los textos del cliente
-  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', creativo: 'estudio', comercio: 'estudio', servicios: 'estudio', otro: 'estudio' };
+  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', eventos: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', creativo: 'estudio', comercio: 'estudio', servicios: 'estudio', otro: 'estudio' };
   const STYLE_FONT = { elegante: 'elegante', atrevido: 'fuerte', tecnico: 'moderna' };
   const DEMOS = JSON.parse($('[data-demos]').textContent);
   const cfg = { name: '', look: 'lumen', accent: '', mode: 'claro', font: '', sections: [] };
@@ -197,7 +233,7 @@
   }
 
   function setupPanel() {
-    const secField = steps.flatMap(s => s.fields).find(f => f.id === 'secciones');
+    const secField = ALL.flatMap(s => s.fields).find(f => f.id === 'secciones');
     $('[data-cfg-group="sections"]', panel).innerHTML = secField.options.map(o => `<button type="button" class="chip chip--sm" aria-pressed="false" data-v="${esc(o.v)}">${esc(o.l)}</button>`).join('');
     $('[data-cfg="name"]', panel).addEventListener('input', (e) => { cfg.name = e.target.value; paint(); });
     panel.addEventListener('click', (e) => {
@@ -220,13 +256,20 @@
   function finish(keepCfg) {
     bar.style.width = '100%';
     $$('li', rail).forEach(li => { li.classList.add('is-done'); li.classList.remove('is-current'); });
-    const rec = recommend();
-    const R = RESULTS[rec];
+    const { main, parts } = recommend();
+    const rec = main;
+    const R = RESULTS[main];
     const name = (answers.nombre_negocio || '').trim();
-    $('[data-prop-hello]').textContent = name ? T(`Así podría ser la web de ${name}.`, `This is how ${name}'s website could look.`) : T('Así podría ser tu web.', 'This is how your website could look.');
+    const web = hasWeb();
+    $('[data-prop-hello]').textContent = web
+      ? (name ? T(`Así podría ser la web de ${name}.`, `This is how ${name}'s website could look.`) : T('Así podría ser tu web.', 'This is how your website could look.'))
+      : (name ? T(`Nuestra propuesta para ${name}.`, `Our proposal for ${name}.`) : T('Nuestra propuesta para ti.', 'Our proposal for you.'));
     $('[data-prop-title]').textContent = R.title;
     $('[data-prop-desc]').textContent = R.desc;
-    $('[data-prop-list]').innerHTML = R.list.map(t => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${esc(t)}</span></li>`).join('');
+    const items = parts.length > 1 ? parts.map(p => RESULTS[p].title) : R.list;
+    $('[data-prop-list]').innerHTML = items.map(t => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${esc(t)}</span></li>`).join('');
+    $('#configurador').hidden = !web;
+    $$('[data-prop-area]').forEach(el => { el.hidden = !parts.includes(el.dataset.propArea); });
     if (!keepCfg) {
       cfg.name = name;
       cfg.look = SECTOR_LOOK[answers.sector] || 'estudio';
@@ -240,8 +283,8 @@
     const first = sec.hidden;
     sec.hidden = false;
     if (first) { setupPanel(); if (window.Noba) window.Noba.observeReveals(sec); }
-    paint();
-    const target = keepCfg ? $('#configurador') : sec;
+    if (web) paint(); else save();
+    const target = keepCfg && web ? $('#configurador') : sec;
     requestAnimationFrame(() => { window.Noba ? window.Noba.scrollToEl(target) : target.scrollIntoView(); });
     dispatchEvent(new Event('resize'));
   }
@@ -266,7 +309,7 @@
         fields[f.label] = Array.isArray(v) ? v.map(x => optLabel(f.id, x)).join(', ') : (f.options && f.type !== 'color' ? optLabel(f.id, v) : v);
       }));
       fields[T('Recomendación', 'Recommendation')] = RESULTS[cfg.rec] ? RESULTS[cfg.rec].title : '-';
-      fields[T('Configuración elegida', 'Chosen setup')] = `${T('Plantilla', 'Template')}: ${cfg.look} · ${T('Color', 'Colour')}: ${cfg.accent || LOOKS[cfg.look].ac} · ${T('Fondo', 'Background')}: ${cfg.mode} · ${T('Letra', 'Type')}: ${cfg.font || 'original'} · ${T('Secciones', 'Sections')}: ${cfg.sections.map(s => optLabel('secciones', s)).join(', ')}`;
+      if (hasWeb()) fields[T('Configuración elegida', 'Chosen setup')] = `${T('Plantilla', 'Template')}: ${cfg.look} · ${T('Color', 'Colour')}: ${cfg.accent || LOOKS[cfg.look].ac} · ${T('Fondo', 'Background')}: ${cfg.mode} · ${T('Letra', 'Type')}: ${cfg.font || 'original'} · ${T('Secciones', 'Sections')}: ${cfg.sections.map(s => optLabel('secciones', s)).join(', ')}`;
       fields.idioma = lang;
       const btn = $('[type="submit"]', sendForm);
       btn.disabled = true; status.className = 'form__status'; status.textContent = T('Enviando…', 'Sending…');
@@ -292,6 +335,7 @@
       if (st && st.answers) {
         Object.assign(answers, st.answers);
         Object.assign(cfg, st.cfg || {});
+        refreshSteps();
         step = steps.length - 1;
         renderStep();
         finish(true);

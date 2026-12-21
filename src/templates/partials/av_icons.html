@@ -1,0 +1,8 @@
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+{% if key == 'event' %}<path d="M8 38h32M12 38V22l12-8 12 8v16"/><path d="M20 38v-9h8v9"/><circle cx="24" cy="10" r="2"/>
+{% elif key == 'party' %}<path d="M14 40l6-22 10 10-16 12z"/><path d="M30 8v4M38 14h-4M36 8l-3 3M24 6l1 3M40 24l-3 1"/>
+{% elif key == 'ad' %}<rect x="6" y="12" width="28" height="22" rx="4"/><path d="M34 20l8-5v18l-8-5"/><path d="M16 19l7 4-7 4z"/>
+{% elif key == 'social' %}<rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 22l6 3.5-6 3.5z"/><path d="M21 9h6"/>
+{% elif key == 'corp' %}<circle cx="18" cy="17" r="5"/><circle cx="32" cy="19" r="4"/><path d="M8 38c1-6 5-10 10-10s9 4 10 10M27 38c.5-4 3-7 6-7s6 3 7 7"/>
+{% else %}<path d="M18 24h12M12 18l6 6-6 6M36 18l-6 6 6 6"/><circle cx="10" cy="14" r="5"/><circle cx="38" cy="14" r="5"/><circle cx="10" cy="34" r="5"/><circle cx="38" cy="34" r="5"/>{% endif %}
+</svg>

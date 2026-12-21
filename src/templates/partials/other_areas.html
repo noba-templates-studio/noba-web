@@ -1,0 +1,21 @@
+{# Enlaces a las otras dos áreas al final de cada página de área. Variable: others (lista de ids) #}
+{% set AREAS = {
+  'web': ('01', t('Web y apps', 'Web and apps'), t('Webs, tiendas online, plantillas y apps para que te encuentren y te elijan.', 'Websites, online shops, templates and apps so people find you and choose you.')),
+  'audiovisual': ('02', t('Audiovisual', 'Video'), t('Eventos, fiestas, vídeos publicitarios y tomas con dron, editados plano a plano.', 'Events, parties, commercials and drone shots, edited shot by shot.')),
+  'marketing': ('03', t('Marketing', 'Marketing'), t('Redes sociales, estrategia y campañas para que tu negocio crezca.', 'Social media, strategy and campaigns to grow your business.')),
+} %}
+<section class="more-areas" data-theme="dark">
+  <div class="wrap">
+    <p class="label">{{ t('Mejor juntos', 'Better together') }}</p>
+    <div class="more-areas__grid">
+      {% for id in others %}{% set a = AREAS[id] %}
+      <a class="more-area" href="{{ url(id) }}" data-reveal>
+        <span class="more-area__n">{{ a[0] }}</span>
+        <span class="more-area__t">{{ a[1] }}</span>
+        <span class="more-area__d">{{ a[2] }}</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

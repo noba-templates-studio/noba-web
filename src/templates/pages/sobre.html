@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}{{ t('Sobre Noba — Estudio de diseño web en Burgos', 'About Noba — Web design studio in Burgos') }}{% endblock %}
-{% block description %}{{ t('Noba es una pequeña empresa familiar de Burgos con muchas aspiraciones: tres primos que diseñan webs y apps para autónomos y pymes.', 'Noba is a small family company from Burgos with big ambitions: three cousins designing websites and apps for freelancers and small businesses.') }}{% endblock %}
+{% block title %}{{ t('Sobre Noba — Agencia de marketing en Burgos', 'About Noba — Marketing agency in Burgos') }}{% endblock %}
+{% block description %}{{ t('Noba es una pequeña agencia familiar de Burgos con muchas aspiraciones: tres primos especializados en webs y apps, vídeo y marketing.', 'Noba is a small family agency from Burgos with big ambitions: three cousins specialising in websites and apps, video and marketing.') }}{% endblock %}
 {% block main %}
   <section class="ahero" data-theme="dark">
     <div class="ahero__art" aria-hidden="true">
@@ -9,14 +9,14 @@
     <div class="wrap ahero__copy">
       <p class="eyebrow"><span class="pulse"></span>{{ t('Sobre Noba', 'About Noba') }}</p>
       <h1 class="ahero__title"><span class="line"><span>{{ t('Tres primos.', 'Three cousins.') }}</span></span><span class="line"><span>{{ t('Una misma', 'One shared') }}</span></span><span class="line"><span class="grad">{{ t('idea.', 'idea.') }}</span></span></h1>
-      <p class="ahero__lead">{{ t('Somos una empresa pequeña, con muchas aspiraciones y creada en un entorno familiar: los tres que formamos Noba somos primos.', 'We are a small company with big ambitions, created in a family setting: the three of us behind Noba are cousins.') }}</p>
+      <p class="ahero__lead">{{ t('Somos una agencia pequeña, con muchas aspiraciones y creada en un entorno familiar: los tres que formamos Noba somos primos, y cada uno domina una parte de lo que un negocio necesita para destacar.', 'We are a small agency with big ambitions, created in a family setting: the three of us behind Noba are cousins, and each of us masters one part of what a business needs to stand out.') }}</p>
     </div>
   </section>
 
   <section class="story" data-theme="dark">
     <div class="wrap">
       <p class="label">(01) {{ t('Nuestra historia', 'Our story') }}</p>
-      <p class="manifesto__text" data-words data-keys="{{ t('familia,|confianza|cuidado', 'family,|trust|care') }}">{{ t('Noba nace en familia, de esas conversaciones que empiezan en una sobremesa y acaban en un proyecto. Crecimos viendo cómo los negocios de nuestro alrededor trabajaban con papeles, llamadas y prisas, y quisimos ponerles la tecnología a su alcance. Trabajar entre primos nos da algo difícil de encontrar: confianza total, sinceridad y el cuidado de quien trata cada proyecto como si fuera de casa.', 'Noba was born in the family, from the kind of conversation that starts over a long lunch and ends as a project. We grew up watching the businesses around us run on paperwork, phone calls and rush, and we wanted to put technology within their reach. Working as cousins gives us something hard to find: complete trust, honesty and the care of people who treat every project as if it were their own.') }}</p>
+      <p class="manifesto__text" data-words data-keys="{{ t('familia,|unido.|confianza|cuidado', 'family,|hand|trust|care') }}">{{ t('Noba nace en familia, de esas conversaciones que empiezan en una sobremesa y acaban en un proyecto. Uno programaba webs y apps, otro no soltaba la cámara y el tercero entendía como nadie las redes sociales. Juntos vimos que muchos negocios tenían que coordinar a tres empresas distintas para algo que debería ir unido. Trabajar entre primos nos da algo difícil de encontrar: confianza total, sinceridad y el cuidado de quien trata cada proyecto como si fuera de casa.', 'Noba was born in the family, from the kind of conversation that starts over a long lunch and ends as a project. One of us built websites and apps, another never put the camera down and the third understood social media like nobody else. Together we saw that many businesses had to coordinate three different companies for something that should go hand in hand. Working as cousins gives us something hard to find: complete trust, honesty and the care of people who treat every project as if it were their own.') }}</p>
     </div>
   </section>
 
@@ -25,18 +25,27 @@
       <div class="section-head section-head--split">
         <div>
           <p class="label">(02) {{ t('El equipo', 'The team') }}</p>
-          <h2 class="title" data-reveal>{{ t('Tres formas de mirar,<br>un mismo objetivo.', 'Three points of view,<br>one shared goal.') }}</h2>
+          <h2 class="title" data-reveal>{{ t('Tres especialidades,<br>un mismo objetivo.', 'Three specialities,<br>one shared goal.') }}</h2>
         </div>
-        <p class="section-note">{{ t('Cada uno aporta lo suyo y lo decidimos todo juntos. Por eso, cuando trabajas con Noba, trabajas con los tres.', 'Each of us brings something different and we decide everything together. So when you work with Noba, you work with all three of us.') }}</p>
+        <p class="section-note">{{ t('Cada uno lleva su área y lo decidimos todo juntos. Por eso, cuando trabajas con Noba, trabajas con los tres.', 'Each of us leads an area and we decide everything together. So when you work with Noba, you work with all three of us.') }}</p>
       </div>
       <div class="trio" data-trio aria-hidden="true">
         <span class="trio__p trio__p--1"></span><span class="trio__p trio__p--2"></span><span class="trio__p trio__p--3"></span>
         <span class="trio__ring"></span>
       </div>
+      <div class="roles">
+        {% for n, area, desc, link in [
+          ('01', t('Web y apps', 'Web and apps'), t('Diseña y programa webs, tiendas online, plantillas y apps para Android e iPhone.', 'Designs and builds websites, online shops, templates and Android and iPhone apps.'), url('web')),
+          ('02', t('Audiovisual', 'Video'), t('Filmmaker con experiencia en eventos, fiestas y vídeos publicitarios. Graba, edita y vuela el dron.', 'Filmmaker with experience in events, parties and commercials. Shoots, edits and flies the drone.'), url('audiovisual')),
+          ('03', t('Marketing', 'Marketing'), t('Lleva redes sociales, estrategias de crecimiento y campañas para que las marcas crezcan.', 'Runs social media, growth strategies and campaigns so brands grow.'), url('marketing')),
+        ] %}
+        <a class="role" href="{{ link }}" data-reveal><span class="role__n">{{ n }}</span><b>{{ area }}</b><span>{{ desc }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        {% endfor %}
+      </div>
       <div class="trio__caption">
         <p data-reveal><b>{{ t('3 primos', '3 cousins') }}</b>{{ t('Un equipo pequeño y unido, con trato directo.', 'A small, close team you deal with directly.') }}</p>
-        <p data-reveal><b>{{ t('1 objetivo', '1 goal') }}</b>{{ t('Que tu negocio tenga la web y las herramientas que se merece.', 'Giving your business the website and tools it deserves.') }}</p>
-        <p data-reveal><b>{{ t('0 intermediarios', '0 middlemen') }}</b>{{ t('Quien diseña y programa es quien te atiende.', 'The people who design and build are the people you talk to.') }}</p>
+        <p data-reveal><b>{{ t('3 especialidades', '3 specialities') }}</b>{{ t('Web y apps, audiovisual y marketing, bajo un mismo techo.', 'Web and apps, video and marketing, under one roof.') }}</p>
+        <p data-reveal><b>{{ t('0 intermediarios', '0 middlemen') }}</b>{{ t('Quien diseña, graba o lleva tus redes es quien te atiende.', 'The person who designs, films or runs your social media is the person you talk to.') }}</p>
       </div>
     </div>
   </section>
@@ -49,7 +58,7 @@
           (t('Cercanía', 'Closeness'), t('Hablas con nosotros, no con un formulario. Te explicamos todo sin tecnicismos.', 'You talk to us, not to a form. We explain everything without jargon.')),
           (t('Detalle', 'Detail'), t('Cuidamos cada pantalla, cada animación y cada texto como si fueran nuestros.', 'We look after every screen, animation and word as if it were our own.')),
           (t('Honestidad', 'Honesty'), t('Si algo no te hace falta, te lo decimos. Preferimos un cliente contento a una venta más.', "If you don't need something, we'll tell you. We'd rather have a happy client than one more sale.")),
-          (t('Ambición', 'Ambition'), t('Somos pequeños, pero queremos que nuestro trabajo esté a la altura de los grandes estudios.', 'We are small, but we want our work to stand alongside the big studios.')),
+          (t('Ambición', 'Ambition'), t('Somos pequeños, pero queremos que nuestro trabajo esté a la altura de las grandes agencias.', 'We are small, but we want our work to stand alongside the big agencies.')),
         ] %}
         {% for k, v in values %}
         <div class="value" data-reveal><span class="value__n">0{{ loop.index }}</span><h3>{{ k }}</h3><p>{{ v }}</p></div>
@@ -65,9 +74,9 @@
         <h2 class="title" data-reveal>{{ t('Grandes aspiraciones,<br>paso a paso.', 'Big ambitions,<br>step by step.') }}</h2>
       </div>
       <ol class="aspire__list">
-        <li data-reveal><b>{{ t('Hoy', 'Today') }}</b><span>{{ t('Webs y apps a medida para negocios de Burgos y de toda España, con NobaVolt como primer proyecto ya en uso.', 'Custom websites and apps for businesses in Burgos and across Spain, with NobaVolt as our first project already in use.') }}</span></li>
-        <li data-reveal><b>{{ t('Mañana', 'Tomorrow') }}</b><span>{{ t('Plantillas por sector cada vez más completas, para que cualquier negocio tenga una web profesional en poco tiempo.', 'Ever more complete sector templates, so any business can have a professional website quickly.') }}</span></li>
-        <li data-reveal><b>{{ t('Siempre', 'Always') }}</b><span>{{ t('Seguir siendo un estudio cercano, aunque crezcamos.', 'Remain a close, personal studio, however much we grow.') }}</span></li>
+        <li data-reveal><b>{{ t('Hoy', 'Today') }}</b><span>{{ t('Webs y apps, vídeo y marketing para negocios, marcas y eventos de Burgos y de toda España.', 'Websites and apps, video and marketing for businesses, brands and events in Burgos and across Spain.') }}</span></li>
+        <li data-reveal><b>{{ t('Mañana', 'Tomorrow') }}</b><span>{{ t('Ser la agencia de referencia para los negocios que quieren crecer con todo bien unido: web, imagen y redes.', 'To be the go-to agency for businesses that want to grow with everything joined up: website, image and social media.') }}</span></li>
+        <li data-reveal><b>{{ t('Siempre', 'Always') }}</b><span>{{ t('Seguir siendo una agencia cercana, aunque crezcamos.', 'Remain a close, personal agency, however much we grow.') }}</span></li>
       </ol>
     </div>
   </section>
@@ -85,5 +94,5 @@
   </section>
 {% endblock %}
 {% block scripts %}
-  <script type="module" src="{{ asset('js/3d/map.js') }}"></script>
+  <script type="module" src="{{ asset('js/3d/site.js') }}"></script>
 {% endblock %}

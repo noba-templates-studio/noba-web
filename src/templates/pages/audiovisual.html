@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Vídeo, eventos y dron en Burgos — Noba', 'Video, events and drone filming in Burgos — Noba') }}{% endblock %}
+{% block description %}{{ t('Grabación y edición de vídeo en Burgos: eventos, fiestas y discotecas, vídeos publicitarios, contenido para redes y tomas aéreas con dron.', 'Video production and editing in Burgos: events, parties and nightclubs, commercials, social media content and aerial drone footage.') }}{% endblock %}
+{% block main %}
+  <!-- PORTADA -->
+  <section class="avhero" data-theme="dark">
+    <div class="avhero__vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap avhero__grid">
+      <div class="avhero__copy">
+        <p class="eyebrow"><span class="pulse pulse--rec"></span>{{ t('Área 02 · Audiovisual', 'Area 02 · Video') }}</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Vídeo que', 'Video people') }}</span></span><span class="line"><span class="grad">{{ t('se recuerda.', 'remember.') }}</span></span></h1>
+        <p class="phero__lead">{{ t('Grabamos eventos, fiestas, discotecas y vídeos publicitarios con cámara de cine y dron, y los editamos plano a plano hasta que cuentan exactamente lo que se vivió.', 'We film events, parties, nightclubs and commercials with a cinema camera and a drone, and edit them shot by shot until they tell exactly what happened.') }}</p>
+        <div class="hero__actions">
+          <a class="btn" href="{{ url('proyecto') }}?servicios=video" data-magnetic><span>{{ t('Cuéntanos tu evento', 'Tell us about your event') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#edicion" data-magnetic><span>{{ t('Ver la edición', 'See the editing') }}</span></a>
+        </div>
+      </div>
+      <div class="avhero__stage stage3d" data-orbit data-cursor="{{ t('Girar', 'Rotate') }}">
+        <p class="avhero__rec" aria-hidden="true"><i></i>REC <span data-rec-clock>00:00:00:00</span></p>
+        <canvas class="stage3d__gl" data-scene="camera" role="img" aria-label="{{ t('Cámara de cine profesional en 3D. Arrastra para girarla.', '3D professional cinema camera. Drag to rotate it.') }}"></canvas>
+        {% include 'partials/drag_hint.html' %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="story" data-theme="dark">
+    <div class="wrap">
+      <p class="label">(01) {{ t('Experiencia', 'Experience') }}</p>
+      <p class="manifesto__text" data-words data-keys="{{ t('experiencia|pasa|minuto|noche.', 'experience|happens|minute|night.') }}">{{ t('Detrás de la cámara hay experiencia de verdad: eventos, fiestas, discotecas, marcas y negocios. Sabemos estar donde pasa todo sin que se note, y contar en un minuto lo que se vivió en una noche.', 'Behind the camera there is real experience: events, parties, nightclubs, brands and businesses. We know how to be where everything happens without being noticed, and to tell in one minute what was lived in one night.') }}</p>
+    </div>
+  </section>
+
+  <!-- QUÉ GRABAMOS -->
+  <section class="shoots" id="que-grabamos" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(02) {{ t('Qué grabamos', 'What we film') }}</p>
+          <h2 class="title" data-reveal>{{ t('Del primer plano<br>al último brindis.', 'From the first shot<br>to the last toast.') }}</h2>
+        </div>
+        <p class="section-note">{{ t('Cada encargo tiene su ritmo: un aftermovie no se monta como un anuncio. Adaptamos la grabación, la edición y los formatos a dónde se va a ver.', 'Every job has its own rhythm: an aftermovie is not cut like an ad. We adapt the shoot, the edit and the formats to where it will be watched.') }}</p>
+      </div>
+      {% set shoots = [
+        ('event', t('Eventos', 'Events'), t('Presentaciones, inauguraciones, congresos, jornadas de empresa y eventos privados.', 'Launches, openings, conferences, company days and private events.'), t('Resumen · Entrevistas', 'Highlights · Interviews')),
+        ('party', t('Fiestas y discotecas', 'Parties and nightclubs'), t('Aftermovies, sesiones de DJ, fiestas temáticas y noches que hay que volver a ver.', 'Aftermovies, DJ sets, themed parties and nights worth watching again.'), t('Aftermovie · Reels', 'Aftermovie · Reels')),
+        ('ad', t('Vídeos publicitarios', 'Commercials'), t('Anuncios y spots de producto o servicio, con guion, dirección y montaje.', 'Product and service ads and spots, with script, direction and editing.'), t('Spot · Anuncio', 'Spot · Ad')),
+        ('social', t('Contenido para redes', 'Social media content'), t('Vídeos verticales, reels y piezas cortas pensadas para enganchar en segundos.', 'Vertical videos, reels and short pieces made to hook in seconds.'), t('Vertical · 9:16', 'Vertical · 9:16')),
+        ('corp', t('Vídeo corporativo', 'Corporate video'), t('Quiénes sois, cómo trabajáis y qué os hace distintos, contado con imágenes.', 'Who you are, how you work and what makes you different, told in pictures.'), t('Marca · Equipo', 'Brand · Team')),
+        ('drone', t('Tomas aéreas', 'Aerial shots'), t('Planos con dron para eventos al aire libre, locales, fincas y promoción.', 'Drone shots for outdoor events, venues, estates and promotion.'), t('Dron · 4K', 'Drone · 4K')),
+      ] %}
+      <div class="shoots__grid">
+        {% for key, name, desc, tag in shoots %}
+        <article class="shoot shoot--{{ key }}" data-reveal>
+          <span class="shoot__n">0{{ loop.index }}</span>
+          <span class="shoot__icon" aria-hidden="true">{% include 'partials/av_icons.html' %}</span>
+          <h3>{{ name }}</h3>
+          <p>{{ desc }}</p>
+          <span class="shoot__tag">{{ tag }}</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EDICIÓN -->
+  <section class="edit" id="edicion" data-theme="dark">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(03) {{ t('Edición', 'Editing') }}</p>
+          <h2 class="title" data-reveal>{{ t('Donde pasa<br>la magia.', 'Where the<br>magic happens.') }}</h2>
+        </div>
+        <p class="section-note">{{ t('Montaje, color, sonido y títulos. Pruébalo: mueve el cabezal por la línea de tiempo, arrastra la línea de la imagen para comparar antes y después, y cambia el estilo de color.', 'Cutting, colour, sound and titles. Try it: drag the playhead along the timeline, drag the line on the image to compare before and after, and change the colour style.') }}</p>
+      </div>
+
+      <div class="suite" data-suite>
+        <div class="suite__main">
+          <div class="suite__monitor">
+            <div class="suite__screen" data-suite-screen>
+              <canvas class="suite__cv suite__cv--graded" data-suite-graded width="960" height="540" role="img" aria-label="{{ t('Monitor de edición con planos de ejemplo generados', 'Editing monitor with generated example shots') }}"></canvas>
+              <canvas class="suite__cv suite__cv--raw" data-suite-raw width="960" height="540" aria-hidden="true"></canvas>
+              <div class="suite__split" data-suite-split aria-hidden="true"><span class="suite__tag suite__tag--l">{{ t('Antes', 'Before') }}</span><span class="suite__handle"></span><span class="suite__tag suite__tag--r">{{ t('Después', 'After') }}</span></div>
+              <div class="suite__safe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="suite__clip" data-suite-clip aria-live="polite"></p>
+            </div>
+            <div class="suite__transport">
+              <button type="button" class="suite__play" data-suite-play aria-label="{{ t('Reproducir o pausar', 'Play or pause') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <span class="suite__tc" data-suite-tc>00:00:00:00</span>
+              <div class="suite__luts" role="group" aria-label="{{ t('Estilo de color', 'Colour style') }}">
+                {% for v, l in [('natural', t('Natural', 'Natural')), ('calido', t('Cálido', 'Warm')), ('cine', t('Cine', 'Cinema')), ('noche', t('Noche', 'Night')), ('bn', t('B/N', 'B&W'))] %}
+                <button type="button" class="chip chip--sm" data-lut="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ l }}</button>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <aside class="suite__side">
+            <p class="suite__h">{{ t('Histograma', 'Histogram') }}</p>
+            <canvas class="suite__scope" data-suite-scope width="300" height="120" aria-hidden="true"></canvas>
+            <p class="suite__h">{{ t('En este plano', 'On this shot') }}</p>
+            <dl class="suite__meta">
+              <div><dt>{{ t('Plano', 'Shot') }}</dt><dd data-suite-name>—</dd></div>
+              <div><dt>{{ t('Equipo', 'Gear') }}</dt><dd data-suite-gear>—</dd></div>
+              <div><dt>{{ t('Trabajo', 'Work') }}</dt><dd data-suite-work>—</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <div class="tl" data-suite-tl>
+          <div class="tl__ruler" data-suite-ruler aria-hidden="true"></div>
+          <div class="tl__track tl__track--v2"><span class="tl__lbl">V2</span><div class="tl__lane" data-lane="v2"></div></div>
+          <div class="tl__track tl__track--v1"><span class="tl__lbl">V1</span><div class="tl__lane" data-lane="v1"></div></div>
+          <div class="tl__track tl__track--a1"><span class="tl__lbl">A1</span><div class="tl__lane" data-lane="a1"></div></div>
+          <div class="tl__track tl__track--a2"><span class="tl__lbl">A2</span><div class="tl__lane" data-lane="a2"></div></div>
+          <div class="tl__head" data-suite-head role="slider" tabindex="0" aria-label="{{ t('Cabezal de reproducción', 'Playhead') }}" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span></span></div>
+        </div>
+        <ul class="suite__steps">
+          <li><b>{{ t('Montaje', 'Cutting') }}</b>{{ t('Elegimos los mejores planos y les damos ritmo.', 'We pick the best shots and give them rhythm.') }}</li>
+          <li><b>{{ t('Color', 'Colour') }}</b>{{ t('Corregimos y damos a cada vídeo su propio estilo.', 'We correct and give every video its own style.') }}</li>
+          <li><b>{{ t('Sonido', 'Sound') }}</b>{{ t('Música, voces y ambiente, bien mezclados.', 'Music, voices and ambience, properly mixed.') }}</li>
+          <li><b>{{ t('Títulos', 'Titles') }}</b>{{ t('Textos, logotipos y animaciones con tu marca.', 'Text, logos and animations with your brand.') }}</li>
+        </ul>
+      </div>
+      <p class="suite__note">{{ t('Los planos del monitor son ilustraciones generadas para esta demostración.', 'The shots on the monitor are illustrations generated for this demo.') }}</p>
+    </div>
+  </section>
+
+  <!-- DRON -->
+  <section class="pillar pillar--drone" id="dron" data-theme="dark">
+    <div class="wrap pillar__grid pillar__grid--rev">
+      <div class="pillar__copy">
+        <p class="label">(04) {{ t('Desde el aire', 'From the air') }}</p>
+        <h2 class="title">{{ t('El plano que<br>nadie más tiene.', 'The shot<br>no one else has.') }}</h2>
+        <p class="pillar__lead">{{ t('Con nuestro dron DJI compacto grabamos tomas aéreas que cambian por completo un vídeo: la entrada a un evento, un local visto desde arriba, una finca al atardecer o un recorrido por la ciudad.', 'With our compact DJI drone we capture aerial shots that completely change a video: the arrival at an event, a venue from above, an estate at sunset or a flight over the city.') }}</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#check"/></svg>{{ t('Eventos al aire libre, celebraciones y festivales', 'Outdoor events, company celebrations and festivals') }}</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>{{ t('Locales, fincas, hoteles e inmobiliaria', 'Venues, estates, hotels and real estate') }}</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>{{ t('Promoción turística y de marca', 'Tourism and brand promotion') }}</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>{{ t('Volamos donde la normativa lo permite y lo comprobamos antes', 'We fly wherever the rules allow, and check beforehand') }}</li>
+        </ul>
+      </div>
+      <div class="pillar__stage stage3d" data-orbit data-cursor="{{ t('Girar', 'Rotate') }}">
+        <canvas class="stage3d__gl" data-scene="drone" role="img" aria-label="{{ t('Dron compacto en 3D en vuelo. Arrastra para girarlo.', '3D compact drone in flight. Drag to rotate it.') }}"></canvas>
+        {% include 'partials/drag_hint.html' %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO Y SHOWREEL -->
+  <section class="gearlist" data-theme="light">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">(05) {{ t('Equipo', 'Gear') }}</p>
+        <h2 class="title" data-reveal>{{ t('Herramientas<br>de cine.', 'Cinema-grade<br>tools.') }}</h2>
+      </div>
+      <div class="gearlist__grid">
+        <div class="gearcard" data-reveal><span class="gearcard__k">{{ t('Cámara', 'Camera') }}</span><h3>{{ t('Sony profesional', 'Professional Sony') }}</h3><p>{{ t('Cámara de cine para una imagen limpia, con poca luz y con margen para el color en edición.', 'A cinema camera for clean images, low-light shooting and plenty of room for colour in the edit.') }}</p></div>
+        <div class="gearcard" data-reveal><span class="gearcard__k">{{ t('Dron', 'Drone') }}</span><h3>{{ t('DJI compacto', 'Compact DJI') }}</h3><p>{{ t('Ligero, rápido de desplegar y perfecto para tomas aéreas en eventos y exteriores.', 'Light, quick to deploy and perfect for aerial shots at events and outdoors.') }}</p></div>
+        <div class="gearcard" data-reveal><span class="gearcard__k">{{ t('Postproducción', 'Post-production') }}</span><h3>{{ t('Edición y color', 'Editing and colour') }}</h3><p>{{ t('Montaje, corrección de color, sonido y títulos en formatos para redes, web y pantallas.', 'Cutting, colour correction, sound and titles in formats for social media, web and screens.') }}</p></div>
+      </div>
+
+      <div class="reel" id="showreel" data-reveal>
+        <div class="reel__frame">
+          <div class="suite__safe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="reel__copy">
+            <p class="label">{{ t('Showreel', 'Showreel') }}</p>
+            <h3>{{ t('Muy pronto, aquí.', 'Coming soon, right here.') }}</h3>
+            <p>{{ t('Estamos montando nuestro showreel con los últimos trabajos.', 'We are cutting our showreel with our latest work.') }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="steps4" data-theme="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">(06) {{ t('Cómo trabajamos', 'How we work') }}</p>
+        <h2 class="title" data-reveal>{{ t('De la idea<br>a la pantalla.', 'From idea<br>to screen.') }}</h2>
+      </div>
+      <ol class="steps4__list">
+        <li data-reveal><span>01</span><h3>{{ t('Idea y guion', 'Idea and script') }}</h3><p>{{ t('Hablamos del evento o del anuncio, qué quieres transmitir y dónde se va a ver.', 'We talk about the event or ad, what you want to convey and where it will be watched.') }}</p></li>
+        <li data-reveal><span>02</span><h3>{{ t('Grabación', 'Shooting') }}</h3><p>{{ t('Cámara, dron y lo que haga falta, sin interrumpir lo que está pasando.', 'Camera, drone and whatever it takes, without interrupting what is going on.') }}</p></li>
+        <li data-reveal><span>03</span><h3>{{ t('Edición', 'Editing') }}</h3><p>{{ t('Montaje, color, música y títulos. Te enseñamos una primera versión y la ajustamos.', 'Cutting, colour, music and titles. We show you a first version and fine-tune it.') }}</p></li>
+        <li data-reveal><span>04</span><h3>{{ t('Entrega', 'Delivery') }}</h3><p>{{ t('En los formatos que necesites: horizontal, vertical para redes o para pantallas.', 'In the formats you need: landscape, vertical for social media or for screens.') }}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta-final" data-theme="dark">
+    <div class="wrap">
+      <h2 class="contact__big" data-split>{{ t('¿Grabamos?', 'Shall we roll?') }}</h2>
+      <div class="cta-final__actions">
+        <a class="btn" href="{{ url('proyecto') }}?servicios=video" data-magnetic><span>{{ t('Cuéntanos tu evento', 'Tell us about your event') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn--ghost" href="{{ url('home', anchor='contacto') }}" data-magnetic><span>{{ t('Escribirnos', 'Write to us') }}</span></a>
+      </div>
+    </div>
+  </section>
+
+  {% set others = ['marketing', 'web'] %}
+  {% include 'partials/other_areas.html' %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ asset('js/suite.js') }}" defer></script>
+  <script type="module" src="{{ asset('js/3d/site.js') }}"></script>
+{% endblock %}

@@ -2,8 +2,46 @@
   "es": {
     "steps": [
       {
+        "title": "Qué buscas",
+        "intro": "Elige una o varias cosas. Si lo quieres todo, mejor: es donde más partido le sacamos.",
+        "fields": [
+          {
+            "id": "servicios",
+            "type": "multi",
+            "label": "¿Qué te interesa?",
+            "required": true,
+            "options": [
+              {
+                "v": "web",
+                "l": "Una web a medida"
+              },
+              {
+                "v": "plantilla",
+                "l": "Una plantilla de mi sector"
+              },
+              {
+                "v": "app",
+                "l": "Una app"
+              },
+              {
+                "v": "video",
+                "l": "Vídeo y fotografía"
+              },
+              {
+                "v": "marketing",
+                "l": "Marketing y redes"
+              },
+              {
+                "v": "todo",
+                "l": "Todo junto"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": "Tu negocio",
-        "intro": "Empecemos por lo básico. Con esto ya podemos imaginar tu web.",
+        "intro": "Cuéntanos lo básico de tu negocio, tu marca o tu evento.",
         "fields": [
           {
             "id": "nombre_negocio",
@@ -25,6 +63,10 @@
               {
                 "v": "ocio",
                 "l": "Ocio nocturno"
+              },
+              {
+                "v": "eventos",
+                "l": "Eventos y fiestas"
               },
               {
                 "v": "salud",
@@ -115,12 +157,12 @@
       },
       {
         "title": "Objetivos",
-        "intro": "Una buena web empieza por saber qué tiene que conseguir.",
+        "intro": "Todo empieza por saber qué tiene que conseguir.",
         "fields": [
           {
             "id": "objetivos",
             "type": "multi",
-            "label": "¿Qué debe conseguir tu web?",
+            "label": "¿Qué quieres conseguir?",
             "required": true,
             "options": [
               {
@@ -138,6 +180,10 @@
               {
                 "v": "trabajos",
                 "l": "Enseñar mis trabajos"
+              },
+              {
+                "v": "redes",
+                "l": "Más visibilidad en redes"
               },
               {
                 "v": "confianza",
@@ -202,8 +248,211 @@
         ]
       },
       {
+        "title": "Vídeo",
+        "when": [
+          "video"
+        ],
+        "intro": "Cuéntanos qué quieres grabar y dónde se va a ver.",
+        "fields": [
+          {
+            "id": "video_tipo",
+            "type": "multi",
+            "label": "¿Qué quieres grabar?",
+            "required": true,
+            "options": [
+              {
+                "v": "evento",
+                "l": "Un evento"
+              },
+              {
+                "v": "fiesta",
+                "l": "Una fiesta o discoteca"
+              },
+              {
+                "v": "publicidad",
+                "l": "Un vídeo publicitario"
+              },
+              {
+                "v": "redes",
+                "l": "Contenido para redes"
+              },
+              {
+                "v": "corporativo",
+                "l": "Un vídeo corporativo"
+              },
+              {
+                "v": "dron",
+                "l": "Tomas aéreas con dron"
+              }
+            ]
+          },
+          {
+            "id": "video_fecha",
+            "type": "text",
+            "label": "¿Cuándo y dónde? (si hay fecha)",
+            "placeholder": "Ej.: 14 de marzo, Burgos"
+          },
+          {
+            "id": "video_uso",
+            "type": "multi",
+            "label": "¿Dónde se va a ver?",
+            "options": [
+              {
+                "v": "redes",
+                "l": "Redes sociales"
+              },
+              {
+                "v": "web",
+                "l": "Mi web"
+              },
+              {
+                "v": "pantallas",
+                "l": "Pantallas o proyecciones"
+              },
+              {
+                "v": "anuncios",
+                "l": "Anuncios"
+              }
+            ]
+          },
+          {
+            "id": "video_dron",
+            "type": "single",
+            "label": "¿Tomas con dron?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Sí, las quiero"
+              },
+              {
+                "v": "quizas",
+                "l": "Si el sitio lo permite"
+              },
+              {
+                "v": "no",
+                "l": "No hace falta"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Marketing",
+        "when": [
+          "marketing"
+        ],
+        "intro": "Así sabremos de dónde partimos y a dónde quieres llegar.",
+        "fields": [
+          {
+            "id": "mk_objetivo",
+            "type": "single",
+            "label": "¿Cuál es tu objetivo principal?",
+            "required": true,
+            "options": [
+              {
+                "v": "seguidores",
+                "l": "Más seguidores y alcance"
+              },
+              {
+                "v": "clientes",
+                "l": "Más clientes y contactos"
+              },
+              {
+                "v": "ventas",
+                "l": "Más ventas online"
+              },
+              {
+                "v": "local",
+                "l": "Llenar mi local o eventos"
+              },
+              {
+                "v": "marca",
+                "l": "Que conozcan mi marca"
+              }
+            ]
+          },
+          {
+            "id": "mk_redes",
+            "type": "multi",
+            "label": "¿Dónde estás hoy?",
+            "options": [
+              {
+                "v": "instagram",
+                "l": "Instagram"
+              },
+              {
+                "v": "tiktok",
+                "l": "TikTok"
+              },
+              {
+                "v": "facebook",
+                "l": "Facebook"
+              },
+              {
+                "v": "linkedin",
+                "l": "LinkedIn"
+              },
+              {
+                "v": "youtube",
+                "l": "YouTube"
+              },
+              {
+                "v": "google",
+                "l": "Ficha de Google"
+              },
+              {
+                "v": "ninguna",
+                "l": "En ninguna"
+              }
+            ]
+          },
+          {
+            "id": "mk_gestion",
+            "type": "single",
+            "label": "¿Quién lleva tus redes ahora?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "Yo mismo"
+              },
+              {
+                "v": "nadie",
+                "l": "Nadie"
+              },
+              {
+                "v": "otra",
+                "l": "Otra empresa"
+              },
+              {
+                "v": "empezar",
+                "l": "Aún no tengo"
+              }
+            ]
+          },
+          {
+            "id": "mk_anuncios",
+            "type": "single",
+            "label": "¿Anuncios de pago?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Sí"
+              },
+              {
+                "v": "probar",
+                "l": "Me gustaría probar"
+              },
+              {
+                "v": "no",
+                "l": "Prefiero no"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": "Contenido",
-        "intro": "Elige las partes que tendría tu web. Las verás en la vista previa.",
+        "intro": "Elige las partes que tendría tu web. Las verás en tu plantilla.",
         "fields": [
           {
             "id": "secciones",
@@ -310,6 +559,10 @@
               }
             ]
           }
+        ],
+        "when": [
+          "web",
+          "plantilla"
         ]
       },
       {
@@ -380,6 +633,11 @@
             "label": "Webs que te gustan (opcional)",
             "placeholder": "Pega uno o varios enlaces"
           }
+        ],
+        "when": [
+          "web",
+          "plantilla",
+          "app"
         ]
       },
       {
@@ -463,6 +721,11 @@
               }
             ]
           }
+        ],
+        "when": [
+          "web",
+          "plantilla",
+          "app"
         ]
       },
       {
@@ -472,7 +735,7 @@
           {
             "id": "plazo",
             "type": "single",
-            "label": "¿Para cuándo la necesitas?",
+            "label": "¿Para cuándo lo necesitas?",
             "required": true,
             "options": [
               {
@@ -536,8 +799,46 @@
   "en": {
     "steps": [
       {
+        "title": "What you need",
+        "intro": "Pick one or more. If you want it all, even better: that is where we get the most out of it.",
+        "fields": [
+          {
+            "id": "servicios",
+            "type": "multi",
+            "label": "What are you interested in?",
+            "required": true,
+            "options": [
+              {
+                "v": "web",
+                "l": "A custom website"
+              },
+              {
+                "v": "plantilla",
+                "l": "A template for my sector"
+              },
+              {
+                "v": "app",
+                "l": "An app"
+              },
+              {
+                "v": "video",
+                "l": "Video and photography"
+              },
+              {
+                "v": "marketing",
+                "l": "Marketing and social media"
+              },
+              {
+                "v": "todo",
+                "l": "All of it"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": "Your business",
-        "intro": "Let's start with the basics. This is already enough to picture your website.",
+        "intro": "Tell us the basics about your business, brand or event.",
         "fields": [
           {
             "id": "nombre_negocio",
@@ -559,6 +860,10 @@
               {
                 "v": "ocio",
                 "l": "Nightlife"
+              },
+              {
+                "v": "eventos",
+                "l": "Events and parties"
               },
               {
                 "v": "salud",
@@ -649,12 +954,12 @@
       },
       {
         "title": "Goals",
-        "intro": "A good website starts with knowing what it has to achieve.",
+        "intro": "It all starts with knowing what it needs to achieve.",
         "fields": [
           {
             "id": "objetivos",
             "type": "multi",
-            "label": "What should your website achieve?",
+            "label": "What do you want to achieve?",
             "required": true,
             "options": [
               {
@@ -672,6 +977,10 @@
               {
                 "v": "trabajos",
                 "l": "Show my work"
+              },
+              {
+                "v": "redes",
+                "l": "More visibility on social media"
               },
               {
                 "v": "confianza",
@@ -736,8 +1045,211 @@
         ]
       },
       {
+        "title": "Video",
+        "when": [
+          "video"
+        ],
+        "intro": "Tell us what you want to film and where it will be watched.",
+        "fields": [
+          {
+            "id": "video_tipo",
+            "type": "multi",
+            "label": "What do you want to film?",
+            "required": true,
+            "options": [
+              {
+                "v": "evento",
+                "l": "An event"
+              },
+              {
+                "v": "fiesta",
+                "l": "A party or nightclub"
+              },
+              {
+                "v": "publicidad",
+                "l": "A commercial"
+              },
+              {
+                "v": "redes",
+                "l": "Social media content"
+              },
+              {
+                "v": "corporativo",
+                "l": "A corporate video"
+              },
+              {
+                "v": "dron",
+                "l": "Aerial drone shots"
+              }
+            ]
+          },
+          {
+            "id": "video_fecha",
+            "type": "text",
+            "label": "When and where? (if there's a date)",
+            "placeholder": "E.g. 14 March, Burgos"
+          },
+          {
+            "id": "video_uso",
+            "type": "multi",
+            "label": "Where will it be watched?",
+            "options": [
+              {
+                "v": "redes",
+                "l": "Social media"
+              },
+              {
+                "v": "web",
+                "l": "My website"
+              },
+              {
+                "v": "pantallas",
+                "l": "Screens or projections"
+              },
+              {
+                "v": "anuncios",
+                "l": "Ads"
+              }
+            ]
+          },
+          {
+            "id": "video_dron",
+            "type": "single",
+            "label": "Drone shots?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Yes, please"
+              },
+              {
+                "v": "quizas",
+                "l": "If the location allows"
+              },
+              {
+                "v": "no",
+                "l": "Not needed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Marketing",
+        "when": [
+          "marketing"
+        ],
+        "intro": "So we know where we start and where you want to go.",
+        "fields": [
+          {
+            "id": "mk_objetivo",
+            "type": "single",
+            "label": "What is your main goal?",
+            "required": true,
+            "options": [
+              {
+                "v": "seguidores",
+                "l": "More followers and reach"
+              },
+              {
+                "v": "clientes",
+                "l": "More customers and leads"
+              },
+              {
+                "v": "ventas",
+                "l": "More online sales"
+              },
+              {
+                "v": "local",
+                "l": "Fill my venue or events"
+              },
+              {
+                "v": "marca",
+                "l": "Brand awareness"
+              }
+            ]
+          },
+          {
+            "id": "mk_redes",
+            "type": "multi",
+            "label": "Where are you today?",
+            "options": [
+              {
+                "v": "instagram",
+                "l": "Instagram"
+              },
+              {
+                "v": "tiktok",
+                "l": "TikTok"
+              },
+              {
+                "v": "facebook",
+                "l": "Facebook"
+              },
+              {
+                "v": "linkedin",
+                "l": "LinkedIn"
+              },
+              {
+                "v": "youtube",
+                "l": "YouTube"
+              },
+              {
+                "v": "google",
+                "l": "Google profile"
+              },
+              {
+                "v": "ninguna",
+                "l": "Nowhere yet"
+              }
+            ]
+          },
+          {
+            "id": "mk_gestion",
+            "type": "single",
+            "label": "Who runs your social media now?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "Me"
+              },
+              {
+                "v": "nadie",
+                "l": "Nobody"
+              },
+              {
+                "v": "otra",
+                "l": "Another company"
+              },
+              {
+                "v": "empezar",
+                "l": "I don't have any yet"
+              }
+            ]
+          },
+          {
+            "id": "mk_anuncios",
+            "type": "single",
+            "label": "Paid ads?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Yes"
+              },
+              {
+                "v": "probar",
+                "l": "I'd like to try"
+              },
+              {
+                "v": "no",
+                "l": "I'd rather not"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": "Content",
-        "intro": "Choose the parts your site would have. You'll see them in the preview.",
+        "intro": "Choose the parts your website would have. You will see them in your template.",
         "fields": [
           {
             "id": "secciones",
@@ -844,6 +1356,10 @@
               }
             ]
           }
+        ],
+        "when": [
+          "web",
+          "plantilla"
         ]
       },
       {
@@ -914,6 +1430,11 @@
             "label": "Websites you like (optional)",
             "placeholder": "Paste one or more links"
           }
+        ],
+        "when": [
+          "web",
+          "plantilla",
+          "app"
         ]
       },
       {
@@ -997,6 +1518,11 @@
               }
             ]
           }
+        ],
+        "when": [
+          "web",
+          "plantilla",
+          "app"
         ]
       },
       {

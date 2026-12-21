@@ -1,1 +1,0 @@
-import{a as e}from"./chunks/chunk-K4ATWSUM.js";import{h as c}from"./chunks/chunk-ADBYWC47.js";if(c()){let a=document.querySelector('canvas[data-scene="map"]');if(a)try{e(a)}catch(o){console.warn("3D:",o)}}

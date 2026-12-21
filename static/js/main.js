@@ -205,6 +205,8 @@
     });
   }
   observeReveals();
+  // El diagrama de las tres áreas se junta al entrar en pantalla
+  $$('[data-venn]').forEach((el) => io.observe(el));
 
   /* -------------------------------------------- Textos que se iluminan con el scroll */
   const wordBlocks = $$('[data-words]').map((el) => {
@@ -552,7 +554,7 @@
         const o = q.options[answers[k]];
         if (o) Object.entries(o.score).forEach(([key, v]) => { score[key] = (score[key] || 0) + v; });
       });
-      const order = ['corporativa', 'landing', 'tienda', 'app', 'pack'];
+      const order = ['sinergia', 'corporativa', 'landing', 'tienda', 'app', 'pack', 'video', 'marketing'];
       const best = order.reduce((a, b) => ((score[b] || 0) > (score[a] || 0) ? b : a), order[0]);
       const r = data.results[best];
       count.textContent = '';

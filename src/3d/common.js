@@ -158,3 +158,94 @@ export function makeNoise(seed = 1) {
     return 32 * (n0 + n1 + n2 + n3);
   };
 }
+
+/**
+ * Girar un modelo arrastrando con el ratón o el dedo, con inercia.
+ * En pantallas táctiles solo gira a los lados, para no bloquear el scroll de la página.
+ * Si nadie lo toca, vuelve poco a poco a un balanceo suave.
+ */
+export function orbitDrag(S, canvas, opts = {}) {
+  const o = Object.assign({ yaw: 0, pitch: 0.15, minP: -0.2, maxP: 0.6, sway: 0.35, swaySpeed: 0.35, idle: 3 }, opts);
+  const stage = canvas.closest('[data-orbit]') || canvas.parentElement;
+  const rot = { yaw: o.yaw, pitch: o.pitch, vy: 0, vp: 0 };
+  let drag = null, last = -1e9, t = 0;
+  const redraw = () => { if (S.reduced && o.onRedraw) o.onRedraw(); };
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    rot.vy = rot.vp = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* nada */ }
+    stage.classList.add('is-dragging');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    rot.vy = dx * 0.009; rot.vp = e.pointerType === 'touch' ? 0 : dy * 0.006;
+    rot.yaw += rot.vy; rot.pitch = clamp(rot.pitch + rot.vp, o.minP, o.maxP);
+    last = t;
+    stage.classList.add('is-touched');
+    redraw();
+  });
+  const end = () => { drag = null; last = t; stage.classList.remove('is-dragging'); };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('dblclick', () => {
+    rot.yaw = o.yaw + Math.round((rot.yaw - o.yaw) / (Math.PI * 2)) * Math.PI * 2; rot.pitch = o.pitch; redraw();
+  });
+  return {
+    rot,
+    update(time, still) {
+      t = time;
+      if (!drag && !still) {
+        rot.yaw += rot.vy; rot.pitch = clamp(rot.pitch + rot.vp, o.minP, o.maxP);
+        rot.vy *= 0.94; rot.vp *= 0.9;
+        if (time - last > o.idle) {
+          const turns = Math.round((rot.yaw - o.yaw) / (Math.PI * 2)) * Math.PI * 2;
+          rot.yaw = lerp(rot.yaw, o.yaw + turns + Math.sin(time * o.swaySpeed) * o.sway, 0.012);
+          rot.pitch = lerp(rot.pitch, o.pitch, 0.02);
+        }
+      }
+      return rot;
+    },
+    /** Coloca la cámara en órbita alrededor de "target" a la distancia indicada. */
+    place(camera, dist, target = { x: 0, y: 0, z: 0 }) {
+      camera.position.set(target.x, target.y + Math.sin(rot.pitch) * dist, target.z + Math.cos(rot.pitch) * dist);
+      camera.lookAt(target.x, target.y, target.z);
+    }
+  };
+}
+
+/** Geometría de rectángulo redondeado plano, con UV de 0 a 1. */
+export function roundedRectGeo(w, h, r, seg = 10) {
+  const s = new THREE.Shape();
+  const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const g = new THREE.ShapeGeometry(s, seg);
+  const uv = g.attributes.uv, pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - x) / w, (pos.getY(i) - y) / h);
+  return g;
+}
+
+/** Brillo verde-azul y sombra suave para el suelo de una escena. */
+export function floor(w = 9, h = 5) {
+  const g = new THREE.Group();
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: radialTexture('rgba(59,130,246,0.35)', 'rgba(34,197,94,0)'), transparent: true, depthWrite: false }));
+  glow.rotation.x = -Math.PI / 2; glow.position.y = -0.01;
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.55, h * 0.7), new THREE.MeshBasicMaterial({ map: radialTexture('rgba(0,0,0,0.85)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002;
+  g.add(glow, shadow);
+  g.userData = { glow, shadow };
+  return g;
+}
+
+/** Luces de la marca: principal blanca y contraluces verde y azul. */
+export function brandLights(scene, k = 1) {
+  const key = new THREE.DirectionalLight(0xffffff, 1.6 * k); key.position.set(3, 6, 5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.5 * k); fill.position.set(-4, 3, -5); scene.add(fill);
+  const rimG = new THREE.PointLight(0x22C55E, 30 * k, 20, 2); rimG.position.set(-4, 2, -3); scene.add(rimG);
+  const rimB = new THREE.PointLight(0x3B82F6, 36 * k, 20, 2); rimB.position.set(4, 3, -3); scene.add(rimB);
+  return { key, fill, rimG, rimB };
+}

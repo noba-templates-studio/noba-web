@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}{{ t('Diseña tu proyecto — Noba, diseño web en Burgos', 'Plan your project — Noba, web design in Burgos') }}{% endblock %}
-{% block description %}{{ t('Responde unas preguntas sobre tu negocio, recibe una recomendación y abre al momento una plantilla con tu nombre, tus textos y tu estilo.', 'Answer a few questions about your business, get a recommendation and instantly open a template with your name, copy and style.') }}{% endblock %}
+{% block title %}{{ t('Diseña tu proyecto — Noba, agencia de marketing en Burgos', 'Plan your project — Noba, marketing agency in Burgos') }}{% endblock %}
+{% block description %}{{ t('Elige web, plantilla, app, vídeo o marketing, responde unas preguntas y recibe una propuesta al momento, con una plantilla personalizada si buscas web.', 'Choose a website, template, app, video or marketing, answer a few questions and get an instant proposal, with a personalised template if you want a website.') }}{% endblock %}
 {% block head %}<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Cormorant+Garamond:wght@600&family=Unbounded:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">{% endblock %}
 {% block main %}
   <section class="phero" data-theme="dark">
@@ -10,11 +10,11 @@
         <h1 class="phero__title"><span class="line"><span>{{ t('Diseña tu', 'Plan your') }}</span></span><span class="line"><span class="grad">{{ t('proyecto.', 'project.') }}</span></span></h1>
       </div>
       <div class="phero__side">
-        <p class="phero__lead">{{ t('Las mismas preguntas que te haríamos en la primera reunión. Al terminar verás nuestra recomendación y una vista previa de tu web que podrás ajustar a tu gusto.', "The same questions we'd ask in a first meeting. At the end you'll see our recommendation and a preview of your website you can fine-tune.") }}</p>
+        <p class="phero__lead">{{ t('Las mismas preguntas que te haríamos en la primera reunión. Elige lo que te interesa (web, plantilla, app, vídeo o marketing) y al terminar verás nuestra propuesta. Si buscas web, también tu plantilla personalizada.', "The same questions we'd ask in a first meeting. Pick what you're interested in (website, template, app, video or marketing) and at the end you'll see our proposal. If you want a website, your personalised template too.") }}</p>
         <ul class="phero__steps">
-          <li><b>1</b>{{ t('Cuéntanos tu negocio', 'Tell us about your business') }}</li>
-          <li><b>2</b>{{ t('Recibe una recomendación', 'Get a recommendation') }}</li>
-          <li><b>3</b>{{ t('Mira y ajusta tu web en vivo', 'See and adjust your site live') }}</li>
+          <li><b>1</b>{{ t('Elige qué necesitas', 'Choose what you need') }}</li>
+          <li><b>2</b>{{ t('Cuéntanos tu negocio', 'Tell us about your business') }}</li>
+          <li><b>3</b>{{ t('Recibe tu propuesta', 'Get your proposal') }}</li>
         </ul>
       </div>
     </div>
@@ -51,6 +51,20 @@
             <p data-prop-desc></p>
           </div>
           <ul data-prop-list></ul>
+        </div>
+        <div class="prop-areas">
+          <a class="prop-area" href="{{ url('audiovisual') }}" data-prop-area="video" hidden>
+            <span class="prop-area__k">{{ t('Audiovisual', 'Video') }}</span>
+            <b>{{ t('Hablamos de tu grabación', "Let's talk about your shoot") }}</b>
+            <span>{{ t('Con lo que nos cuentas preparamos la idea, el plan de grabación y los formatos de entrega.', 'With what you tell us we prepare the idea, the shooting plan and the delivery formats.') }}</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="prop-area" href="{{ url('marketing') }}" data-prop-area="marketing" hidden>
+            <span class="prop-area__k">Marketing</span>
+            <b>{{ t('Preparamos tu estrategia', 'We prepare your strategy') }}</b>
+            <span>{{ t('Analizamos dónde estás y te proponemos un plan con canales, contenidos y objetivos medibles.', 'We analyse where you are and propose a plan with channels, content and measurable goals.') }}</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -110,8 +124,8 @@
 
     <div class="wrap send">
       <div class="send__copy">
-        <h2 class="title">{{ t('¿Te gusta?<br>Hagámosla real.', 'Like it?<br>Let’s make it real.') }}</h2>
-        <p>{{ t('Envíanos tu proyecto con esta configuración y te respondemos en menos de 48 horas con los siguientes pasos. Sin compromiso.', "Send us your project with this setup and we'll reply within 48 hours with next steps. No commitment.") }}</p>
+        <h2 class="title">{{ t('¿Te gusta?<br>Hagámoslo real.', 'Like it?<br>Let’s make it real.') }}</h2>
+        <p>{{ t('Envíanos tu proyecto y te respondemos en menos de 48 horas con los siguientes pasos. Sin compromiso.', "Send us your project and we'll reply within 48 hours with next steps. No commitment.") }}</p>
         <a class="booking" href="#" data-booking target="_blank" rel="noopener" data-magnetic>
           <svg aria-hidden="true"><use href="#calendar"/></svg>
           <span><b>{{ t('Prefiero hablarlo: reservar llamada', "I'd rather talk: book a call") }}</b><small>{{ t('Elige día y hora', 'Pick a day and time') }}</small></span>

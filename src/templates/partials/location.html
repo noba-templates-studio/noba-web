@@ -5,7 +5,7 @@
   </div>
   <div class="wrap location__grid">
     <div class="location__copy">
-      <p class="label">(09) {{ t('Dónde estamos', 'Where we are') }}</p>
+      <p class="label">({{ loc_n|default('09') }}) {{ t('Dónde estamos', 'Where we are') }}</p>
       <h2 class="title" data-reveal>{{ t('Desde Burgos,<br>para todas partes.', 'From Burgos,<br>to anywhere.') }}</h2>
       <p class="location__lead" data-reveal>{{ t('Si estás en la ciudad, nos tomamos un café y lo vemos en persona. Si no, trabajamos en remoto contigo desde cualquier punto de España, con el mismo trato cercano.', "If you're in town, let's grab a coffee and talk in person. If not, we work remotely with you from anywhere in Spain, just as closely.") }}</p>
       <ul class="location__modes" data-reveal>

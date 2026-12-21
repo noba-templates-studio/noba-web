@@ -33,6 +33,9 @@ CONFIG = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
 # --------------------------------------------------------------------------
 PAGES = [
     {'id': 'home', 'tpl': 'pages/home.html', 'path': {'es': '', 'en': 'en/'}},
+    {'id': 'web', 'tpl': 'pages/web.html', 'path': {'es': 'web-y-apps/', 'en': 'en/web-and-apps/'}},
+    {'id': 'audiovisual', 'tpl': 'pages/audiovisual.html', 'path': {'es': 'audiovisual/', 'en': 'en/video/'}},
+    {'id': 'marketing', 'tpl': 'pages/marketing.html', 'path': {'es': 'marketing/', 'en': 'en/marketing/'}},
     {'id': 'proyecto', 'tpl': 'pages/proyecto.html', 'path': {'es': 'proyecto/', 'en': 'en/project/'}},
     {'id': 'sobre', 'tpl': 'pages/sobre.html', 'path': {'es': 'sobre-noba/', 'en': 'en/about/'}},
     {'id': 'plantillas', 'tpl': 'pages/plantillas.html', 'path': {'es': 'plantillas/', 'en': 'en/templates/'}},

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const three = process.env.THREE_DIR || path.resolve(here, '../../node_modules/three');
 await build({
-  entryPoints: { home: path.join(here, 'home-entry.js'), map: path.join(here, 'map-entry.js'), demo: path.join(here, 'demo-entry.js') },
+  entryPoints: { site: path.join(here, 'site-entry.js'), demo: path.join(here, 'demo-entry.js') },
   outdir: path.resolve(here, '../../static/js/3d'),
   bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2020',
   chunkNames: 'chunks/[name]-[hash]', legalComments: 'linked',

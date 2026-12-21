@@ -31,7 +31,7 @@ An app makes sense if:
 - You or your team work **away from the office**, on site, on the road or visiting clients.
 - Your customers **come back often** and would like you one tap away.
 
-That's what we did with NobaVolt for an electrician: quotes and invoices as PDFs from the phone, right on site.
+For example, an electrician can create quotes and invoices as PDFs from their phone, right on site.
 
 ## And both?
 

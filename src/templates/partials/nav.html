@@ -4,8 +4,9 @@
     <span class="brand__word">noba</span>
   </a>
   <nav class="nav__links" aria-label="{{ t('Principal', 'Main') }}">
-    <a href="{{ url('home', anchor='servicios') }}">{{ t('Servicios', 'Services') }}</a>
-    <a href="{{ url('plantillas') }}" {% if page_id == 'plantillas' %}aria-current="page"{% endif %}>{{ t('Plantillas', 'Templates') }}</a>
+    <a href="{{ url('web') }}" {% if page_id in ['web', 'plantillas'] %}aria-current="page"{% endif %}>{{ t('Web y apps', 'Web & apps') }}</a>
+    <a href="{{ url('audiovisual') }}" {% if page_id == 'audiovisual' %}aria-current="page"{% endif %}>{{ t('Audiovisual', 'Video') }}</a>
+    <a href="{{ url('marketing') }}" {% if page_id == 'marketing' %}aria-current="page"{% endif %}>Marketing</a>
     <a href="{{ url('proyecto') }}" {% if page_id == 'proyecto' %}aria-current="page"{% endif %}>{{ t('Tu proyecto', 'Your project') }}</a>
     <a href="{{ url('sobre') }}" {% if page_id == 'sobre' %}aria-current="page"{% endif %}>{{ t('Sobre Noba', 'About') }}</a>
     <a href="{{ url('blog') }}" {% if page_id == 'blog' or page_id.startswith('post-') %}aria-current="page"{% endif %}>Blog</a>
@@ -21,12 +22,13 @@
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="{{ t('Menú móvil', 'Mobile menu') }}">
-    <a href="{{ url('home', anchor='servicios') }}"><small>01</small>{{ t('Servicios', 'Services') }}</a>
-    <a href="{{ url('plantillas') }}"><small>02</small>{{ t('Plantillas', 'Templates') }}</a>
-    <a href="{{ url('proyecto') }}"><small>03</small>{{ t('Tu proyecto', 'Your project') }}</a>
-    <a href="{{ url('sobre') }}"><small>04</small>{{ t('Sobre Noba', 'About') }}</a>
-    <a href="{{ url('blog') }}"><small>05</small>Blog</a>
-    <a href="{{ url('home', anchor='contacto') }}"><small>06</small>{{ t('Contacto', 'Contact') }}</a>
+    <a href="{{ url('web') }}"><small>01</small>{{ t('Web y apps', 'Web & apps') }}</a>
+    <a href="{{ url('audiovisual') }}"><small>02</small>{{ t('Audiovisual', 'Video') }}</a>
+    <a href="{{ url('marketing') }}"><small>03</small>Marketing</a>
+    <a href="{{ url('proyecto') }}"><small>04</small>{{ t('Tu proyecto', 'Your project') }}</a>
+    <a href="{{ url('sobre') }}"><small>05</small>{{ t('Sobre Noba', 'About') }}</a>
+    <a href="{{ url('blog') }}"><small>06</small>Blog</a>
+    <a href="{{ url('home', anchor='contacto') }}"><small>07</small>{{ t('Contacto', 'Contact') }}</a>
   </nav>
   {% if alt_url and alt_url|length > 1 %}
   <a class="menu__lang" href="{{ alt_url['en' if lang == 'es' else 'es'] }}" hreflang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>

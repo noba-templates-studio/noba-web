@@ -6,24 +6,27 @@
         "q": "¿Qué tipo de negocio tienes?",
         "options": [
           {
-            "label": "Hostelería u ocio",
+            "label": "Hostelería u ocio nocturno",
             "value": "hosteleria",
             "score": {
-              "corporativa": 1
+              "video": 1,
+              "marketing": 1
             }
           },
           {
             "label": "Tienda o comercio",
             "value": "comercio",
             "score": {
-              "tienda": 2
+              "tienda": 2,
+              "marketing": 1
             }
           },
           {
-            "label": "Salud o bienestar",
+            "label": "Salud, belleza o bienestar",
             "value": "salud",
             "score": {
-              "corporativa": 1
+              "corporativa": 1,
+              "marketing": 1
             }
           },
           {
@@ -42,6 +45,13 @@
             }
           },
           {
+            "label": "Organizo eventos o fiestas",
+            "value": "eventos",
+            "score": {
+              "video": 3
+            }
+          },
+          {
             "label": "Creativo (foto, vídeo, diseño)",
             "value": "creativo",
             "score": {
@@ -56,6 +66,55 @@
         ]
       },
       {
+        "id": "need",
+        "q": "¿Qué te gustaría tener primero?",
+        "options": [
+          {
+            "label": "Una web nueva o renovada",
+            "value": "web",
+            "score": {
+              "corporativa": 3,
+              "landing": 1
+            }
+          },
+          {
+            "label": "Una plantilla lista en poco tiempo",
+            "value": "plantilla",
+            "score": {
+              "landing": 4
+            }
+          },
+          {
+            "label": "Una app para organizar mi negocio",
+            "value": "app",
+            "score": {
+              "app": 5
+            }
+          },
+          {
+            "label": "Vídeos profesionales",
+            "value": "video",
+            "score": {
+              "video": 5
+            }
+          },
+          {
+            "label": "Crecer en redes sociales",
+            "value": "marketing",
+            "score": {
+              "marketing": 5
+            }
+          },
+          {
+            "label": "Un poco de todo",
+            "value": "todo",
+            "score": {
+              "sinergia": 5
+            }
+          }
+        ]
+      },
+      {
         "id": "goal",
         "q": "¿Qué quieres conseguir, sobre todo?",
         "options": [
@@ -64,42 +123,52 @@
             "value": "contacto",
             "score": {
               "landing": 2,
-              "corporativa": 1
+              "marketing": 1
             }
           },
           {
-            "label": "Explicar bien todo lo que hago",
-            "value": "imagen",
-            "score": {
-              "corporativa": 3
-            }
-          },
-          {
-            "label": "Vender por internet",
+            "label": "Vender más, también por internet",
             "value": "vender",
             "score": {
-              "tienda": 4
+              "tienda": 3,
+              "marketing": 2
             }
           },
           {
-            "label": "Organizar mi trabajo (presupuestos, citas, stock)",
+            "label": "Una imagen más profesional",
+            "value": "imagen",
+            "score": {
+              "corporativa": 2,
+              "video": 2
+            }
+          },
+          {
+            "label": "Organizar mi trabajo",
             "value": "gestion",
             "score": {
               "app": 4
             }
           },
           {
-            "label": "Recibir reservas o citas online",
-            "value": "reservas",
+            "label": "Más seguidores y más alcance",
+            "value": "alcance",
             "score": {
-              "corporativa": 2,
-              "pack": 1
+              "marketing": 3,
+              "video": 1
+            }
+          },
+          {
+            "label": "Llenar mi local o mis eventos",
+            "value": "llenar",
+            "score": {
+              "marketing": 2,
+              "video": 2
             }
           }
         ]
       },
       {
-        "id": "current",
+        "id": "web",
         "q": "¿Tienes web ahora mismo?",
         "options": [
           {
@@ -107,7 +176,8 @@
             "value": "no",
             "score": {
               "landing": 1,
-              "corporativa": 1
+              "corporativa": 1,
+              "sinergia": 1
             }
           },
           {
@@ -118,97 +188,75 @@
             }
           },
           {
-            "label": "Sí, y quiero ir un paso más allá",
-            "value": "mas",
+            "label": "Sí, y funciona bien",
+            "value": "bien",
             "score": {
-              "pack": 2,
-              "app": 1
+              "marketing": 1,
+              "video": 1
             }
           }
         ]
       },
       {
-        "id": "size",
-        "q": "¿Cuántos servicios o productos ofreces?",
+        "id": "redes",
+        "q": "¿Y en redes sociales?",
         "options": [
           {
-            "label": "Pocos, uno a tres",
-            "value": "pocos",
+            "label": "Casi no estoy",
+            "value": "nada",
             "score": {
-              "landing": 2
+              "marketing": 2,
+              "sinergia": 1
             }
           },
           {
-            "label": "Varios",
-            "value": "varios",
+            "label": "Publico, pero sin estrategia",
+            "value": "sin",
             "score": {
-              "corporativa": 2
+              "marketing": 3
             }
           },
           {
-            "label": "Un catálogo amplio",
-            "value": "catalogo",
+            "label": "Me va bien, pero me falta contenido de calidad",
+            "value": "contenido",
             "score": {
-              "tienda": 2,
-              "corporativa": 1
-            }
-          }
-        ]
-      },
-      {
-        "id": "pay",
-        "q": "¿Necesitas cobrar online?",
-        "options": [
-          {
-            "label": "Sí, desde el principio",
-            "value": "si",
-            "score": {
-              "tienda": 3
+              "video": 3
             }
           },
           {
-            "label": "Más adelante",
-            "value": "luego",
-            "score": {
-              "corporativa": 1,
-              "tienda": 1
-            }
-          },
-          {
-            "label": "No",
+            "label": "No me interesan",
             "value": "no",
-            "score": {
-              "landing": 1,
-              "corporativa": 1
-            }
+            "score": {}
           }
         ]
       },
       {
-        "id": "time",
-        "q": "¿Para cuándo lo necesitas?",
+        "id": "plazo",
+        "q": "¿Tienes algo próximo?",
         "options": [
           {
-            "label": "Cuanto antes",
-            "value": "ya",
+            "label": "Un evento, una fiesta o una inauguración",
+            "value": "evento",
             "score": {
-              "landing": 2
+              "video": 3,
+              "marketing": 1
             }
           },
           {
-            "label": "En uno a tres meses",
-            "value": "meses",
+            "label": "Un lanzamiento o una campaña",
+            "value": "lanzamiento",
+            "score": {
+              "sinergia": 2,
+              "marketing": 1,
+              "video": 1
+            }
+          },
+          {
+            "label": "No, quiero mejorar con calma",
+            "value": "calma",
             "score": {
               "corporativa": 1,
-              "tienda": 1
-            }
-          },
-          {
-            "label": "Sin prisa, quiero algo completo",
-            "value": "completo",
-            "score": {
-              "pack": 2,
-              "app": 1
+              "pack": 1
             }
           }
         ]
@@ -216,35 +264,35 @@
     ],
     "results": {
       "landing": {
-        "title": "Una landing page",
-        "desc": "Una sola página, rápida y directa, que presenta tu negocio y convierte visitas en llamadas y mensajes. Es la forma más ágil de estar en internet.",
+        "title": "Una web de una página o una plantilla",
+        "desc": "Lo esencial para que te encuentren y te contacten, lista en poco tiempo. Puedes partir de una de nuestras plantillas por sector.",
         "list": [
-          "Diseño a medida y adaptado al móvil",
-          "Botones de llamada, WhatsApp y mapa",
-          "Preparada para aparecer en Google"
+          "Lista en una semana aprox.",
+          "Perfecta en el móvil",
+          "WhatsApp, formulario y mapa"
         ]
       },
       "corporativa": {
         "title": "Una web corporativa",
-        "desc": "Varias páginas para contar todo lo que haces, generar confianza y que te encuentren en Google. Ideal para negocios con varios servicios.",
+        "desc": "Varias secciones para contar bien todo lo que haces y transmitir confianza, con tu estética y preparada para Google.",
         "list": [
-          "Páginas de servicios, sobre ti y contacto",
-          "Formulario, reservas o citas si las necesitas",
-          "SEO local y ficha de Google"
+          "Servicios, equipo y galería",
+          "Preparada para Google",
+          "Fácil de ampliar"
         ]
       },
       "tienda": {
         "title": "Una tienda online",
-        "desc": "Tu catálogo en internet con pagos con tarjeta y envíos, para vender a cualquier hora sin depender de terceros.",
+        "desc": "Catálogo, pagos con tarjeta y envíos para vender las 24 horas, con campañas para atraer compradores.",
         "list": [
-          "Catálogo con fotos y variantes",
-          "Pago seguro con tarjeta",
-          "Gestión de pedidos sencilla"
+          "Pagos seguros",
+          "Gestión de pedidos sencilla",
+          "Lista para anuncios"
         ]
       },
       "app": {
         "title": "Una app a medida",
-        "desc": "Una herramienta para tu día a día en Android e iPhone: presupuestos, facturas, citas, inventario… lo que tu negocio necesite, como hicimos con NobaVolt.",
+        "desc": "Una herramienta para tu día a día en Android e iPhone: presupuestos, facturas, citas, inventario… lo que tu negocio necesite.",
         "list": [
           "Funciona en Android y iPhone",
           "Pensada para cómo trabajas tú",
@@ -259,6 +307,33 @@
           "App para gestionar tu negocio",
           "Una sola identidad visual"
         ]
+      },
+      "video": {
+        "title": "Vídeo profesional",
+        "desc": "Grabación y edición de tu evento, tu fiesta o tu anuncio, con cámara de cine y tomas con dron si la historia lo pide.",
+        "list": [
+          "Grabación y edición",
+          "Tomas aéreas con dron",
+          "Formatos para redes y web"
+        ]
+      },
+      "marketing": {
+        "title": "Impulso en redes y marketing",
+        "desc": "Una estrategia clara, contenido constante y campañas para crecer en redes y convertir seguidores en clientes.",
+        "list": [
+          "Estrategia y calendario",
+          "Gestión de redes",
+          "Campañas e informes mensuales"
+        ]
+      },
+      "sinergia": {
+        "title": "Todo junto: web, vídeo y marketing",
+        "desc": "Lo que mejor funciona: una web que convierte, vídeos que se recuerdan y redes que llevan a la gente hasta ti, todo con la misma estética.",
+        "list": [
+          "Web o plantilla",
+          "Vídeo y contenido propio",
+          "Estrategia y redes sociales"
+        ]
       }
     },
     "counter": "Pregunta {n} de {total}"
@@ -267,27 +342,30 @@
     "questions": [
       {
         "id": "sector",
-        "q": "What kind of business do you run?",
+        "q": "What kind of business do you have?",
         "options": [
           {
             "label": "Hospitality or nightlife",
             "value": "hosteleria",
             "score": {
-              "corporativa": 1
+              "video": 1,
+              "marketing": 1
             }
           },
           {
             "label": "Shop or retail",
             "value": "comercio",
             "score": {
-              "tienda": 2
+              "tienda": 2,
+              "marketing": 1
             }
           },
           {
-            "label": "Health or wellbeing",
+            "label": "Health, beauty or wellbeing",
             "value": "salud",
             "score": {
-              "corporativa": 1
+              "corporativa": 1,
+              "marketing": 1
             }
           },
           {
@@ -306,6 +384,13 @@
             }
           },
           {
+            "label": "I organise events or parties",
+            "value": "eventos",
+            "score": {
+              "video": 3
+            }
+          },
+          {
             "label": "Creative (photo, video, design)",
             "value": "creativo",
             "score": {
@@ -313,65 +398,125 @@
             }
           },
           {
-            "label": "Something else",
+            "label": "Other",
             "value": "otro",
             "score": {}
           }
         ]
       },
       {
+        "id": "need",
+        "q": "What would you like first?",
+        "options": [
+          {
+            "label": "A new or refreshed website",
+            "value": "web",
+            "score": {
+              "corporativa": 3,
+              "landing": 1
+            }
+          },
+          {
+            "label": "A template, ready quickly",
+            "value": "plantilla",
+            "score": {
+              "landing": 4
+            }
+          },
+          {
+            "label": "An app to run my business",
+            "value": "app",
+            "score": {
+              "app": 5
+            }
+          },
+          {
+            "label": "Professional videos",
+            "value": "video",
+            "score": {
+              "video": 5
+            }
+          },
+          {
+            "label": "Grow on social media",
+            "value": "marketing",
+            "score": {
+              "marketing": 5
+            }
+          },
+          {
+            "label": "A bit of everything",
+            "value": "todo",
+            "score": {
+              "sinergia": 5
+            }
+          }
+        ]
+      },
+      {
         "id": "goal",
-        "q": "What do you most want to achieve?",
+        "q": "What do you mainly want to achieve?",
         "options": [
           {
             "label": "Get found and get calls",
             "value": "contacto",
             "score": {
               "landing": 2,
-              "corporativa": 1
+              "marketing": 1
             }
           },
           {
-            "label": "Explain everything I do",
-            "value": "imagen",
-            "score": {
-              "corporativa": 3
-            }
-          },
-          {
-            "label": "Sell online",
+            "label": "Sell more, online too",
             "value": "vender",
             "score": {
-              "tienda": 4
+              "tienda": 3,
+              "marketing": 2
             }
           },
           {
-            "label": "Organise my work (quotes, bookings, stock)",
+            "label": "A more professional image",
+            "value": "imagen",
+            "score": {
+              "corporativa": 2,
+              "video": 2
+            }
+          },
+          {
+            "label": "Organise my work",
             "value": "gestion",
             "score": {
               "app": 4
             }
           },
           {
-            "label": "Take bookings or appointments online",
-            "value": "reservas",
+            "label": "More followers and reach",
+            "value": "alcance",
             "score": {
-              "corporativa": 2,
-              "pack": 1
+              "marketing": 3,
+              "video": 1
+            }
+          },
+          {
+            "label": "Fill my venue or events",
+            "value": "llenar",
+            "score": {
+              "marketing": 2,
+              "video": 2
             }
           }
         ]
       },
       {
-        "id": "current",
-        "q": "Do you have a website right now?",
+        "id": "web",
+        "q": "Do you have a website now?",
         "options": [
           {
             "label": "No, starting from scratch",
             "value": "no",
             "score": {
               "landing": 1,
-              "corporativa": 1
+              "corporativa": 1,
+              "sinergia": 1
             }
           },
           {
@@ -382,97 +527,75 @@
             }
           },
           {
-            "label": "Yes, and I want to go further",
-            "value": "mas",
+            "label": "Yes, and it works well",
+            "value": "bien",
             "score": {
-              "pack": 2,
-              "app": 1
+              "marketing": 1,
+              "video": 1
             }
           }
         ]
       },
       {
-        "id": "size",
-        "q": "How many services or products do you offer?",
+        "id": "redes",
+        "q": "And on social media?",
         "options": [
           {
-            "label": "A few, one to three",
-            "value": "pocos",
+            "label": "I'm barely there",
+            "value": "nada",
             "score": {
-              "landing": 2
+              "marketing": 2,
+              "sinergia": 1
             }
           },
           {
-            "label": "Several",
-            "value": "varios",
+            "label": "I post, but with no strategy",
+            "value": "sin",
             "score": {
-              "corporativa": 2
+              "marketing": 3
             }
           },
           {
-            "label": "A large catalogue",
-            "value": "catalogo",
+            "label": "It goes well, but I lack quality content",
+            "value": "contenido",
             "score": {
-              "tienda": 2,
-              "corporativa": 1
-            }
-          }
-        ]
-      },
-      {
-        "id": "pay",
-        "q": "Do you need to take payments online?",
-        "options": [
-          {
-            "label": "Yes, from the start",
-            "value": "si",
-            "score": {
-              "tienda": 3
+              "video": 3
             }
           },
           {
-            "label": "Later on",
-            "value": "luego",
-            "score": {
-              "corporativa": 1,
-              "tienda": 1
-            }
-          },
-          {
-            "label": "No",
+            "label": "Not interested",
             "value": "no",
-            "score": {
-              "landing": 1,
-              "corporativa": 1
-            }
+            "score": {}
           }
         ]
       },
       {
-        "id": "time",
-        "q": "When do you need it?",
+        "id": "plazo",
+        "q": "Anything coming up?",
         "options": [
           {
-            "label": "As soon as possible",
-            "value": "ya",
+            "label": "An event, a party or an opening",
+            "value": "evento",
             "score": {
-              "landing": 2
+              "video": 3,
+              "marketing": 1
             }
           },
           {
-            "label": "In one to three months",
-            "value": "meses",
+            "label": "A launch or a campaign",
+            "value": "lanzamiento",
+            "score": {
+              "sinergia": 2,
+              "marketing": 1,
+              "video": 1
+            }
+          },
+          {
+            "label": "No, I want to improve calmly",
+            "value": "calma",
             "score": {
               "corporativa": 1,
-              "tienda": 1
-            }
-          },
-          {
-            "label": "No rush, I want something complete",
-            "value": "completo",
-            "score": {
-              "pack": 2,
-              "app": 1
+              "pack": 1
             }
           }
         ]
@@ -480,48 +603,75 @@
     ],
     "results": {
       "landing": {
-        "title": "A landing page",
-        "desc": "A single, fast, focused page that presents your business and turns visits into calls and messages. The quickest way to get online.",
+        "title": "A one-page website or a template",
+        "desc": "The essentials so people find you and get in touch, ready quickly. You can start from one of our sector templates.",
         "list": [
-          "Custom design, built for mobile",
-          "Call, WhatsApp and map buttons",
-          "Ready to show up on Google"
+          "Ready in about a week",
+          "Flawless on mobile",
+          "WhatsApp, form and map"
         ]
       },
       "corporativa": {
         "title": "A company website",
-        "desc": "Several pages to explain everything you do, build trust and get found on Google. Ideal for businesses with several services.",
+        "desc": "Several sections to explain everything you do and build trust, in your style and ready for Google.",
         "list": [
-          "Services, about and contact pages",
-          "Forms, bookings or appointments if you need them",
-          "Local SEO and Google Business profile"
+          "Services, team and gallery",
+          "Ready for Google",
+          "Easy to extend"
         ]
       },
       "tienda": {
         "title": "An online shop",
-        "desc": "Your catalogue online with card payments and shipping, so you can sell any time without depending on third parties.",
+        "desc": "Catalogue, card payments and shipping to sell around the clock, with campaigns to bring in buyers.",
         "list": [
-          "Catalogue with photos and variants",
-          "Secure card payments",
-          "Simple order management"
+          "Secure payments",
+          "Simple order management",
+          "Ready for ads"
         ]
       },
       "app": {
         "title": "A custom app",
-        "desc": "A tool for your day-to-day work on Android and iPhone: quotes, invoices, bookings, stock… whatever your business needs, like we did with NobaVolt.",
+        "desc": "A tool for your day-to-day on Android and iPhone: quotes, invoices, appointments, stock… whatever your business needs.",
         "list": [
-          "Runs on Android and iPhone",
-          "Designed around how you work",
+          "Works on Android and iPhone",
+          "Built around how you work",
           "Training and support included"
         ]
       },
       "pack": {
         "title": "Website and app together",
-        "desc": "Your online presence and your work tool designed together, with the same look and connected to each other.",
+        "desc": "Your online presence and your work tool designed at the same time, with one look and connected to each other.",
         "list": [
-          "A website to win clients",
-          "An app to run your business",
+          "Website to win clients",
+          "App to run your business",
           "One visual identity"
+        ]
+      },
+      "video": {
+        "title": "Professional video",
+        "desc": "Filming and editing of your event, party or ad, with a cinema camera and drone shots when the story calls for it.",
+        "list": [
+          "Filming and editing",
+          "Aerial drone shots",
+          "Formats for social and web"
+        ]
+      },
+      "marketing": {
+        "title": "Social media and marketing push",
+        "desc": "A clear strategy, steady content and campaigns to grow on social media and turn followers into customers.",
+        "list": [
+          "Strategy and calendar",
+          "Social media management",
+          "Campaigns and monthly reports"
+        ]
+      },
+      "sinergia": {
+        "title": "All together: web, video and marketing",
+        "desc": "What works best: a website that converts, videos people remember and social media that brings people to you, all with one look.",
+        "list": [
+          "Website or template",
+          "Video and original content",
+          "Strategy and social media"
         ]
       }
     },

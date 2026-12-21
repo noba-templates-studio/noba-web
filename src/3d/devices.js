@@ -1,27 +1,13 @@
 // Portátil y móvil en 3D con una plantilla; se giran arrastrando.
-import { THREE, createStage, roomEnv, radialTexture, lerp, clamp } from './common.js';
+import { THREE, createStage, roomEnv, radialTexture, lerp, clamp, roundedRectGeo, orbitDrag } from './common.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-
-function roundedRectGeo(w, h, r, seg = 10) {
-  const s = new THREE.Shape();
-  const x = -w / 2, y = -h / 2;
-  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-  const g = new THREE.ShapeGeometry(s, seg);
-  const uv = g.attributes.uv, pos = g.attributes.position;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - x) / w, (pos.getY(i) - y) / h);
-  return g;
-}
 
 export function initDevices(canvas, base) {
   const S = createStage(canvas, { fov: 30, exposure: 1.0 });
   const { scene, camera, renderer } = S;
   scene.environment = roomEnv(renderer, 0.06);
-  const stage = canvas.closest('[data-devices-stage]') || canvas.parentElement;
-
+  
   const id = canvas.dataset.template || 'estudio';
   const loader = new THREE.TextureLoader();
   const load = (src) => { const t = loader.load(src, () => { if (S.reduced) S.render(); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -92,51 +78,14 @@ export function initDevices(canvas, base) {
   let dist = 11;
   S.onResize((st) => { dist = st.aspect < 0.8 ? 14.5 : st.aspect < 1.2 ? 12 : 9.8; });
 
-  // Girar arrastrando (ratón o dedo), con inercia
-  const BASE_YAW = -0.25, BASE_PITCH = 0.16;
-  const rot = { yaw: BASE_YAW, pitch: BASE_PITCH, vy: 0, vp: 0 };
-  let drag = null, lastTouch = -1e9, t = 0;
-  const kickRender = () => { if (S.reduced) { frame(t, false); S.render(); } };
-  canvas.addEventListener('pointerdown', (e) => {
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
-    rot.vy = rot.vp = 0;
-    canvas.setPointerCapture(e.pointerId);
-    stage.classList.add('is-dragging');
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    drag.x = e.clientX; drag.y = e.clientY;
-    rot.vy = dx * 0.009; rot.vp = e.pointerType === 'touch' ? 0 : dy * 0.006;
-    rot.yaw += rot.vy; rot.pitch = clamp(rot.pitch + rot.vp, -0.2, 0.6);
-    lastTouch = t;
-    stage.classList.add('is-touched');
-    kickRender();
-  });
-  const end = () => { drag = null; lastTouch = t; stage.classList.remove('is-dragging'); };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('dblclick', () => { rot.yaw = BASE_YAW + Math.round((rot.yaw - BASE_YAW) / (Math.PI * 2)) * Math.PI * 2; rot.pitch = BASE_PITCH; kickRender(); });
-
+  const orbit = orbitDrag(S, canvas, { yaw: -0.25, pitch: 0.16, onRedraw: () => { frame(0, false); S.render(); } });
   function frame(time, still) {
-    t = time;
-    if (!drag && !still) {
-      rot.yaw += rot.vy; rot.pitch = clamp(rot.pitch + rot.vp, -0.2, 0.6);
-      rot.vy *= 0.94; rot.vp *= 0.9;
-      // Si nadie lo toca, vuelve poco a poco a un balanceo suave
-      if (time - lastTouch > 3) {
-        const turns = Math.round((rot.yaw - BASE_YAW) / (Math.PI * 2)) * Math.PI * 2;
-        rot.yaw = lerp(rot.yaw, BASE_YAW + turns + Math.sin(time * 0.35) * 0.35, 0.012);
-        rot.pitch = lerp(rot.pitch, BASE_PITCH, 0.02);
-      }
-    }
+    const rot = orbit.update(time, still);
     rig.rotation.set(0, rot.yaw, 0);
-    const cp = rot.pitch;
-    camera.position.set(0, 0.9 + Math.sin(cp) * dist, Math.cos(cp) * dist);
-    camera.lookAt(0, 0.85, 0);
+    orbit.place(camera, dist, { x: 0, y: 0.85, z: 0 });
     rimG.intensity = 30 + Math.sin(time) * 6;
   }
   S.start(frame);
-  stage.classList.add('is-3d');
+  (canvas.closest('[data-orbit]') || canvas.parentElement).classList.add('is-3d');
   return S;
 }

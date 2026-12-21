@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Diseño web y apps en Burgos — Noba', 'Web design and apps in Burgos — Noba') }}{% endblock %}
+{% block description %}{{ t('Páginas web, tiendas online, plantillas por sector y apps para Android e iPhone para autónomos y pymes, en Burgos y en remoto.', 'Websites, online shops, sector templates and Android and iPhone apps for freelancers and small businesses, in Burgos and remotely.') }}{% endblock %}
+{% block main %}
+  <section class="phero phero--area" data-theme="dark">
+    <div class="wrap phero__grid">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span>{{ t('Área 01 · Web y apps', 'Area 01 · Web and apps') }}</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Webs y apps', 'Websites and apps') }}</span></span><span class="line"><span class="grad">{{ t('a medida.', 'made to fit.') }}</span></span></h1>
+      </div>
+      <div class="phero__side">
+        <p class="phero__lead">{{ t('Tu web es donde te encuentran y donde te eligen. Tu app, la herramienta que te ahorra horas cada semana. Las diseñamos y programamos para que funcionen igual de bien en el ordenador que en el móvil.', 'Your website is where people find you and choose you. Your app is the tool that saves you hours every week. We design and build them to work just as well on desktop as on mobile.') }}</p>
+        <ul class="phero__steps">
+          <li><b>1</b>{{ t('Web a medida o plantilla de tu sector', 'Custom website or a template for your sector') }}</li>
+          <li><b>2</b>{{ t('App para Android e iPhone', 'App for Android and iPhone') }}</li>
+          <li><b>3</b>{{ t('Mantenimiento y mejoras', 'Maintenance and improvements') }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios" data-theme="light">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">(01) {{ t('Servicios', 'Services') }}</p>
+        <h2 class="title" data-reveal>{{ t('Lo que construimos.', 'What we build.') }}</h2>
+      </div>
+      <ol class="svc-list">
+        <li class="svc" data-preview="app" data-reveal><span class="svc__n">01</span><h3 class="svc__t">{{ t('Apps a medida', 'Custom apps') }}</h3><p class="svc__d">{{ t('Presupuestos, facturas, inventario, clientes, citas… la herramienta exacta que tu oficio necesita, en Android e iPhone.', 'Quotes, invoices, stock, clients, appointments… the exact tool your trade needs, on Android and iPhone.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="web" data-reveal><span class="svc__n">02</span><h3 class="svc__t">{{ t('Páginas web', 'Websites') }}</h3><p class="svc__d">{{ t('Webs rápidas, impecables en el móvil y preparadas para Google, con formulario, WhatsApp y mapa para que te encuentren.', 'Fast websites, flawless on mobile and ready for Google, with a contact form, WhatsApp and a map so people find you.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="shop" data-reveal><span class="svc__n">03</span><h3 class="svc__t">{{ t('Tiendas online', 'Online shops') }}</h3><p class="svc__d">{{ t('Catálogo, pagos con tarjeta y envíos. Vende las 24 horas sin depender de marketplaces.', 'Catalogue, card payments and shipping. Sell around the clock without depending on marketplaces.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+        <li class="svc" data-preview="care" data-reveal><span class="svc__n">04</span><h3 class="svc__t">{{ t('Mantenimiento', 'Maintenance') }}</h3><p class="svc__d">{{ t('Actualizaciones, copias de seguridad y pequeños cambios cada mes. Tú trabajas; nosotros lo mantenemos al día.', 'Updates, backups and small changes every month. You work; we keep everything up to date.') }}</p><svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg></li>
+      </ol>
+    </div>
+    <div class="svc-preview" aria-hidden="true">
+      <div class="pv pv--app"><div class="pv-phone"><i></i><b></b><b></b><b class="s"></b><b></b></div></div>
+      <div class="pv pv--web"><div class="pv-browser"><em><i></i><i></i><i></i></em><b class="h"></b><b></b><b class="s"></b><span><u></u><u></u><u></u></span></div></div>
+      <div class="pv pv--shop"><div class="pv-shop"><u></u><u></u><u></u><u></u><b></b></div></div>
+      <div class="pv pv--care"><div class="pv-care"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><path d="M50 26v24l16 10"/></svg></div></div>
+    </div>
+  </section>
+
+  {% set dev_n = '02' %}{% set dev_more = false %}
+  {% include 'partials/devices.html' %}
+
+  <section class="tpls" id="plantillas" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(03) {{ t('Plantillas', 'Templates') }}</p>
+          <h2 class="title" data-reveal>{{ t('Una web para cada sector.', 'A website for every sector.') }}</h2>
+        </div>
+        <a class="link-arrow" href="{{ url('plantillas') }}">{{ t('Ver todas', 'See all') }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      {% include 'partials/tpl_grid.html' %}
+      <div class="cta-band" data-reveal>
+        <h2>{{ t('¿Y si además grabamos tu vídeo y llevamos tus redes?', 'What if we also film your video and run your social media?') }}</h2>
+        <p>{{ t('Una web luce más con vídeo propio y recibe más visitas con una buena estrategia. Cuéntanos tu proyecto y te proponemos la combinación que mejor te encaje.', 'A website shines with your own video and gets more visits with a good strategy. Tell us about your project and we will suggest the combination that suits you best.') }}</p>
+        <a class="btn btn--dark" href="{{ url('proyecto') }}?servicios=web" data-magnetic><span>{{ t('Diseñar mi proyecto', 'Plan my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  {% set others = ['audiovisual', 'marketing'] %}
+  {% include 'partials/other_areas.html' %}
+{% endblock %}
+{% block scripts %}
+  <script type="module" src="{{ asset('js/3d/site.js') }}"></script>
+{% endblock %}

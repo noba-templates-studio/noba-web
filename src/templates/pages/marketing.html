@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Marketing y redes sociales en Burgos — Noba', 'Marketing and social media in Burgos — Noba') }}{% endblock %}
+{% block description %}{{ t('Gestión de redes sociales, estrategias de crecimiento y campañas de publicidad para negocios de Burgos y de toda España.', 'Social media management, growth strategies and ad campaigns for businesses in Burgos and across Spain.') }}{% endblock %}
+{% block main %}
+  <!-- PORTADA -->
+  <section class="avhero avhero--mkt" data-theme="dark">
+    <div class="wrap avhero__grid">
+      <div class="avhero__copy">
+        <p class="eyebrow"><span class="pulse"></span>{{ t('Área 03 · Marketing', 'Area 03 · Marketing') }}</p>
+        <h1 class="phero__title"><span class="line"><span>{{ t('Marketing', 'Marketing') }}</span></span><span class="line"><span>{{ t('que hace', 'that makes') }}</span></span><span class="line"><span class="grad">{{ t('crecer.', 'you grow.') }}</span></span></h1>
+        <p class="phero__lead">{{ t('Redes sociales, estrategia y campañas pensadas para atraer clientes de verdad. Decidimos qué contar, dónde y a quién, y cada mes medimos lo que funciona para seguir creciendo.', 'Social media, strategy and campaigns designed to bring in real customers. We decide what to say, where and to whom, and every month we measure what works so you keep growing.') }}</p>
+        <div class="hero__actions">
+          <a class="btn" href="{{ url('proyecto') }}?servicios=marketing" data-magnetic><span>{{ t('Quiero crecer', 'I want to grow') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#plan" data-magnetic><span>{{ t('Ver un plan de ejemplo', 'See a sample plan') }}</span></a>
+        </div>
+      </div>
+      <div class="avhero__stage stage3d" data-orbit data-cursor="{{ t('Girar', 'Rotate') }}">
+        <canvas class="stage3d__gl" data-scene="social" role="img" aria-label="{{ t('Móvil con un perfil de redes e iconos de interacción en 3D. Arrastra para girarlo.', '3D phone with a social profile and interaction icons. Drag to rotate it.') }}"></canvas>
+        {% include 'partials/drag_hint.html' %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ENFOQUE -->
+  <section class="story" data-theme="dark">
+    <div class="wrap">
+      <p class="label">(01) {{ t('Enfoque', 'Approach') }}</p>
+      <p class="manifesto__text" data-words data-keys="{{ t('crecer|quién|clientes.', 'grow|who|customers.') }}">{{ t('Publicar por publicar no hace crecer un negocio. Primero entendemos a quién quieres llegar, después decidimos qué contar y dónde, y cada mes medimos lo que de verdad trae clientes.', 'Posting for the sake of it does not grow a business. First we understand who you want to reach, then we decide what to say and where, and every month we measure what really brings in customers.') }}</p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="shoots shoots--mkt" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(02) {{ t('Servicios', 'Services') }}</p>
+          <h2 class="title" data-reveal>{{ t('Todo lo que<br>te hace crecer.', 'Everything that<br>helps you grow.') }}</h2>
+        </div>
+        <p class="section-note">{{ t('Elige solo lo que necesites o déjanos llevar el plan completo. Empezamos con un análisis de dónde estás hoy.', 'Choose only what you need or let us run the whole plan. We start by analysing where you are today.') }}</p>
+      </div>
+      {% set mk = [
+        ('redes', t('Gestión de redes sociales', 'Social media management'), t('Planificamos, creamos y publicamos tu contenido, y respondemos a tu comunidad.', 'We plan, create and publish your content, and reply to your community.'), 'Instagram · TikTok · Facebook'),
+        ('estrategia', t('Estrategia de crecimiento', 'Growth strategy'), t('Objetivos claros, público, mensajes y calendario: el mapa de hacia dónde vamos.', 'Clear goals, audience, messages and calendar: the map of where we are going.'), t('Plan trimestral', 'Quarterly plan')),
+        ('anuncios', t('Campañas de publicidad', 'Ad campaigns'), t('Anuncios segmentados para llegar a quien te interesa y no gastar de más.', 'Targeted ads to reach the people you want without overspending.'), 'Meta · Google · TikTok'),
+        ('contenido', t('Contenido para redes', 'Social media content'), t('Fotos, reels y vídeos con nuestro equipo audiovisual, hechos para tu marca.', 'Photos, reels and videos with our video team, made for your brand.'), t('Con el área audiovisual', 'With our video team')),
+        ('local', t('Presencia local en Google', 'Local presence on Google'), t('Tu ficha de empresa, reseñas y posicionamiento para que te encuentren cerca.', 'Your business profile, reviews and ranking so nearby customers find you.'), t('SEO local', 'Local SEO')),
+        ('informes', t('Analítica e informes', 'Analytics and reports'), t('Cada mes, un informe claro: qué ha funcionado, qué no y qué cambiamos.', 'Every month, a clear report: what worked, what did not and what we change.'), t('Informe mensual', 'Monthly report')),
+      ] %}
+      <div class="shoots__grid">
+        {% for key, name, desc, tag in mk %}
+        <article class="shoot" data-reveal>
+          <span class="shoot__n">0{{ loop.index }}</span>
+          <span class="shoot__icon" aria-hidden="true">{% include 'partials/mk_icons.html' %}</span>
+          <h3>{{ name }}</h3>
+          <p>{{ desc }}</p>
+          <span class="shoot__tag">{{ tag }}</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="loop" id="metodo" data-theme="dark">
+    <div class="wrap loop__grid">
+      <div>
+        <p class="label">(03) {{ t('Método', 'Method') }}</p>
+        <h2 class="title" data-reveal>{{ t('Un ciclo<br>que no para.', 'A cycle that<br>never stops.') }}</h2>
+        <p class="pillar__lead">{{ t('El marketing que funciona no es una campaña suelta: es un ciclo que se repite cada mes y mejora con cada vuelta.', 'Marketing that works is not a one-off campaign: it is a cycle that repeats every month and gets better each time.') }}</p>
+      </div>
+      {% set loop_steps = [
+        (t('Analizar', 'Analyse'), t('Dónde estás, quién es tu cliente y qué hace tu competencia.', 'Where you are, who your customer is and what your competitors do.')),
+        (t('Planificar', 'Plan'), t('Objetivos, mensajes, canales y un calendario de contenidos.', 'Goals, messages, channels and a content calendar.')),
+        (t('Crear', 'Create'), t('Fotos, vídeos, textos y diseños con la estética de tu marca.', 'Photos, videos, copy and designs in your brand style.')),
+        (t('Publicar', 'Publish'), t('En el momento y el formato adecuados para cada red.', 'At the right time and in the right format for each network.')),
+        (t('Medir', 'Measure'), t('Alcance, interacción, visitas, contactos y ventas.', 'Reach, engagement, visits, leads and sales.')),
+        (t('Ajustar', 'Adjust'), t('Hacemos más de lo que funciona y cambiamos lo que no.', 'We do more of what works and change what does not.')),
+      ] %}
+      <div class="loopc" data-loop>
+        <svg class="loopc__ring" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><linearGradient id="lg-loop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+          <circle cx="200" cy="200" r="170" class="loopc__track"/>
+          <circle cx="200" cy="200" r="170" class="loopc__prog" data-loop-prog/>
+        </svg>
+        {% for name, desc in loop_steps %}
+        <button type="button" class="loopc__node" style="--a: {{ (loop.index0 * 60) - 90 }}deg" data-loop-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span>0{{ loop.index }}</span>{{ name }}</button>
+        {% endfor %}
+        <div class="loopc__center" aria-live="polite">
+          {% for name, desc in loop_steps %}
+          <div class="loopc__info{% if loop.first %} is-on{% endif %}" data-loop-info="{{ loop.index0 }}"><b>{{ name }}</b><p>{{ desc }}</p></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN DE EJEMPLO -->
+  <section class="plan" id="plan" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="label">(04) {{ t('Plan de ejemplo', 'Sample plan') }}</p>
+          <h2 class="title" data-reveal>{{ t('¿Qué quieres<br>conseguir?', 'What do you<br>want to achieve?') }}</h2>
+        </div>
+        <p class="section-note">{{ t('Elige un objetivo y mira cómo podría ser un mes de trabajo. Es un ejemplo orientativo: tu plan real lo diseñamos contigo.', 'Pick a goal and see what a month of work could look like. It is an illustrative example: we design your real plan with you.') }}</p>
+      </div>
+      <div class="planner" data-planner>
+        <div class="planner__goals" role="group" aria-label="{{ t('Objetivo', 'Goal') }}">
+          {% for v, l in [('local', t('Más clientes en mi zona', 'More local customers')), ('ventas', t('Vender más online', 'Sell more online')), ('evento', t('Llenar mi local o evento', 'Fill my venue or event')), ('marca', t('Dar a conocer mi marca', 'Build brand awareness'))] %}
+          <button type="button" class="chip" data-goal="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ l }}</button>
+          {% endfor %}
+        </div>
+        <div class="planner__body">
+          <div class="cal" data-cal aria-live="polite"></div>
+          <aside class="planner__side">
+            <div><p class="planner__h">{{ t('Canales', 'Channels') }}</p><ul class="planner__chips" data-plan-ch></ul></div>
+            <div><p class="planner__h">{{ t('Qué medimos', 'What we measure') }}</p><ul class="planner__kpis" data-plan-kpi></ul></div>
+            <div><p class="planner__h">{{ t('Leyenda', 'Key') }}</p><ul class="planner__legend" data-plan-legend></ul></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" data-theme="dark">
+    <div class="wrap">
+      <h2 class="contact__big" data-split>{{ t('¿Crecemos?', 'Shall we grow?') }}</h2>
+      <div class="cta-final__actions">
+        <a class="btn" href="{{ url('proyecto') }}?servicios=marketing" data-magnetic><span>{{ t('Diseñar mi plan', 'Plan my strategy') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn--ghost" href="{{ url('home', anchor='contacto') }}" data-magnetic><span>{{ t('Escribirnos', 'Write to us') }}</span></a>
+      </div>
+    </div>
+  </section>
+
+  {% set others = ['audiovisual', 'web'] %}
+  {% include 'partials/other_areas.html' %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ asset('js/marketing.js') }}" defer></script>
+  <script type="module" src="{{ asset('js/3d/site.js') }}"></script>
+{% endblock %}
