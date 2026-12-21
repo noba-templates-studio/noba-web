@@ -266,9 +266,6 @@
   const procSticky = proc ? $('.process__sticky', proc) : null;
   const track = proc ? $('.process__track', proc) : null;
   const procBar = proc ? $('.process__bar', proc) : null;
-  const devices = $('.devices');
-  const devItems = devices ? $$('.devices__list li', devices) : [];
-  const devBar = devices ? $('.devices__bar', devices) : null;
   const footerWord = $('.footer__word');
   const trio = $('[data-trio]');
   const themed = $$('[data-theme]').filter(el => el !== nav);
@@ -317,16 +314,6 @@
       const n = Math.round(p * words.length);
       for (let i = 0; i < words.length; i++) words[i].classList.toggle('is-on', i < n);
     });
-
-    if (devices) {
-      const r = devices.getBoundingClientRect();
-      const p = clamp(-r.top / (devices.offsetHeight - vh));
-      window.__nobaDevices = p;
-      if (devBar) devBar.style.setProperty('--p', p.toFixed(4));
-      const n = devItems.length;
-      const s = Math.min(n - 1, Math.floor(clamp((p - 0.12) / 0.86) * n));
-      devItems.forEach((li, i) => li.classList.toggle('is-active', i === s));
-    }
 
     if (proc && track && procDist > 0) {
       const r = proc.getBoundingClientRect();

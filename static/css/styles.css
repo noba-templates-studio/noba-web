@@ -352,22 +352,18 @@ button { font: inherit; color: inherit; }
 .gl-ready .hero__fallback { opacity: 0; }
 
 /* Dispositivos 3D */
-.devices { position: relative; height: 420vh; background: var(--ink); }
-.devices__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-.devices__gl { position: absolute; inset: 0; width: 100%; height: 100%; }
-.devices__grid { position: relative; pointer-events: none; }
-.devices__copy { width: min(440px, 100%); pointer-events: auto; }
+.devices { position: relative; background: var(--ink); padding: clamp(80px, 12vw, 160px) 0; overflow: hidden; }
+.devices__grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.devices__copy { position: relative; z-index: 1; }
 .devices__lead { color: var(--muted); margin: 20px 0 32px; }
-.devices__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.devices__list li a { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; opacity: .4; transition: opacity .5s, padding .5s var(--ease); }
-.devices__list li.is-active a, .devices__list li a:hover { opacity: 1; }
-.devices__list li.is-active a { padding-left: 10px; }
-.devices__n { font-size: 13px; color: var(--muted); }
-.devices__name { font: 700 22px/1.2 var(--display); letter-spacing: -.02em; }
-.devices__sector { font-size: 13px; color: var(--muted); }
-.devices__list li.is-active .devices__n { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
-.devices__bar { position: relative; height: 2px; background: var(--line); margin-top: 40px; }
-.devices__bar span { display: block; height: 100%; background: var(--grad); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.devices__stage { position: relative; height: min(78vh, 720px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.devices__stage.is-dragging { cursor: grabbing; }
+.devices__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
+.devices__fallback { position: absolute; inset: 12% 6%; width: 88%; height: 76%; object-fit: cover; object-position: top; border-radius: 14px; opacity: .9; }
+.devices__stage.is-3d .devices__fallback { display: none; }
+.devices__hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10, 10, 10, .6); color: var(--muted); font-size: 13px; pointer-events: none; transition: opacity .6s; white-space: nowrap; }
+.devices__hint svg { width: 16px; height: 16px; }
+.devices__stage:not(.is-3d) .devices__hint, .devices__stage.is-touched .devices__hint { opacity: 0; }
 
 /* Plantillas */
 .tpls { background: var(--cream); color: var(--ink); padding: clamp(110px, 14vw, 200px) 0; }
@@ -687,13 +683,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .nav__lang span { display: none; }
   .nav__lang { padding: 8px; margin-left: auto; }
-  .devices { height: 360vh; }
-  .devices__sticky { justify-content: flex-end; padding-bottom: 40px; }
-  .devices__copy { background: linear-gradient(transparent, rgba(10, 10, 10, .92) 20%); padding-top: 40px; }
-  .devices__lead { display: none; }
-  .devices__list li a { padding: 10px 0; }
-  .devices__name { font-size: 18px; }
-  .devices__bar { margin-top: 16px; }
+  .devices__grid { grid-template-columns: 1fr; gap: 8px; }
+  .devices__stage { height: 64svh; margin: 0 -20px; }
+  .devices__gl { -webkit-mask-image: none; mask-image: none; }
+  .devices__lead { margin-bottom: 24px; }
   .finder__grid, .results__grid, .about-teaser__grid, .phero__grid, .feature-post, .send, .aspire__grid { grid-template-columns: 1fr; gap: 40px; }
   .finder__opts { grid-template-columns: 1fr; }
   .finder__box { min-height: 0; }
