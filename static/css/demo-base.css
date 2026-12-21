@@ -97,3 +97,7 @@ canvas[data-scene] { display: block; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Vista previa dentro del configurador */
+.is-preview .noba-badge, .is-preview .demo-legal, .is-preview .curtain { display: none !important; }
+.is-preview .d-foot { padding-bottom: 36px; }

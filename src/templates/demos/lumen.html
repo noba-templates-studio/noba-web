@@ -39,7 +39,7 @@
 {% endblock %}
 {% block body %}
 <header class="d-nav">
-  <a class="d-logo" href="#top" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px"><span style="width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--ac),#7FD6E3,var(--ac))"></span>Lumen<span style="font-weight:500;color:var(--mut)">Dental</span></a>
+  <a class="d-logo" data-brand href="#top" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px"><span style="width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--ac),#7FD6E3,var(--ac))"></span>Lumen<span style="font-weight:500;color:var(--mut)">Dental</span></a>
   <nav class="d-links"><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#equipo">Equipo</a><a href="#cita">Cita online</a></nav>
   <a class="d-btn d-btn--ac" href="#cita">Pedir cita</a>
   <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -56,7 +56,7 @@
     <canvas data-scene="lumen" aria-hidden="true"></canvas>
   </section>
 
-  <section class="d-sec" id="tratamientos">
+  <section class="d-sec" id="tratamientos" data-sec="servicios">
     <div class="d-wrap">
       <div class="d-head d-head--split"><div><p class="d-kicker">Tratamientos</p><h2 class="d-h2">Todo lo que tu sonrisa necesita.</h2></div><p class="d-note">Cada tratamiento empieza con un diagnóstico completo y un plan por escrito.</p></div>
       <div class="l-treat">
@@ -68,7 +68,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="visita" style="background:var(--bg2)">
+  <section class="d-sec" id="visita" data-sec="servicios" style="background:var(--bg2)">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Tu primera visita</p><h2 class="d-h2">Sin sorpresas, en tres pasos.</h2></div>
       <ol class="l-steps" style="padding:0;margin:0">
@@ -79,7 +79,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="equipo">
+  <section class="d-sec" id="equipo" data-sec="equipo">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Equipo</p><h2 class="d-h2">Manos expertas, trato humano.</h2></div>
       <div class="l-team">
@@ -90,7 +90,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="cita">
+  <section class="d-sec" id="cita" data-sec="reservas">
     <div class="d-wrap l-book">
       <div><p class="d-kicker">Cita online</p><h2 class="d-h2">Reserva en<br>un minuto.</h2><p style="color:var(--mut);max-width:380px">Elige el motivo, el día y la hora. Te confirmamos por SMS.</p><p style="margin-top:24px;font-weight:600">Avenida del Cid, 40 · Burgos<br>L–V 9:00–20:00</p></div>
       <form class="l-widget d-form" data-demo-form>
@@ -106,5 +106,5 @@
     </div>
   </section>
 </main>
-<footer class="d-foot"><div class="d-wrap"><span style="font-weight:800">Lumen Dental</span><span>Nº de registro sanitario: ejemplo</span></div></footer>
+<footer class="d-foot"><div class="d-wrap"><span data-brand style="font-weight:800">Lumen Dental</span><span>Nº de registro sanitario: ejemplo</span></div></footer>
 {% endblock %}

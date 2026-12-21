@@ -4,6 +4,59 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+
+  /* ------------------------------------------------------------------
+     Modo vista previa: el configurador de "Tu proyecto" carga esta
+     plantilla dentro del portátil y del móvil y le pasa nombre, color,
+     letra, fondo y secciones (por la URL y luego con postMessage).
+     ------------------------------------------------------------------ */
+  const params = new URLSearchParams(location.search);
+  if (params.has('preview')) {
+    const root = document.documentElement, body = document.body;
+    root.classList.add('is-preview');
+    root.classList.remove('is-entering');
+    const FONTS = {
+      moderna: ['Manrope:wght@500;700;800', "'Manrope', sans-serif"],
+      elegante: ['Cormorant+Garamond:ital,wght@0,500;0,600;1,500', "'Cormorant Garamond', serif"],
+      fuerte: ['Unbounded:wght@700;900', "'Unbounded', sans-serif"]
+    };
+    const PALETTE = {
+      oscuro: { '--bg': '#0B0B0D', '--bg2': '#151518', '--fg': '#F5F5F5', '--mut': '#A3A3A3', '--line': '#2A2A2E' },
+      claro: { '--bg': '#FFFFFF', '--bg2': '#F5F5F5', '--fg': '#111111', '--mut': '#666666', '--line': '#E5E5E5' }
+    };
+    const bg = getComputedStyle(body).getPropertyValue('--bg').trim() || '#ffffff';
+    const n = parseInt(bg.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
+    const isDark = ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) < 110;
+    const brands = $$('[data-brand]').map(el => ({ el, html: el.innerHTML }));
+    const loaded = new Set();
+    const apply = (c = {}) => {
+      brands.forEach(({ el, html }) => { if (c.name) el.textContent = c.name; else el.innerHTML = html; });
+      if (c.accent) body.style.setProperty('--ac', c.accent); else body.style.removeProperty('--ac');
+      if (c.font && FONTS[c.font]) {
+        if (!loaded.has(c.font)) {
+          const l = document.createElement('link'); l.rel = 'stylesheet';
+          l.href = `https://fonts.googleapis.com/css2?family=${FONTS[c.font][0]}&display=swap`;
+          document.head.appendChild(l); loaded.add(c.font);
+        }
+        body.style.setProperty('--fd', FONTS[c.font][1]);
+      } else body.style.removeProperty('--fd');
+      const P = c.mode && (c.mode === 'oscuro') !== isDark ? PALETTE[c.mode] : null;
+      ['--bg', '--bg2', '--fg', '--mut', '--line'].forEach(k => (P ? body.style.setProperty(k, P[k]) : body.style.removeProperty(k)));
+      const secs = c.sections || [];
+      $$('[data-sec]').forEach(el => { el.hidden = secs.length > 0 && !secs.includes(el.dataset.sec); });
+      $$('.d-links a').forEach(a => { const tg = a.hash && document.querySelector(a.hash); a.hidden = !!(tg && tg.hidden); });
+      dispatchEvent(new Event('resize'));
+    };
+    apply({ name: params.get('name') || '', accent: params.get('ac') || '', font: params.get('font') || '', mode: params.get('mode') || '', sections: (params.get('secs') || '').split(',').filter(Boolean) });
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'noba-preview') apply(e.data.cfg); });
+    // Dentro de la vista previa no se sale a otras páginas
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      const href = a && a.getAttribute('href');
+      if (href && !href.startsWith('#')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
+
   // Navegación: fondo al hacer scroll, ocultar al bajar y menú móvil
   const nav = $('.d-nav');
   let lastY = scrollY;

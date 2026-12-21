@@ -51,7 +51,7 @@
 {% endblock %}
 {% block body %}
 <header class="d-nav">
-  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</a>
+  <a class="d-logo" data-brand href="#top" style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</a>
   <nav class="d-links"><a href="#eventos">Eventos</a><a href="#vip">Reservados</a><a href="#galeria">Galería</a><a href="#info">Info</a></nav>
   <a class="d-btn d-btn--ac" href="#eventos">Entradas</a>
   <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -75,7 +75,7 @@
 
   <div class="n-strip" aria-hidden="true"><div><span>Neón Session</span><i>✦</i><span>Noche Latina</span><i>✦</i><span>Retro 2000</span><i>✦</i><span>Fin de año</span><i>✦</i><span>Neón Session</span><i>✦</i><span>Noche Latina</span><i>✦</i><span>Retro 2000</span><i>✦</i><span>Fin de año</span><i>✦</i></div></div>
 
-  <section class="d-sec" id="eventos">
+  <section class="d-sec" id="eventos" data-sec="servicios">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Próximas fechas</p><h2 class="d-h2">Eventos</h2></div>
       <div class="n-events">
@@ -86,7 +86,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="vip">
+  <section class="d-sec" id="vip" data-sec="reservas">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Reservados</p><h2 class="d-h2">Tu noche, en mesa.</h2></div>
       <div class="n-vip" data-pick-group>
@@ -104,7 +104,7 @@
     </div>
   </section>
 
-  <section class="d-sec">
+  <section class="d-sec" data-sec="servicios">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">La experiencia</p><h2 class="d-h2">Sonido. Luz. Barra.</h2></div>
       <div class="n-exp">
@@ -115,7 +115,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="galeria">
+  <section class="d-sec" id="galeria" data-sec="galeria">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Galería</p><h2 class="d-h2">Así suenan las noches.</h2></div>
       <div class="n-gal">
@@ -126,7 +126,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="info">
+  <section class="d-sec" id="info" data-sec="contacto">
     <div class="d-wrap n-info">
       <div><h3>Horario</h3><p>Viernes y sábados</p><p>00:00 – 06:30</p><p>Vísperas de festivo</p></div>
       <div><h3>Dónde</h3><p>Calle de la Luna, 12</p><p>Burgos</p><p><a href="#info">Cómo llegar</a></p></div>
@@ -134,5 +134,5 @@
     </div>
   </section>
 </main>
-<footer class="d-foot"><div class="d-wrap"><span style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</span><span>Instagram · TikTok · WhatsApp</span></div></footer>
+<footer class="d-foot"><div class="d-wrap"><span data-brand style="font-family:var(--fd);font-weight:900;letter-spacing:.06em">NOCTA</span><span>Instagram · TikTok · WhatsApp</span></div></footer>
 {% endblock %}

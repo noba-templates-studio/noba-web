@@ -38,7 +38,7 @@
 {% endblock %}
 {% block body %}
 <header class="d-nav">
-  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.02em"><span style="display:inline-block;width:16px;height:16px;background:var(--ac);margin-right:10px;vertical-align:-1px"></span>Hábitat</a>
+  <a class="d-logo" data-brand href="#top" style="font-family:var(--fd);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.02em"><span style="display:inline-block;width:16px;height:16px;background:var(--ac);margin-right:10px;vertical-align:-1px"></span>Hábitat</a>
   <nav class="d-links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#presupuesto">Presupuesto</a><a href="#zona">Zona</a></nav>
   <a class="d-btn d-btn--dark" href="#presupuesto">Pedir presupuesto</a>
   <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -57,7 +57,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="servicios">
+  <section class="d-sec" id="servicios" data-sec="servicios">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Servicios</p><h2 class="d-h2" style="text-transform:uppercase">Lo que reformamos.</h2></div>
       <div class="h-serv">
@@ -68,7 +68,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="proyectos">
+  <section class="d-sec" id="proyectos" data-sec="galeria">
     <div class="d-wrap">
       <div class="d-head d-head--split"><div><p class="d-kicker">Antes y después</p><h2 class="d-h2" style="text-transform:uppercase">Desliza y compara.</h2></div><p class="d-note">Cocina en el centro de Burgos · 3 semanas de obra.</p></div>
       <div class="h-ba" data-ba>
@@ -81,7 +81,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="presupuesto">
+  <section class="d-sec" id="presupuesto" data-sec="reservas">
     <div class="d-wrap">
       <div class="h-quote">
         <div><p class="d-kicker">Presupuesto</p><h2 class="d-h2" style="text-transform:uppercase">Sin vueltas.</h2><p style="color:#A9A398">Cuéntanos qué quieres reformar y te llamamos en 24 horas para visitar la obra.</p></div>
@@ -97,12 +97,12 @@
     </div>
   </section>
 
-  <section class="d-sec" id="zona">
+  <section class="d-sec" id="zona" data-sec="contacto">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Zona de trabajo</p><h2 class="d-h2" style="text-transform:uppercase">Burgos y provincia.</h2></div>
       <div class="h-zone">{% for z in ['Burgos capital','Aranda de Duero','Miranda de Ebro','Briviesca','Lerma','Villarcayo','Medina de Pomar','Salas de los Infantes'] %}<span>{{ z }}</span>{% endfor %}</div>
     </div>
   </section>
 </main>
-<footer class="d-foot"><div class="d-wrap"><span style="font-weight:700;text-transform:uppercase">Hábitat Reformas</span><span>Empresa ficticia · Plantilla de Noba</span></div></footer>
+<footer class="d-foot"><div class="d-wrap"><span data-brand style="font-weight:700;text-transform:uppercase">Hábitat Reformas</span><span>Empresa ficticia · Plantilla de Noba</span></div></footer>
 {% endblock %}

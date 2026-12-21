@@ -139,78 +139,41 @@
   }
 
   /* ------------------------------------------------------------ Configurador */
+  // La vista previa es la plantilla real del sector, cargada dentro del portátil y del móvil.
   const LOOKS = {
-    nocta: { bg: '#07060B', fg: '#F4F1FF', mut: '#A9A3BF', card: '#151221', line: '#25212F', ac: '#B06CFF', fd: "'Unbounded', sans-serif", fb: "'Inter', sans-serif", r: '18px', dark: true },
-    brasa: { bg: '#1C1511', fg: '#F6EBDD', mut: '#BBA894', card: '#2A2019', line: '#3A2D24', ac: '#E8893B', fd: "'Fraunces', serif", fb: "'Inter', sans-serif", r: '22px', dark: true },
-    lumen: { bg: '#F4F8FA', fg: '#0E2230', mut: '#557080', card: '#FFFFFF', line: '#DCE7EC', ac: '#2BA3B8', fd: "'Manrope', sans-serif", fb: "'Inter', sans-serif", r: '28px', dark: false },
-    habitat: { bg: '#EDEBE6', fg: '#1B1B1B', mut: '#666159', card: '#F7F6F2', line: '#D3CFC6', ac: '#E2A400', fd: "'Space Grotesk', sans-serif", fb: "'Inter', sans-serif", r: '4px', dark: false },
-    atelier: { bg: '#F3E9E2', fg: '#2A1D1A', mut: '#7D6660', card: '#FBF6F2', line: '#E2D3C9', ac: '#B5786A', fd: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", r: '26px', dark: false },
-    noba: { bg: '#FAF4ED', fg: '#0A0A0A', mut: '#5C564E', card: '#FFFFFF', line: '#DDD3C4', ac: '#2563EB', fd: "'Manrope', sans-serif", fb: "'Inter', sans-serif", r: '20px', dark: false }
+    nocta: { dark: true, ac: '#B06CFF' }, brasa: { dark: true, ac: '#E8893B' }, lumen: { dark: false, ac: '#2BA3B8' },
+    habitat: { dark: false, ac: '#E2A400' }, atelier: { dark: false, ac: '#B5786A' }
   };
-  const FONTS = { moderna: "'Manrope', sans-serif", elegante: "'Cormorant Garamond', serif", fuerte: "'Unbounded', sans-serif" };
-  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', comercio: 'noba', servicios: 'noba', otro: 'noba' };
-  const STYLE_FONT = { minimal: 'moderna', elegante: 'elegante', atrevido: 'fuerte', calido: 'elegante', tecnico: 'moderna' };
-  const HEAD = {
-    hosteleria: T('Ven a probar lo nuestro.', 'Come and taste it.'), ocio: T('La noche empieza aquí.', 'The night starts here.'),
-    salud: T('Cuidamos de tu salud.', 'We look after your health.'), estetica: T('Tu momento de cuidarte.', 'Your time to unwind.'),
-    reformas: T('Tu casa, como la imaginas.', 'Your home, as you imagine it.'), comercio: T('Lo mejor, a un clic.', 'The best, one click away.'),
-    servicios: T('Soluciones claras para tu día a día.', 'Clear solutions for every day.'), otro: T('Lo hacemos fácil.', 'We make it easy.')
-  };
-  const SEC_DESC = {
-    servicios: T('Todo lo que ofrecemos', 'Everything we offer'), carta: T('Platos y bebidas de temporada', 'Seasonal food and drinks'),
-    catalogo: T('Compra online con envío', 'Shop online with delivery'), galeria: T('Nuestros últimos trabajos', 'Our latest work'),
-    reservas: T('Elige día y hora', 'Pick a day and time'), equipo: T('Las personas detrás', 'The people behind it'),
-    opiniones: T('Lo que dicen de nosotros', 'What people say'), blog: T('Noticias y consejos', 'News and tips'),
-    faq: T('Resolvemos tus dudas', 'Your questions answered'), contacto: T('Llámanos o ven a vernos', 'Call us or visit')
-  };
-  const cfg = { name: '', look: 'noba', accent: '', mode: 'claro', font: 'moderna', sections: [] };
+  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', comercio: 'atelier', servicios: 'lumen', otro: 'lumen' };
+  const STYLE_FONT = { elegante: 'elegante', atrevido: 'fuerte', tecnico: 'moderna' };
+  const DEMO_URLS = JSON.parse($('[data-demo-urls]').textContent);
+  const cfg = { name: '', look: 'lumen', accent: '', mode: 'claro', font: '', sections: [] };
   const frames = $$('.site-frame');
   const panel = $('[data-config]');
+  const stage = $('[data-stage]'), s3 = $('[data-stage3d]');
+  let shownLook = null;
 
-  function colors() {
-    const L = LOOKS[cfg.look];
-    let c = { ...L };
-    const wantDark = cfg.mode === 'oscuro';
-    if (wantDark !== L.dark) {
-      c = wantDark ? { ...L, bg: '#0B0B0D', fg: '#F5F5F5', mut: '#A3A3A3', card: '#17171A', line: '#2A2A2E' }
-        : { ...L, bg: '#FFFFFF', fg: '#111111', mut: '#666666', card: '#F4F4F5', line: '#E5E5E5' };
-    }
-    c.ac = cfg.accent || L.ac;
-    c.fd = FONTS[cfg.font] || L.fd;
-    return c;
-  }
-  function onColor(hex) {
-    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#111111' : '#FFFFFF';
-  }
-
-  function siteHTML(mobile) {
-    const sector = answers.sector || 'otro';
-    const name = cfg.name || T('Tu negocio', 'Your business');
-    const secs = cfg.sections.filter(s => s !== 'contacto');
-    const obj = answers.objetivos || [];
-    const cta = obj.includes('reservas') ? T('Reservar', 'Book now') : obj.includes('ventas') ? T('Comprar', 'Shop now') : T('Contactar', 'Get in touch');
-    const lead = answers.frase || (answers.ciudad ? T(`En ${answers.ciudad}.`, `In ${answers.ciudad}.`) + ' ' : '') + T('Descubre lo que podemos hacer por ti.', 'Discover what we can do for you.');
-    const links = cfg.sections.slice(0, 4).map(s => `<span>${esc(optLabel('secciones', s))}</span>`).join('');
-    const cards = (secs.length ? secs : ['servicios', 'galeria', 'reservas']).slice(0, 3)
-      .map(s => `<div class="ms__card"><i></i><div><b>${esc(optLabel('secciones', s))}</b><br><span>${esc(SEC_DESC[s] || '')}</span></div></div>`).join('');
-    const kick = optLabel('sector', sector) + (answers.ciudad ? ' · ' + answers.ciudad : '');
-    return `<div class="ms ${mobile ? 'ms--mobile' : ''}"><div class="ms__nav"><span class="ms__logo"><i></i>${esc(name)}</span><span class="ms__links">${links}</span><span class="ms__btn">${esc(cta)}</span></div>` +
-      `<div class="ms__hero"><div><p class="ms__kick">${esc(kick)}</p><h3 class="ms__h1">${esc(HEAD[sector] || HEAD.otro)}</h3><p class="ms__p">${esc(lead)}</p><span class="ms__btn">${esc(cta)} →</span></div><div class="ms__art"></div></div>` +
-      `<div class="ms__secs">${cards}</div></div>`;
+  const payload = () => ({ name: cfg.name, accent: cfg.accent, font: cfg.font, mode: cfg.mode, sections: cfg.sections });
+  function demoURL() {
+    const u = new URL(DEMO_URLS[cfg.look], location.href);
+    const p = payload();
+    u.searchParams.set('preview', '1');
+    if (p.name) u.searchParams.set('name', p.name);
+    if (p.accent) u.searchParams.set('ac', p.accent);
+    if (p.font) u.searchParams.set('font', p.font);
+    if (p.mode) u.searchParams.set('mode', p.mode);
+    if (p.sections.length) u.searchParams.set('secs', p.sections.join(','));
+    return u.href;
   }
 
   function paint() {
-    const c = colors();
-    frames.forEach((f) => {
-      f.innerHTML = siteHTML(f.dataset.frame === 'mobile');
-      const ms = $('.ms', f);
-      Object.entries({ '--ms-bg': c.bg, '--ms-fg': c.fg, '--ms-mut': c.mut, '--ms-card': c.card, '--ms-line': c.line, '--ms-ac': c.ac, '--ms-on': onColor(c.ac), '--ms-fd': c.fd, '--ms-fb': c.fb, '--ms-r': c.r })
-        .forEach(([k, v]) => ms.style.setProperty(k, v));
-      if (cfg.font === 'fuerte') $$('.ms__h1', ms).forEach(h => { h.style.textTransform = 'uppercase'; h.style.letterSpacing = '-.02em'; });
-    });
-    fit();
-    // Estado de los controles
+    if (cfg.look !== shownLook) {
+      shownLook = cfg.look;
+      const src = demoURL();
+      frames.forEach(f => { f.src = src; });
+    } else {
+      frames.forEach(f => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* aún cargando */ } });
+    }
     $('[data-cfg="name"]', panel).value = cfg.name;
     $$('[data-cfg-group="look"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cfg.look)));
     $$('[data-cfg-group="accent"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v.toLowerCase() === (cfg.accent || '').toLowerCase())));
@@ -219,14 +182,26 @@
     $$('[data-cfg-group="sections"] [data-v]', panel).forEach(b => b.setAttribute('aria-pressed', String(cfg.sections.includes(b.dataset.v))));
   }
 
+  // Ajuste de la web al tamaño de cada pantalla y del conjunto al espacio disponible
   function fit() {
     frames.forEach((f) => {
       const scr = f.parentElement;
       const w = f.dataset.frame === 'mobile' ? 390 : 1280;
       const s = scr.clientWidth / w;
-      f.style.transform = `scale(${s})`;
+      f.style.width = w + 'px';
       f.style.height = (scr.clientHeight / s) + 'px';
+      f.style.transform = `scale(${s})`;
     });
+    const r = stage.getBoundingClientRect();
+    const view = s3.dataset.view;
+    const box = view === 'phone' ? [300, 480] : view === 'laptop' ? [800, 780] : [920, 800];
+    const sc = Math.min(1.3, (r.width - 24) / box[0], (r.height - 90) / box[1]);
+    s3.style.setProperty('--s', Math.max(0.2, sc).toFixed(3));
+  }
+  function setView(v) {
+    s3.dataset.view = v;
+    $$('[data-view]', stage).forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    fit();
   }
 
   function setupPanel() {
@@ -247,30 +222,35 @@
       paint();
     });
     $('[data-cfg="accent-custom"]', panel).addEventListener('input', (e) => { cfg.accent = e.target.value; paint(); });
+    frames.forEach(f => f.addEventListener('load', () => { try { f.contentWindow.postMessage({ type: 'noba-preview', cfg: payload() }, location.origin); } catch (e) { /* nada */ } }));
   }
 
-  // Dispositivos en 3D: arrastrar para girar
+  // Girar los dispositivos arrastrando fuera de las pantallas
   function setupStage() {
-    const stage = $('[data-stage]'), s3 = $('[data-stage3d]');
-    let ry = -16, rx = -20, drag = false, sx = 0, sy = 0, bry = 0, brx = 0, idle = true;
+    let ry = -16, rx = -20, drag = false, sx = 0, sy = 0, bry = 0, brx = 0, idle = true, hover = false;
     const apply = () => { s3.style.setProperty('--ry', ry.toFixed(2) + 'deg'); s3.style.setProperty('--rx', rx.toFixed(2) + 'deg'); };
-    stage.addEventListener('pointerdown', (e) => { drag = true; idle = false; sx = e.clientX; sy = e.clientY; bry = ry; brx = rx; stage.classList.add('is-drag'); stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      drag = true; idle = false; sx = e.clientX; sy = e.clientY; bry = ry; brx = rx; stage.classList.add('is-drag'); stage.setPointerCapture(e.pointerId);
+    });
     stage.addEventListener('pointermove', (e) => {
       if (drag) { ry = clamp(bry + (e.clientX - sx) * 0.25, -55, 40); rx = clamp(brx - (e.clientY - sy) * 0.15, -40, -4); apply(); }
     });
     const end = () => { drag = false; stage.classList.remove('is-drag'); };
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    $$('.lap__screen, .ph__screen', s3).forEach(el => { el.addEventListener('pointerenter', () => { hover = true; }); el.addEventListener('pointerleave', () => { hover = false; }); });
+    $$('button[data-view]', stage).forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); if (b.dataset.view !== 'both') { ry = -6; rx = -10; idle = false; apply(); } }));
     const reduced = window.Noba && window.Noba.reduced();
     if (!reduced) {
       const t0 = performance.now();
-      const loop = (now) => { if (idle) { ry = -16 + Math.sin((now - t0) / 2600) * 8; apply(); } requestAnimationFrame(loop); };
+      const loop = (now) => { if (idle && !hover) { ry = -16 + Math.sin((now - t0) / 2600) * 8; apply(); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
     apply();
-    // La tapa del portátil se abre al aparecer
     s3.style.setProperty('--lid', '-88deg');
     setTimeout(() => s3.style.setProperty('--lid', '0deg'), reduced ? 0 : 400);
     new ResizeObserver(fit).observe(stage);
+    setView(stage.clientWidth < 640 ? 'phone' : 'both');
   }
 
   /* ------------------------------------------------------------- Final */
@@ -285,8 +265,8 @@
     $('[data-prop-desc]').textContent = R.desc;
     $('[data-prop-list]').innerHTML = R.list.map(t => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${esc(t)}</span></li>`).join('');
     cfg.name = name;
-    cfg.look = SECTOR_LOOK[answers.sector] || 'noba';
-    cfg.font = STYLE_FONT[answers.estilo] || 'moderna';
+    cfg.look = SECTOR_LOOK[answers.sector] || 'lumen';
+    cfg.font = STYLE_FONT[answers.estilo] || '';
     cfg.mode = answers.modo || (LOOKS[cfg.look].dark ? 'oscuro' : 'claro');
     cfg.accent = answers.color || '';
     cfg.sections = (answers.secciones || []).slice();
@@ -294,8 +274,10 @@
     const sec = $('#propuesta');
     const first = sec.hidden;
     sec.hidden = false;
+    shownLook = null;
     if (first) { setupPanel(); setupStage(); if (window.Noba) window.Noba.observeReveals(sec); }
     paint();
+    fit();
     requestAnimationFrame(() => { window.Noba ? window.Noba.scrollToEl(sec) : sec.scrollIntoView(); });
     dispatchEvent(new Event('resize'));
   }
@@ -320,7 +302,7 @@
         fields[f.label] = Array.isArray(v) ? v.map(x => optLabel(f.id, x)).join(', ') : (f.options && f.type !== 'color' ? optLabel(f.id, v) : v);
       }));
       fields[T('Recomendación', 'Recommendation')] = RESULTS[cfg.rec] ? RESULTS[cfg.rec].title : '-';
-      fields[T('Configuración elegida', 'Chosen setup')] = `${T('Ambiente', 'Look')}: ${cfg.look} · ${T('Color', 'Colour')}: ${cfg.accent || LOOKS[cfg.look].ac} · ${T('Fondo', 'Background')}: ${cfg.mode} · ${T('Letra', 'Type')}: ${cfg.font} · ${T('Secciones', 'Sections')}: ${cfg.sections.map(s => optLabel('secciones', s)).join(', ')}`;
+      fields[T('Configuración elegida', 'Chosen setup')] = `${T('Plantilla', 'Template')}: ${cfg.look} · ${T('Color', 'Colour')}: ${cfg.accent || LOOKS[cfg.look].ac} · ${T('Fondo', 'Background')}: ${cfg.mode} · ${T('Letra', 'Type')}: ${cfg.font || 'original'} · ${T('Secciones', 'Sections')}: ${cfg.sections.map(s => optLabel('secciones', s)).join(', ')}`;
       fields.idioma = lang;
       const btn = $('[type="submit"]', sendForm);
       btn.disabled = true; status.className = 'form__status'; status.textContent = T('Enviando…', 'Sending…');

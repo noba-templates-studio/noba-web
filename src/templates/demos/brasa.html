@@ -38,7 +38,7 @@
 {% endblock %}
 {% block body %}
 <header class="d-nav">
-  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:800;font-size:24px">Brasa <em style="color:var(--ac);font-weight:400">&amp;</em> Barra</a>
+  <a class="d-logo" data-brand href="#top" style="font-family:var(--fd);font-weight:800;font-size:24px">Brasa <em style="color:var(--ac);font-weight:400">&amp;</em> Barra</a>
   <nav class="d-links"><a href="#carta">Carta</a><a href="#experiencias">Experiencias</a><a href="#reservas">Reservas</a><a href="#donde">Dónde</a></nav>
   <a class="d-btn d-btn--ac" href="#reservas">Reservar mesa</a>
   <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -55,7 +55,7 @@
     <canvas data-scene="brasa" aria-hidden="true"></canvas>
   </section>
 
-  <section class="d-sec" id="carta">
+  <section class="d-sec" id="carta" data-sec="carta">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">La carta</p><h2 class="d-h2">Para compartir, o no.</h2></div>
       <div class="b-tabs" role="tablist" data-tabs>
@@ -77,7 +77,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="experiencias">
+  <section class="d-sec" id="experiencias" data-sec="servicios">
     <div class="d-wrap">
       <div class="d-head"><p class="d-kicker">Experiencias</p><h2 class="d-h2">Más que una cena.</h2></div>
       <div class="b-exp">
@@ -88,7 +88,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="reservas">
+  <section class="d-sec" id="reservas" data-sec="reservas">
     <div class="d-wrap b-book">
       <div><p class="d-kicker">Reservas</p><h2 class="d-h2">Guárdate<br>una mesa.</h2><p style="color:var(--mut);max-width:380px">Confirmamos tu reserva por WhatsApp en unos minutos. Para grupos de más de 10, llámanos.</p></div>
       <form class="b-card d-form" data-demo-form>
@@ -103,7 +103,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="donde">
+  <section class="d-sec" id="donde" data-sec="contacto">
     <div class="d-wrap b-hours">
       <div><p class="d-kicker">Horario</p><h2 class="d-h2">Te esperamos.</h2>
         <dl><dt>Martes a jueves</dt><dd>13:00 – 16:00 · 20:00 – 23:30</dd><dt>Viernes y sábado</dt><dd>13:00 – 16:30 · 20:00 – 00:30</dd><dt>Domingo</dt><dd>13:00 – 16:30</dd><dt>Lunes</dt><dd>Cerrado</dd></dl>
@@ -112,5 +112,5 @@
     </div>
   </section>
 </main>
-<footer class="d-foot"><div class="d-wrap"><span style="font-family:var(--fd);font-weight:800">Brasa &amp; Barra</span><span>Instagram · Google · WhatsApp</span></div></footer>
+<footer class="d-foot"><div class="d-wrap"><span data-brand style="font-family:var(--fd);font-weight:800">Brasa &amp; Barra</span><span>Instagram · Google · WhatsApp</span></div></footer>
 {% endblock %}

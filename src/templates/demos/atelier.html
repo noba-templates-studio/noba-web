@@ -29,7 +29,7 @@
 {% endblock %}
 {% block body %}
 <header class="d-nav">
-  <a class="d-logo" href="#top" style="font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:.02em">Atelier <i style="color:var(--ac)">Nº5</i></a>
+  <a class="d-logo" data-brand href="#top" style="font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:.02em">Atelier <i style="color:var(--ac)">Nº5</i></a>
   <nav class="d-links"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#cita">Cita</a><a href="#regalo">Regalar</a></nav>
   <a class="d-btn d-btn--dark" href="#cita">Reservar</a>
   <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -45,7 +45,7 @@
     </div>
   </section>
 
-  <section class="d-sec" id="servicios">
+  <section class="d-sec" id="servicios" data-sec="servicios">
     <div class="d-wrap a-serv">
       <div><p class="d-kicker">Servicios</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Hecho a tu medida.</h2>
         <div class="d-chips" role="tablist" data-tabs style="margin-top:24px">{% for k, l in [('pelo','Peluquería'),('estetica','Estética'),('unas','Manos')] %}<button class="d-chip" role="tab" type="button" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="s-{{ k }}" id="ts-{{ k }}">{{ l }}</button>{% endfor %}</div></div>
@@ -60,14 +60,14 @@
     </div>
   </section>
 
-  <section class="d-sec" id="equipo">
+  <section class="d-sec" id="equipo" data-sec="equipo">
     <div class="d-wrap">
       <div class="d-head" style="text-align:center"><p class="d-kicker">Equipo</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Manos que te escuchan.</h2></div>
       <div class="a-team">{% for n, r in [('Clara','Color y balayage'),('Irene','Estética facial'),('Sofía','Corte y peinado')] %}<article class="a-mate" data-reveal><div class="a-mate__pic" aria-hidden="true"></div><h3>{{ n }}</h3><p>{{ r }}</p></article>{% endfor %}</div>
     </div>
   </section>
 
-  <section class="d-sec" id="cita">
+  <section class="d-sec" id="cita" data-sec="reservas">
     <div class="d-wrap">
       <div class="a-book">
         <div><p class="d-kicker">Cita</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Tu momento,<br>reservado.</h2><p style="color:#BFA9A2;font-weight:300">Martes a sábado · 10:00 – 20:00<br>Calle Santander, 21 · Burgos</p></div>
@@ -84,12 +84,12 @@
     </div>
   </section>
 
-  <section class="d-sec" id="regalo">
+  <section class="d-sec" id="regalo" data-sec="catalogo">
     <div class="d-wrap a-gift">
       <div class="a-card" aria-hidden="true"><span>Tarjeta regalo</span><b>Atelier Nº5</b><span>Un ritual para alguien especial</span></div>
       <div><p class="d-kicker">Regalar</p><h2 class="d-h2" style="font-family:var(--fd);font-weight:500">Regala tiempo<br>para ella, para él.</h2><p style="color:var(--mut);font-weight:300;max-width:420px">Tarjetas regalo del importe que quieras, válidas durante un año en cualquier servicio.</p><button class="d-btn d-btn--dark" type="button" data-demo-toast>Comprar tarjeta</button></div>
     </div>
   </section>
 </main>
-<footer class="d-foot"><div class="d-wrap"><span style="font-family:var(--fd);font-weight:600;font-size:22px">Atelier Nº5</span><span>Instagram · WhatsApp</span></div></footer>
+<footer class="d-foot"><div class="d-wrap"><span data-brand style="font-family:var(--fd);font-weight:600;font-size:22px">Atelier Nº5</span><span>Instagram · WhatsApp</span></div></footer>
 {% endblock %}
