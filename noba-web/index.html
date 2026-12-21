@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noba — Apps y webs a medida para autónomos y pymes</title>
+  <meta name="claude:search" content="Web de presentación de Noba, un estudio que hace apps para Android e iPhone y páginas web para autónomos y pymes. Diseño minimalista en negro y crema con detalles verdes y azules, logo de partículas interactivo, caso real NobaVolt, proceso, precios, preguntas frecuentes y formulario de contacto. Es una landing page de agencia o portfolio de estudio digital.">
+  <meta name="description" content="Noba diseña y programa apps para Android e iPhone y páginas web para autónomos y pymes. Precio cerrado, trato directo y sin tecnicismos.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://noba-templates-studio.github.io/noba-web/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Noba — Apps y webs a medida">
+  <meta property="og:description" content="Apps para Android e iPhone y páginas web para autónomos y pymes. Precio cerrado y sin tecnicismos.">
+  <meta property="og:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Noba",
+    "description": "Estudio de desarrollo de apps para Android e iPhone y páginas web para autónomos y pymes.",
+    "areaServed": "ES",
+    "knowsLanguage": "es",
+    "url": "https://noba-templates-studio.github.io/noba-web/"
+  }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 100 113"><path d="M0 0H100V96H88A88 86 0 0 1 0 10Z"/><path d="M0 75A41 38 0 0 1 41 113H0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 18.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H8.5L4 19.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- Precarga -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <svg viewBox="0 0 100 113"><path class="loader__big" d="M0 0H100V96H88A88 86 0 0 1 0 10Z"/><path class="loader__small" d="M0 75A41 38 0 0 1 41 113H0Z"/></svg>
+    </div>
+    <div class="loader__meta">
+      <span>noba</span>
+      <span><b data-count>0</b>%</span>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label">Ver</span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Navegación -->
+  <header class="nav" data-theme="dark">
+    <a class="brand" href="#inicio" aria-label="Noba, ir al inicio">
+      <svg class="brand__mark" viewBox="0 0 100 113" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand__word">noba</span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small nav__cta" href="#contacto" data-magnetic><span>Hablemos</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menú móvil">
+      <a href="#servicios"><small>01</small>Servicios</a>
+      <a href="#trabajos"><small>02</small>Trabajos</a>
+      <a href="#proceso"><small>03</small>Proceso</a>
+      <a href="#precios"><small>04</small>Precios</a>
+      <a href="#faq"><small>05</small>FAQ</a>
+      <a href="#contacto"><small>06</small>Contacto</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio" data-theme="dark">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <div class="hero__grid wrap">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="pulse"></span>Estudio digital · Apps y webs a medida</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Apps y webs</span></span>
+            <span class="line"><span>que hacen que</span></span>
+            <span class="line"><span>tu negocio</span></span>
+            <span class="line"><span><span class="rotator" aria-hidden="true"><span class="rotator__word is-active">crezca.</span><span class="rotator__word">brille.</span><span class="rotator__word">venda más.</span><span class="rotator__word">ahorre tiempo.</span></span><span class="sr-only">crezca.</span></span></span>
+          </h1>
+          <p class="hero__lead">Diseñamos y programamos aplicaciones para Android e iPhone y páginas web para autónomos y pymes. Precio cerrado, trato directo y cero tecnicismos.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#contacto" data-magnetic><span>Empezar un proyecto</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#trabajos" data-magnetic><span>Ver NobaVolt</span></a>
+          </div>
+        </div>
+        <div class="hero__slot" aria-hidden="true"></div>
+      </div>
+      <div class="hero__foot wrap">
+        <span class="scroll-hint"><span class="scroll-hint__line"></span>Desliza</span>
+        <span class="hero__clock">España · <time data-clock>--:--</time></span>
+      </div>
+    </section>
+
+    <!-- MARQUESINA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Apps a medida</span><i class="dot dot--g"></i><span>Páginas web</span><i class="dot dot--b"></i><span>Android + iPhone</span><i class="dot dot--g"></i><span>Tiendas online</span><i class="dot dot--b"></i><span>Mantenimiento</span><i class="dot dot--g"></i>
+        <span>Apps a medida</span><i class="dot dot--b"></i><span>Páginas web</span><i class="dot dot--g"></i><span>Android + iPhone</span><i class="dot dot--b"></i><span>Tiendas online</span><i class="dot dot--g"></i><span>Mantenimiento</span><i class="dot dot--b"></i>
+      </div>
+    </div>
+
+    <!-- MANIFIESTO -->
+    <section class="manifesto" id="estudio" data-theme="dark">
+      <div class="wrap">
+        <p class="label">(01) Estudio</p>
+        <p class="manifesto__text" data-words>Somos Noba, un estudio pequeño y obsesionado con los detalles. Convertimos el papeleo, las llamadas y las hojas de cálculo de tu negocio en herramientas digitales sencillas, rápidas y bonitas, para que dediques tu tiempo a lo que de verdad sabes hacer.</p>
+        <ul class="facts">
+          <li data-reveal><span class="facts__k">Un desarrollo</span><span class="facts__v">Tu app en Android y en iPhone con el mismo código.</span></li>
+          <li data-reveal><span class="facts__k">Trato directo</span><span class="facts__v">Hablas siempre con quien diseña y programa.</span></li>
+          <li data-reveal><span class="facts__k">Precio cerrado</span><span class="facts__v">Sabes lo que pagas antes de empezar.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="services" id="servicios" data-theme="light">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">(02) Servicios</p>
+          <h2 class="title" data-reveal>Lo que hacemos.</h2>
+        </div>
+        <ol class="svc-list">
+          <li class="svc" data-preview="app" data-reveal>
+            <span class="svc__n">01</span>
+            <h3 class="svc__t">Apps a medida</h3>
+            <p class="svc__d">Presupuestos, facturas, inventario, clientes, citas… la herramienta exacta que tu oficio necesita, en Android e iPhone.</p>
+            <svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg>
+          </li>
+          <li class="svc" data-preview="web" data-reveal>
+            <span class="svc__n">02</span>
+            <h3 class="svc__t">Páginas web</h3>
+            <p class="svc__d">Webs rápidas, impecables en el móvil y preparadas para Google, con formulario, WhatsApp y mapa para que te encuentren.</p>
+            <svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg>
+          </li>
+          <li class="svc" data-preview="shop" data-reveal>
+            <span class="svc__n">03</span>
+            <h3 class="svc__t">Tiendas online</h3>
+            <p class="svc__d">Catálogo, pagos con tarjeta y envíos. Vende las 24 horas sin depender de marketplaces.</p>
+            <svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg>
+          </li>
+          <li class="svc" data-preview="care" data-reveal>
+            <span class="svc__n">04</span>
+            <h3 class="svc__t">Mantenimiento</h3>
+            <p class="svc__d">Actualizaciones, copias de seguridad, seguridad y pequeños cambios cada mes. Tú trabajas; nosotros lo mantenemos al día.</p>
+            <svg class="svc__a" aria-hidden="true"><use href="#arrow"/></svg>
+          </li>
+        </ol>
+      </div>
+      <div class="svc-preview" aria-hidden="true">
+        <div class="pv pv--app"><div class="pv-phone"><i></i><b></b><b></b><b class="s"></b><b></b></div></div>
+        <div class="pv pv--web"><div class="pv-browser"><em><i></i><i></i><i></i></em><b class="h"></b><b></b><b class="s"></b><span><u></u><u></u><u></u></span></div></div>
+        <div class="pv pv--shop"><div class="pv-shop"><u></u><u></u><u></u><u></u><b></b></div></div>
+        <div class="pv pv--care"><div class="pv-care"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><path d="M50 26v24l16 10"/></svg></div></div>
+      </div>
+    </section>
+
+    <!-- CASO NOBAVOLT (fijado) -->
+    <section class="case" id="trabajos" data-theme="dark">
+      <div class="case__sticky">
+        <div class="wrap case__grid">
+          <div class="case__copy">
+            <p class="label">(03) Caso real</p>
+            <h2 class="title">NobaVolt</h2>
+            <p class="case__client">App de gestión para <strong>Santa Olalla Montajes Eléctricos</strong></p>
+            <ol class="case__steps">
+              <li class="is-active"><span class="case__num">01</span><div><h3>Presupuesto en la obra</h3><p>Elige el cliente, añade material del inventario y mano de obra. El total con IVA se calcula solo.</p></div></li>
+              <li><span class="case__num">02</span><div><h3>PDF con su marca</h3><p>Presupuestos y facturas en PDF con su logo, listos para enviar por WhatsApp o email.</p></div></li>
+              <li><span class="case__num">03</span><div><h3>Stock bajo control</h3><p>Cada trabajo descuenta material y la app avisa cuando queda poco.</p></div></li>
+            </ol>
+            <div class="case__bar"><span></span></div>
+          </div>
+          <div class="case__stage" aria-hidden="true">
+            <div class="orbit orbit--1"><i class="g"></i></div>
+            <div class="orbit orbit--2"><i class="b"></i></div>
+            <div class="phone">
+              <div class="phone__screen">
+                <!-- Pantalla 1 -->
+                <div class="scr scr--1">
+                  <div class="scr__top"><b>Nuevo presupuesto</b><span class="chip-g">Borrador</span></div>
+                  <div class="scr__client"><span class="av">JL</span><div><b>Juan López</b><small>Reforma cuadro eléctrico</small></div></div>
+                  <ul class="scr__lines">
+                    <li><span>Cable 2,5 mm² · 100 m</span><b>89,00 €</b></li>
+                    <li><span>Diferencial 40 A</span><b>64,50 €</b></li>
+                    <li><span>Magnetotérmico 16 A ×4</span><b>38,80 €</b></li>
+                    <li><span>Mano de obra · 6 h</span><b>210,00 €</b></li>
+                  </ul>
+                  <div class="scr__total"><span>Total con IVA</span><b>486,78 €</b></div>
+                  <div class="scr__btn">Generar PDF</div>
+                </div>
+                <!-- Pantalla 2 -->
+                <div class="scr scr--2">
+                  <div class="pdf">
+                    <div class="pdf__head"><span class="pdf__logo">SO</span><div><b>FACTURA</b><small>Nº 2026-014</small></div></div>
+                    <div class="pdf__rule"></div>
+                    <p class="pdf__to">Juan López · C/ Mayor 12</p>
+                    <div class="pdf__row"><span>Material</span><b>192,30</b></div>
+                    <div class="pdf__row"><span>Mano de obra</span><b>210,00</b></div>
+                    <div class="pdf__row"><span>IVA 21 %</span><b>84,48</b></div>
+                    <div class="pdf__rule"></div>
+                    <div class="pdf__tot"><span>Total</span><b>486,78 €</b></div>
+                  </div>
+                  <div class="scr__share"><span>WhatsApp</span><span>Email</span><span>Guardar</span></div>
+                </div>
+                <!-- Pantalla 3 -->
+                <div class="scr scr--3">
+                  <div class="scr__top"><b>Inventario</b><span class="chip-b">48 artículos</span></div>
+                  <div class="alert"><i></i>2 materiales con stock bajo</div>
+                  <ul class="stock">
+                    <li><span>Cable 2,5 mm²</span><em style="--v:.82"></em></li>
+                    <li><span>Diferencial 40 A</span><em class="low" style="--v:.12"></em></li>
+                    <li><span>Caja empotrar</span><em style="--v:.64"></em></li>
+                    <li><span>Tubo corrugado</span><em class="low" style="--v:.18"></em></li>
+                    <li><span>Bombilla LED E27</span><em style="--v:.55"></em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO (horizontal) -->
+    <section class="process" id="proceso" data-theme="light">
+      <div class="process__sticky">
+        <div class="wrap process__head">
+          <p class="label">(04) Proceso</p>
+          <h2 class="title">Así trabajamos.</h2>
+        </div>
+        <div class="process__track">
+          <article class="step">
+            <span class="step__n">01</span>
+            <h3>Escuchamos</h3>
+            <p>Un café o una videollamada. Nos cuentas cómo trabajas hoy y qué te quita tiempo.</p>
+            <span class="step__tag">Gratis y sin compromiso</span>
+          </article>
+          <article class="step">
+            <span class="step__n">02</span>
+            <h3>Diseñamos</h3>
+            <p>Te enseñamos las pantallas tal y como serán antes de escribir una sola línea de código.</p>
+            <span class="step__tag">Lo ves antes de pagarlo todo</span>
+          </article>
+          <article class="step">
+            <span class="step__n">03</span>
+            <h3>Construimos</h3>
+            <p>Programamos por fases y pruebas versiones reales en tu propio móvil o navegador.</p>
+            <span class="step__tag">Pruebas en tu móvil</span>
+          </article>
+          <article class="step">
+            <span class="step__n">04</span>
+            <h3>Lanzamos y cuidamos</h3>
+            <p>Publicamos, te formamos y seguimos a tu lado con el mantenimiento mensual.</p>
+            <span class="step__tag">Soporte continuo</span>
+          </article>
+          <div class="step step--end">
+            <svg viewBox="0 0 100 113" aria-hidden="true"><use href="#mark"/></svg>
+            <a class="btn btn--dark" href="#contacto" data-magnetic><span>Empezamos</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="wrap"><div class="process__bar"><span></span></div></div>
+      </div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section class="tech" data-theme="dark">
+      <div class="wrap tech__inner">
+        <p class="label">Tecnología</p>
+        <p class="tech__lead" data-reveal>Herramientas modernas y nativas, elegidas para que tu proyecto sea rápido hoy y fácil de mantener mañana.</p>
+        <ul class="tech__list" data-reveal>
+          <li>Kotlin Multiplatform</li><li>Compose</li><li>Android</li><li>iOS</li><li>HTML · CSS · JS</li><li>Astro</li><li>GitHub</li><li>Google Play</li><li>App Store</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="pricing" id="precios" data-theme="dark">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label">(05) Precios</p>
+            <h2 class="title" data-reveal>Precios claros,<br>sin sorpresas.</h2>
+          </div>
+          <p class="section-note">Precios orientativos sin IVA. Antes de empezar recibes un presupuesto cerrado por escrito.</p>
+        </div>
+        <div class="plans">
+          <article class="plan" data-reveal>
+            <h3>Landing page</h3>
+            <p class="plan__price"><small>desde</small>350 €</p>
+            <p class="plan__desc">Una página que presenta tu negocio y convierte visitas en llamadas.</p>
+            <ul><li><svg><use href="#check"/></svg>Diseño a medida y adaptado al móvil</li><li><svg><use href="#check"/></svg>Contacto, WhatsApp y mapa</li><li><svg><use href="#check"/></svg>SEO básico</li></ul>
+            <a class="plan__cta" href="#contacto" data-type="Web">Pedir presupuesto<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article class="plan" data-reveal>
+            <h3>Web corporativa</h3>
+            <p class="plan__price"><small>desde</small>700 €</p>
+            <p class="plan__desc">De 4 a 6 páginas para contar todo lo que haces.</p>
+            <ul><li><svg><use href="#check"/></svg>Formulario y ficha de Google</li><li><svg><use href="#check"/></svg>Textos legales y cookies</li><li><svg><use href="#check"/></svg>Analítica de visitas</li></ul>
+            <a class="plan__cta" href="#contacto" data-type="Web">Pedir presupuesto<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article class="plan plan--feature" data-reveal>
+            <span class="plan__badge">Como NobaVolt</span>
+            <h3>App a medida</h3>
+            <p class="plan__price"><small>desde</small>1.800 €</p>
+            <p class="plan__desc">Tu herramienta de trabajo en el bolsillo, en Android e iPhone.</p>
+            <ul><li><svg><use href="#check"/></svg>Presupuestos y facturas en PDF</li><li><svg><use href="#check"/></svg>Clientes, inventario y avisos</li><li><svg><use href="#check"/></svg>Formación incluida</li></ul>
+            <a class="plan__cta" href="#contacto" data-type="App">Pedir presupuesto<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article class="plan" data-reveal>
+            <h3>Mantenimiento</h3>
+            <p class="plan__price"><small>desde</small>30 €<small>/mes</small></p>
+            <p class="plan__desc">Para que tu web o tu app sigan perfectas cada mes.</p>
+            <ul><li><svg><use href="#check"/></svg>Actualizaciones y copias</li><li><svg><use href="#check"/></svg>Pequeños cambios incluidos</li><li><svg><use href="#check"/></svg>Soporte por WhatsApp</li></ul>
+            <a class="plan__cta" href="#contacto" data-type="Mantenimiento">Pedir presupuesto<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+        </div>
+        <p class="pack" data-reveal><span class="pack__dot"></span><strong>Pack Negocio digital:</strong> app + web juntas con un 10 % de descuento.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" data-theme="light">
+      <div class="wrap faq__grid">
+        <div class="section-head">
+          <p class="label">(06) Preguntas</p>
+          <h2 class="title" data-reveal>Dudas<br>frecuentes.</h2>
+        </div>
+        <div class="faq__list">
+          <details class="qa"><summary>¿Cuánto tarda en estar lista?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Una landing suele estar en una semana y una web corporativa en dos o tres. En una app depende de las funciones: la fecha de entrega va escrita en el presupuesto.</p></div></details>
+          <details class="qa"><summary>¿La app funciona en Android y en iPhone?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Sí. Usamos Kotlin Multiplatform: un único desarrollo que funciona en los dos sistemas, así pagas una sola app.</p></div></details>
+          <details class="qa"><summary>¿Hay gastos aparte del desarrollo?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Solo los de terceros, que siempre van a tu nombre: el dominio y el alojamiento de la web, y las cuotas de las tiendas si publicas la app (Google Play cobra una cuota única y Apple una anual).</p></div></details>
+          <details class="qa"><summary>¿De quién es la web o la app?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>El dominio, las cuentas y los contenidos son tuyos desde el primer día. Las condiciones de uso del software quedan por escrito en el presupuesto.</p></div></details>
+          <details class="qa"><summary>¿Qué incluye el mantenimiento?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Actualizaciones para las nuevas versiones de Android, iOS y navegadores, copias de seguridad, corrección de errores, pequeños cambios cada mes y soporte directo.</p></div></details>
+          <details class="qa"><summary>¿Cómo se paga?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Por fases: en las apps, 40 % al empezar, 30 % con la primera versión de prueba y 30 % en la entrega. En las webs, 50 % y 50 %.</p></div></details>
+          <details class="qa"><summary>No sé exactamente lo que necesito. ¿Me ayudáis?<svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="qa__a"><p>Claro, es lo más habitual. Hablamos, vemos cómo trabajas y te proponemos la opción más sencilla que te resuelva el problema.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto" data-theme="dark">
+      <div class="wrap">
+        <p class="label">(07) Contacto</p>
+        <h2 class="contact__big" aria-label="¿Hablamos?" data-split>¿Hablamos?</h2>
+        <div class="contact__grid">
+          <div class="contact__side">
+            <p class="contact__lead">Cuéntanos tu negocio y te respondemos en menos de 48 horas con una propuesta, sin compromiso.</p>
+            <a class="contact__link" href="#" data-mail><svg aria-hidden="true"><use href="#mail"/></svg><span data-mail-text>tu@email.com</span></a>
+            <a class="contact__link" href="#" data-whatsapp target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg><span data-phone-text>WhatsApp</span></a>
+          </div>
+          <form class="form" novalidate>
+            <fieldset class="form__chips">
+              <legend>¿Qué necesitas?</legend>
+              <button type="button" class="chip" aria-pressed="false" data-chip="App">App</button>
+              <button type="button" class="chip" aria-pressed="false" data-chip="Web">Web</button>
+              <button type="button" class="chip" aria-pressed="false" data-chip="Tienda online">Tienda online</button>
+              <button type="button" class="chip" aria-pressed="false" data-chip="Mantenimiento">Mantenimiento</button>
+              <button type="button" class="chip" aria-pressed="false" data-chip="Aún no lo sé">Aún no lo sé</button>
+            </fieldset>
+            <div class="form__row">
+              <div class="field"><input id="f-name" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="f-name">Nombre</label></div>
+              <div class="field"><input id="f-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-mail">Email</label></div>
+            </div>
+            <div class="field"><input id="f-biz" name="negocio" type="text" placeholder=" " autocomplete="organization"><label for="f-biz">Negocio o profesión</label></div>
+            <div class="field"><textarea id="f-msg" name="mensaje" rows="4" placeholder=" " required></textarea><label for="f-msg">Cuéntanos tu idea</label></div>
+            <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
+            <div class="form__foot">
+              <button class="btn" type="submit" data-magnetic><span>Enviar mensaje</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
+  <footer class="footer" data-theme="dark">
+    <div class="wrap footer__top">
+      <div class="footer__col">
+        <p class="label">Navegación</p>
+        <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contacto</p>
+        <a href="#" data-mail><span data-mail-text>tu@email.com</span></a><a href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="footer__col">
+        <p class="label">Legal</p>
+        <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a>
+      </div>
+      <button class="totop" type="button" aria-label="Volver arriba" data-magnetic><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="footer__word" aria-hidden="true">
+      <svg class="footer__mark" viewBox="0 0 100 113"><use href="#mark"/></svg><span>noba</span>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© <span data-year>2026</span> Noba · Apps y webs a medida</span>
+      <span>Hecho con cuidado en España</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
