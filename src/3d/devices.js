@@ -34,7 +34,7 @@ export function initDevices(canvas, base) {
   scene.environment = roomEnv(renderer, 0.06);
   camera.position.set(0, 1.2, 11);
 
-  const ids = ['nocta', 'brasa', 'lumen', 'habitat', 'atelier'];
+  const ids = ['nocta', 'brasa', 'lumen', 'habitat', 'atelier', 'estudio'];
   const loader = new THREE.TextureLoader();
   const load = (src) => { const t = loader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; return t; };
   const desk = ids.map(id => load(`${base}assets/demos/${id}-desktop.jpg`));

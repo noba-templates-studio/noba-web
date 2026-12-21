@@ -28,10 +28,31 @@
     const n = parseInt(bg.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
     const isDark = ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) < 110;
     const brands = $$('[data-brand]').map(el => ({ el, html: el.innerHTML }));
+    const fieldEls = $$('[data-field]').map(el => ({ el, key: el.dataset.field, html: el.innerHTML }));
+    const lists = $$('[data-list]').map(el => ({ el, key: el.dataset.list, html: el.innerHTML }));
+    const works = $$('[data-work]').map(el => ({ el, html: el.innerHTML }));
     const loaded = new Set();
     const apply = (c = {}) => {
       brands.forEach(({ el, html }) => { if (c.name) el.textContent = c.name; else el.innerHTML = html; });
       if (c.accent) body.style.setProperty('--ac', c.accent); else body.style.removeProperty('--ac');
+      // Textos del cliente (frase, actividad, ciudad, llamada a la acción…)
+      const F = c.fields || {};
+      fieldEls.forEach(({ el, key, html }) => { if (F[key]) el.textContent = F[key]; else el.innerHTML = html; });
+      lists.forEach(({ el, key, html }) => {
+        const items = (c.lists || {})[key];
+        el.innerHTML = html;
+        if (!items || !items.length) return;
+        const tpl = el.firstElementChild;
+        el.innerHTML = '';
+        items.slice(0, 8).forEach((txt) => {
+          const li = tpl.cloneNode(true);
+          const h = li.querySelector('h3, h4, b') || li;
+          h.textContent = txt;
+          el.appendChild(li);
+        });
+      });
+      works.forEach(({ el, html }, i) => { el.textContent = c.name ? `Proyecto ${String(i + 1).padStart(2, '0')}` : ''; if (!c.name) el.innerHTML = html; });
+      body.classList.toggle('is-plain', !!c.plain);
       if (c.font && FONTS[c.font]) {
         if (!loaded.has(c.font)) {
           const l = document.createElement('link'); l.rel = 'stylesheet';
@@ -47,7 +68,9 @@
       $$('.d-links a').forEach(a => { const tg = a.hash && document.querySelector(a.hash); a.hidden = !!(tg && tg.hidden); });
       dispatchEvent(new Event('resize'));
     };
-    apply({ name: params.get('name') || '', accent: params.get('ac') || '', font: params.get('font') || '', mode: params.get('mode') || '', sections: (params.get('secs') || '').split(',').filter(Boolean) });
+    let first = {};
+    try { first = JSON.parse(params.get('cfg') || '{}'); } catch (e) { first = {}; }
+    apply(first);
     addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'noba-preview') apply(e.data.cfg); });
     // Dentro de la vista previa no se sale a otras páginas
     document.addEventListener('click', (e) => {

@@ -29,7 +29,7 @@
   // Datos que llegan del recomendador rápido
   const params = new URLSearchParams(location.search);
   const quickRec = params.get('rec');
-  const sectorMap = { hosteleria: 'hosteleria', comercio: 'comercio', salud: 'salud', oficios: 'reformas', servicios: 'servicios', otro: 'otro' };
+  const sectorMap = { hosteleria: 'hosteleria', comercio: 'comercio', salud: 'salud', oficios: 'reformas', servicios: 'servicios', creativo: 'creativo', otro: 'otro' };
   if (sectorMap[params.get('sector')]) answers.sector = sectorMap[params.get('sector')];
 
   const optLabel = (fieldId, v) => {
@@ -142,9 +142,10 @@
   // La vista previa es la plantilla real del sector, cargada dentro del portátil y del móvil.
   const LOOKS = {
     nocta: { dark: true, ac: '#B06CFF' }, brasa: { dark: true, ac: '#E8893B' }, lumen: { dark: false, ac: '#2BA3B8' },
-    habitat: { dark: false, ac: '#E2A400' }, atelier: { dark: false, ac: '#B5786A' }
+    habitat: { dark: false, ac: '#E2A400' }, atelier: { dark: false, ac: '#B5786A' }, estudio: { dark: true, ac: '#FF6B3D' }
   };
-  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', comercio: 'atelier', servicios: 'lumen', otro: 'lumen' };
+  // Sectores sin plantilla propia usan "Estudio", que se rellena con los textos del cliente
+  const SECTOR_LOOK = { hosteleria: 'brasa', ocio: 'nocta', salud: 'lumen', estetica: 'atelier', reformas: 'habitat', creativo: 'estudio', comercio: 'estudio', servicios: 'estudio', otro: 'estudio' };
   const STYLE_FONT = { elegante: 'elegante', atrevido: 'fuerte', tecnico: 'moderna' };
   const DEMO_URLS = JSON.parse($('[data-demo-urls]').textContent);
   const cfg = { name: '', look: 'lumen', accent: '', mode: 'claro', font: '', sections: [] };
@@ -153,16 +154,27 @@
   const stage = $('[data-stage]'), s3 = $('[data-stage3d]');
   let shownLook = null;
 
-  const payload = () => ({ name: cfg.name, accent: cfg.accent, font: cfg.font, mode: cfg.mode, sections: cfg.sections });
+  function texts() {
+    const sector = answers.sector || 'otro';
+    const label = optLabel('sector', sector).replace(/\s*\(.*\)\s*/, '');
+    const ciudad = (answers.ciudad || '').trim();
+    const frase = (answers.frase || '').trim();
+    const actividad = (answers.actividad || '').trim();
+    const obj = answers.objetivos || [];
+    const cta = obj.includes('reservas') ? T('Reservar', 'Book now') : obj.includes('ventas') ? T('Comprar', 'Shop now') : T('Pedir presupuesto', 'Get a quote');
+    const fields = {
+      kicker: [sector !== 'otro' ? label : '', ciudad].filter(Boolean).join(' · ') || cfg.name,
+      cta, ciudad, frase, actividad, lead: frase || actividad
+    };
+    if (cfg.name) { fields['about-title'] = T(`Sobre ${cfg.name}`, `About ${cfg.name}`); fields['cta-title'] = T('¿Hablamos?', "Let's talk?"); }
+    const servicios = (answers.servicios_lista || '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+    return { fields, lists: { servicios }, plain: sector !== 'creativo' };
+  }
+  const payload = () => ({ name: cfg.name, accent: cfg.accent, font: cfg.font, mode: cfg.mode, sections: cfg.sections, ...texts() });
   function demoURL() {
     const u = new URL(DEMO_URLS[cfg.look], location.href);
-    const p = payload();
     u.searchParams.set('preview', '1');
-    if (p.name) u.searchParams.set('name', p.name);
-    if (p.accent) u.searchParams.set('ac', p.accent);
-    if (p.font) u.searchParams.set('font', p.font);
-    if (p.mode) u.searchParams.set('mode', p.mode);
-    if (p.sections.length) u.searchParams.set('secs', p.sections.join(','));
+    u.searchParams.set('cfg', JSON.stringify(payload()));
     return u.href;
   }
 
@@ -265,7 +277,7 @@
     $('[data-prop-desc]').textContent = R.desc;
     $('[data-prop-list]').innerHTML = R.list.map(t => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${esc(t)}</span></li>`).join('');
     cfg.name = name;
-    cfg.look = SECTOR_LOOK[answers.sector] || 'lumen';
+    cfg.look = SECTOR_LOOK[answers.sector] || 'estudio';
     cfg.font = STYLE_FONT[answers.estilo] || '';
     cfg.mode = answers.modo || (LOOKS[cfg.look].dark ? 'oscuro' : 'claro');
     cfg.accent = answers.color || '';

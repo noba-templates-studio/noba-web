@@ -1,95 +1,529 @@
 {
   "es": {
     "questions": [
-      {"id": "sector", "q": "¿Qué tipo de negocio tienes?", "options": [
-        {"label": "Hostelería u ocio", "value": "hosteleria", "score": {"corporativa": 1}},
-        {"label": "Tienda o comercio", "value": "comercio", "score": {"tienda": 2}},
-        {"label": "Salud o bienestar", "value": "salud", "score": {"corporativa": 1}},
-        {"label": "Oficios y reformas", "value": "oficios", "score": {"landing": 1, "app": 1}},
-        {"label": "Servicios profesionales", "value": "servicios", "score": {"corporativa": 1}},
-        {"label": "Otro", "value": "otro", "score": {}}
-      ]},
-      {"id": "goal", "q": "¿Qué quieres conseguir, sobre todo?", "options": [
-        {"label": "Que me encuentren y me llamen", "value": "contacto", "score": {"landing": 2, "corporativa": 1}},
-        {"label": "Explicar bien todo lo que hago", "value": "imagen", "score": {"corporativa": 3}},
-        {"label": "Vender por internet", "value": "vender", "score": {"tienda": 4}},
-        {"label": "Organizar mi trabajo (presupuestos, citas, stock)", "value": "gestion", "score": {"app": 4}},
-        {"label": "Recibir reservas o citas online", "value": "reservas", "score": {"corporativa": 2, "pack": 1}}
-      ]},
-      {"id": "current", "q": "¿Tienes web ahora mismo?", "options": [
-        {"label": "No, empiezo de cero", "value": "no", "score": {"landing": 1, "corporativa": 1}},
-        {"label": "Sí, pero está anticuada", "value": "vieja", "score": {"corporativa": 2}},
-        {"label": "Sí, y quiero ir un paso más allá", "value": "mas", "score": {"pack": 2, "app": 1}}
-      ]},
-      {"id": "size", "q": "¿Cuántos servicios o productos ofreces?", "options": [
-        {"label": "Pocos, uno a tres", "value": "pocos", "score": {"landing": 2}},
-        {"label": "Varios", "value": "varios", "score": {"corporativa": 2}},
-        {"label": "Un catálogo amplio", "value": "catalogo", "score": {"tienda": 2, "corporativa": 1}}
-      ]},
-      {"id": "pay", "q": "¿Necesitas cobrar online?", "options": [
-        {"label": "Sí, desde el principio", "value": "si", "score": {"tienda": 3}},
-        {"label": "Más adelante", "value": "luego", "score": {"corporativa": 1, "tienda": 1}},
-        {"label": "No", "value": "no", "score": {"landing": 1, "corporativa": 1}}
-      ]},
-      {"id": "time", "q": "¿Para cuándo lo necesitas?", "options": [
-        {"label": "Cuanto antes", "value": "ya", "score": {"landing": 2}},
-        {"label": "En uno a tres meses", "value": "meses", "score": {"corporativa": 1, "tienda": 1}},
-        {"label": "Sin prisa, quiero algo completo", "value": "completo", "score": {"pack": 2, "app": 1}}
-      ]}
+      {
+        "id": "sector",
+        "q": "¿Qué tipo de negocio tienes?",
+        "options": [
+          {
+            "label": "Hostelería u ocio",
+            "value": "hosteleria",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Tienda o comercio",
+            "value": "comercio",
+            "score": {
+              "tienda": 2
+            }
+          },
+          {
+            "label": "Salud o bienestar",
+            "value": "salud",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Oficios y reformas",
+            "value": "oficios",
+            "score": {
+              "landing": 1,
+              "app": 1
+            }
+          },
+          {
+            "label": "Servicios profesionales",
+            "value": "servicios",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Creativo (foto, vídeo, diseño)",
+            "value": "creativo",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Otro",
+            "value": "otro",
+            "score": {}
+          }
+        ]
+      },
+      {
+        "id": "goal",
+        "q": "¿Qué quieres conseguir, sobre todo?",
+        "options": [
+          {
+            "label": "Que me encuentren y me llamen",
+            "value": "contacto",
+            "score": {
+              "landing": 2,
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Explicar bien todo lo que hago",
+            "value": "imagen",
+            "score": {
+              "corporativa": 3
+            }
+          },
+          {
+            "label": "Vender por internet",
+            "value": "vender",
+            "score": {
+              "tienda": 4
+            }
+          },
+          {
+            "label": "Organizar mi trabajo (presupuestos, citas, stock)",
+            "value": "gestion",
+            "score": {
+              "app": 4
+            }
+          },
+          {
+            "label": "Recibir reservas o citas online",
+            "value": "reservas",
+            "score": {
+              "corporativa": 2,
+              "pack": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "current",
+        "q": "¿Tienes web ahora mismo?",
+        "options": [
+          {
+            "label": "No, empiezo de cero",
+            "value": "no",
+            "score": {
+              "landing": 1,
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Sí, pero está anticuada",
+            "value": "vieja",
+            "score": {
+              "corporativa": 2
+            }
+          },
+          {
+            "label": "Sí, y quiero ir un paso más allá",
+            "value": "mas",
+            "score": {
+              "pack": 2,
+              "app": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "q": "¿Cuántos servicios o productos ofreces?",
+        "options": [
+          {
+            "label": "Pocos, uno a tres",
+            "value": "pocos",
+            "score": {
+              "landing": 2
+            }
+          },
+          {
+            "label": "Varios",
+            "value": "varios",
+            "score": {
+              "corporativa": 2
+            }
+          },
+          {
+            "label": "Un catálogo amplio",
+            "value": "catalogo",
+            "score": {
+              "tienda": 2,
+              "corporativa": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "q": "¿Necesitas cobrar online?",
+        "options": [
+          {
+            "label": "Sí, desde el principio",
+            "value": "si",
+            "score": {
+              "tienda": 3
+            }
+          },
+          {
+            "label": "Más adelante",
+            "value": "luego",
+            "score": {
+              "corporativa": 1,
+              "tienda": 1
+            }
+          },
+          {
+            "label": "No",
+            "value": "no",
+            "score": {
+              "landing": 1,
+              "corporativa": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "time",
+        "q": "¿Para cuándo lo necesitas?",
+        "options": [
+          {
+            "label": "Cuanto antes",
+            "value": "ya",
+            "score": {
+              "landing": 2
+            }
+          },
+          {
+            "label": "En uno a tres meses",
+            "value": "meses",
+            "score": {
+              "corporativa": 1,
+              "tienda": 1
+            }
+          },
+          {
+            "label": "Sin prisa, quiero algo completo",
+            "value": "completo",
+            "score": {
+              "pack": 2,
+              "app": 1
+            }
+          }
+        ]
+      }
     ],
     "results": {
-      "landing": {"title": "Una landing page", "desc": "Una sola página, rápida y directa, que presenta tu negocio y convierte visitas en llamadas y mensajes. Es la forma más ágil de estar en internet.", "list": ["Diseño a medida y adaptado al móvil", "Botones de llamada, WhatsApp y mapa", "Preparada para aparecer en Google"]},
-      "corporativa": {"title": "Una web corporativa", "desc": "Varias páginas para contar todo lo que haces, generar confianza y que te encuentren en Google. Ideal para negocios con varios servicios.", "list": ["Páginas de servicios, sobre ti y contacto", "Formulario, reservas o citas si las necesitas", "SEO local y ficha de Google"]},
-      "tienda": {"title": "Una tienda online", "desc": "Tu catálogo en internet con pagos con tarjeta y envíos, para vender a cualquier hora sin depender de terceros.", "list": ["Catálogo con fotos y variantes", "Pago seguro con tarjeta", "Gestión de pedidos sencilla"]},
-      "app": {"title": "Una app a medida", "desc": "Una herramienta para tu día a día en Android e iPhone: presupuestos, facturas, citas, inventario… lo que tu negocio necesite, como hicimos con NobaVolt.", "list": ["Funciona en Android y iPhone", "Pensada para cómo trabajas tú", "Formación y soporte incluidos"]},
-      "pack": {"title": "Web y app juntas", "desc": "Tu imagen en internet y tu herramienta de trabajo diseñadas a la vez, con la misma estética y conectadas entre sí.", "list": ["Web para captar clientes", "App para gestionar tu negocio", "Una sola identidad visual"]}
+      "landing": {
+        "title": "Una landing page",
+        "desc": "Una sola página, rápida y directa, que presenta tu negocio y convierte visitas en llamadas y mensajes. Es la forma más ágil de estar en internet.",
+        "list": [
+          "Diseño a medida y adaptado al móvil",
+          "Botones de llamada, WhatsApp y mapa",
+          "Preparada para aparecer en Google"
+        ]
+      },
+      "corporativa": {
+        "title": "Una web corporativa",
+        "desc": "Varias páginas para contar todo lo que haces, generar confianza y que te encuentren en Google. Ideal para negocios con varios servicios.",
+        "list": [
+          "Páginas de servicios, sobre ti y contacto",
+          "Formulario, reservas o citas si las necesitas",
+          "SEO local y ficha de Google"
+        ]
+      },
+      "tienda": {
+        "title": "Una tienda online",
+        "desc": "Tu catálogo en internet con pagos con tarjeta y envíos, para vender a cualquier hora sin depender de terceros.",
+        "list": [
+          "Catálogo con fotos y variantes",
+          "Pago seguro con tarjeta",
+          "Gestión de pedidos sencilla"
+        ]
+      },
+      "app": {
+        "title": "Una app a medida",
+        "desc": "Una herramienta para tu día a día en Android e iPhone: presupuestos, facturas, citas, inventario… lo que tu negocio necesite, como hicimos con NobaVolt.",
+        "list": [
+          "Funciona en Android y iPhone",
+          "Pensada para cómo trabajas tú",
+          "Formación y soporte incluidos"
+        ]
+      },
+      "pack": {
+        "title": "Web y app juntas",
+        "desc": "Tu imagen en internet y tu herramienta de trabajo diseñadas a la vez, con la misma estética y conectadas entre sí.",
+        "list": [
+          "Web para captar clientes",
+          "App para gestionar tu negocio",
+          "Una sola identidad visual"
+        ]
+      }
     },
     "counter": "Pregunta {n} de {total}"
   },
   "en": {
     "questions": [
-      {"id": "sector", "q": "What kind of business do you run?", "options": [
-        {"label": "Hospitality or nightlife", "value": "hosteleria", "score": {"corporativa": 1}},
-        {"label": "Shop or retail", "value": "comercio", "score": {"tienda": 2}},
-        {"label": "Health or wellbeing", "value": "salud", "score": {"corporativa": 1}},
-        {"label": "Trades and renovations", "value": "oficios", "score": {"landing": 1, "app": 1}},
-        {"label": "Professional services", "value": "servicios", "score": {"corporativa": 1}},
-        {"label": "Something else", "value": "otro", "score": {}}
-      ]},
-      {"id": "goal", "q": "What do you most want to achieve?", "options": [
-        {"label": "Get found and get calls", "value": "contacto", "score": {"landing": 2, "corporativa": 1}},
-        {"label": "Explain everything I do", "value": "imagen", "score": {"corporativa": 3}},
-        {"label": "Sell online", "value": "vender", "score": {"tienda": 4}},
-        {"label": "Organise my work (quotes, bookings, stock)", "value": "gestion", "score": {"app": 4}},
-        {"label": "Take bookings or appointments online", "value": "reservas", "score": {"corporativa": 2, "pack": 1}}
-      ]},
-      {"id": "current", "q": "Do you have a website right now?", "options": [
-        {"label": "No, starting from scratch", "value": "no", "score": {"landing": 1, "corporativa": 1}},
-        {"label": "Yes, but it's outdated", "value": "vieja", "score": {"corporativa": 2}},
-        {"label": "Yes, and I want to go further", "value": "mas", "score": {"pack": 2, "app": 1}}
-      ]},
-      {"id": "size", "q": "How many services or products do you offer?", "options": [
-        {"label": "A few, one to three", "value": "pocos", "score": {"landing": 2}},
-        {"label": "Several", "value": "varios", "score": {"corporativa": 2}},
-        {"label": "A large catalogue", "value": "catalogo", "score": {"tienda": 2, "corporativa": 1}}
-      ]},
-      {"id": "pay", "q": "Do you need to take payments online?", "options": [
-        {"label": "Yes, from the start", "value": "si", "score": {"tienda": 3}},
-        {"label": "Later on", "value": "luego", "score": {"corporativa": 1, "tienda": 1}},
-        {"label": "No", "value": "no", "score": {"landing": 1, "corporativa": 1}}
-      ]},
-      {"id": "time", "q": "When do you need it?", "options": [
-        {"label": "As soon as possible", "value": "ya", "score": {"landing": 2}},
-        {"label": "In one to three months", "value": "meses", "score": {"corporativa": 1, "tienda": 1}},
-        {"label": "No rush, I want something complete", "value": "completo", "score": {"pack": 2, "app": 1}}
-      ]}
+      {
+        "id": "sector",
+        "q": "What kind of business do you run?",
+        "options": [
+          {
+            "label": "Hospitality or nightlife",
+            "value": "hosteleria",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Shop or retail",
+            "value": "comercio",
+            "score": {
+              "tienda": 2
+            }
+          },
+          {
+            "label": "Health or wellbeing",
+            "value": "salud",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Trades and renovations",
+            "value": "oficios",
+            "score": {
+              "landing": 1,
+              "app": 1
+            }
+          },
+          {
+            "label": "Professional services",
+            "value": "servicios",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Creative (photo, video, design)",
+            "value": "creativo",
+            "score": {
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Something else",
+            "value": "otro",
+            "score": {}
+          }
+        ]
+      },
+      {
+        "id": "goal",
+        "q": "What do you most want to achieve?",
+        "options": [
+          {
+            "label": "Get found and get calls",
+            "value": "contacto",
+            "score": {
+              "landing": 2,
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Explain everything I do",
+            "value": "imagen",
+            "score": {
+              "corporativa": 3
+            }
+          },
+          {
+            "label": "Sell online",
+            "value": "vender",
+            "score": {
+              "tienda": 4
+            }
+          },
+          {
+            "label": "Organise my work (quotes, bookings, stock)",
+            "value": "gestion",
+            "score": {
+              "app": 4
+            }
+          },
+          {
+            "label": "Take bookings or appointments online",
+            "value": "reservas",
+            "score": {
+              "corporativa": 2,
+              "pack": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "current",
+        "q": "Do you have a website right now?",
+        "options": [
+          {
+            "label": "No, starting from scratch",
+            "value": "no",
+            "score": {
+              "landing": 1,
+              "corporativa": 1
+            }
+          },
+          {
+            "label": "Yes, but it's outdated",
+            "value": "vieja",
+            "score": {
+              "corporativa": 2
+            }
+          },
+          {
+            "label": "Yes, and I want to go further",
+            "value": "mas",
+            "score": {
+              "pack": 2,
+              "app": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "q": "How many services or products do you offer?",
+        "options": [
+          {
+            "label": "A few, one to three",
+            "value": "pocos",
+            "score": {
+              "landing": 2
+            }
+          },
+          {
+            "label": "Several",
+            "value": "varios",
+            "score": {
+              "corporativa": 2
+            }
+          },
+          {
+            "label": "A large catalogue",
+            "value": "catalogo",
+            "score": {
+              "tienda": 2,
+              "corporativa": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "q": "Do you need to take payments online?",
+        "options": [
+          {
+            "label": "Yes, from the start",
+            "value": "si",
+            "score": {
+              "tienda": 3
+            }
+          },
+          {
+            "label": "Later on",
+            "value": "luego",
+            "score": {
+              "corporativa": 1,
+              "tienda": 1
+            }
+          },
+          {
+            "label": "No",
+            "value": "no",
+            "score": {
+              "landing": 1,
+              "corporativa": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "time",
+        "q": "When do you need it?",
+        "options": [
+          {
+            "label": "As soon as possible",
+            "value": "ya",
+            "score": {
+              "landing": 2
+            }
+          },
+          {
+            "label": "In one to three months",
+            "value": "meses",
+            "score": {
+              "corporativa": 1,
+              "tienda": 1
+            }
+          },
+          {
+            "label": "No rush, I want something complete",
+            "value": "completo",
+            "score": {
+              "pack": 2,
+              "app": 1
+            }
+          }
+        ]
+      }
     ],
     "results": {
-      "landing": {"title": "A landing page", "desc": "A single, fast, focused page that presents your business and turns visits into calls and messages. The quickest way to get online.", "list": ["Custom design, built for mobile", "Call, WhatsApp and map buttons", "Ready to show up on Google"]},
-      "corporativa": {"title": "A company website", "desc": "Several pages to explain everything you do, build trust and get found on Google. Ideal for businesses with several services.", "list": ["Services, about and contact pages", "Forms, bookings or appointments if you need them", "Local SEO and Google Business profile"]},
-      "tienda": {"title": "An online shop", "desc": "Your catalogue online with card payments and shipping, so you can sell any time without depending on third parties.", "list": ["Catalogue with photos and variants", "Secure card payments", "Simple order management"]},
-      "app": {"title": "A custom app", "desc": "A tool for your day-to-day work on Android and iPhone: quotes, invoices, bookings, stock… whatever your business needs, like we did with NobaVolt.", "list": ["Runs on Android and iPhone", "Designed around how you work", "Training and support included"]},
-      "pack": {"title": "Website and app together", "desc": "Your online presence and your work tool designed together, with the same look and connected to each other.", "list": ["A website to win clients", "An app to run your business", "One visual identity"]}
+      "landing": {
+        "title": "A landing page",
+        "desc": "A single, fast, focused page that presents your business and turns visits into calls and messages. The quickest way to get online.",
+        "list": [
+          "Custom design, built for mobile",
+          "Call, WhatsApp and map buttons",
+          "Ready to show up on Google"
+        ]
+      },
+      "corporativa": {
+        "title": "A company website",
+        "desc": "Several pages to explain everything you do, build trust and get found on Google. Ideal for businesses with several services.",
+        "list": [
+          "Services, about and contact pages",
+          "Forms, bookings or appointments if you need them",
+          "Local SEO and Google Business profile"
+        ]
+      },
+      "tienda": {
+        "title": "An online shop",
+        "desc": "Your catalogue online with card payments and shipping, so you can sell any time without depending on third parties.",
+        "list": [
+          "Catalogue with photos and variants",
+          "Secure card payments",
+          "Simple order management"
+        ]
+      },
+      "app": {
+        "title": "A custom app",
+        "desc": "A tool for your day-to-day work on Android and iPhone: quotes, invoices, bookings, stock… whatever your business needs, like we did with NobaVolt.",
+        "list": [
+          "Runs on Android and iPhone",
+          "Designed around how you work",
+          "Training and support included"
+        ]
+      },
+      "pack": {
+        "title": "Website and app together",
+        "desc": "Your online presence and your work tool designed together, with the same look and connected to each other.",
+        "list": [
+          "A website to win clients",
+          "An app to run your business",
+          "One visual identity"
+        ]
+      }
     },
     "counter": "Question {n} of {total}"
   }

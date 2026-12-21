@@ -224,5 +224,35 @@ function atelier(canvas) {
   });
 }
 
-const SCENES = { nocta, brasa, lumen, habitat, atelier };
+
+/* ESTUDIO: formas abstractas en el color de acento (se adapta al color elegido) */
+function estudio(canvas) {
+  const S = createStage(canvas, { fov: 32, exposure: 1.05 });
+  const { scene, camera, renderer } = S;
+  scene.environment = roomEnv(renderer, 0.03);
+  camera.position.set(0, 0, 9);
+  const acc = () => (getComputedStyle(document.body).getPropertyValue('--ac').trim() || '#FF6B3D');
+  const accent = new THREE.MeshPhysicalMaterial({ color: acc(), roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1 });
+  const light = new THREE.MeshPhysicalMaterial({ color: 0xF3F1EC, roughness: 0.3, clearcoat: 1 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x1c1c1e, roughness: 0.25, metalness: 0.6, clearcoat: 1 });
+  const g = new THREE.Group(); scene.add(g);
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.38, 48, 160), accent); g.add(torus);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.62, 64, 48), light); ball.position.set(1.9, 0.9, -0.6); g.add(ball);
+  const pill = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.1, 12, 32), dark); pill.position.set(-2.1, -0.7, 0.4); pill.rotation.z = 0.8; g.add(pill);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.012, 8, 200), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 })); ring.rotation.x = 1.2; g.add(ring);
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(3, 4, 5); scene.add(key);
+  const rim = new THREE.PointLight(0xffffff, 30, 20, 2); rim.position.set(-4, 2, -2); scene.add(rim);
+  const ptr = pointer();
+  let frame = 0;
+  S.onResize((st) => { g.scale.setScalar(st.aspect < 1.1 ? 0.75 : 1); });
+  S.start((t) => {
+    ptr.update();
+    if (frame++ % 30 === 0) accent.color.set(acc());
+    torus.rotation.x = 0.6 + Math.sin(t * 0.5) * 0.3 + ptr.y * 0.3; torus.rotation.y = t * 0.4 + ptr.x * 0.4;
+    ball.position.y = 0.9 + Math.sin(t * 1.1) * 0.25; pill.rotation.z = 0.8 + Math.sin(t * 0.7) * 0.25;
+    g.rotation.y = ptr.x * 0.2; ring.rotation.z = t * 0.1;
+  });
+}
+
+const SCENES = { nocta, brasa, lumen, habitat, atelier, estudio };
 export function initDemo(canvas) { const fn = SCENES[canvas.dataset.scene]; if (fn) fn(canvas); }

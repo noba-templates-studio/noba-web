@@ -1,122 +1,1070 @@
 {
   "es": {
     "steps": [
-      {"title": "Tu negocio", "intro": "Empecemos por lo básico. Con esto ya podemos imaginar tu web.", "fields": [
-        {"id": "nombre_negocio", "type": "text", "label": "Nombre del negocio", "required": true, "placeholder": "Ej.: Bar La Plaza"},
-        {"id": "sector", "type": "single", "label": "Sector", "required": true, "options": [
-          {"v": "hosteleria", "l": "Bar o restaurante"}, {"v": "ocio", "l": "Ocio nocturno"}, {"v": "salud", "l": "Salud o clínica"},
-          {"v": "estetica", "l": "Estética o peluquería"}, {"v": "reformas", "l": "Reformas u oficios"}, {"v": "comercio", "l": "Tienda o comercio"},
-          {"v": "servicios", "l": "Servicios profesionales"}, {"v": "otro", "l": "Otro"}]},
-        {"id": "frase", "type": "text", "label": "Tu negocio en una frase", "placeholder": "Ej.: Tapas de autor en el centro de Burgos"},
-        {"id": "ciudad", "type": "text", "label": "¿Dónde trabajas?", "placeholder": "Ej.: Burgos y provincia"},
-        {"id": "clientes", "type": "multi", "label": "¿Quiénes son tus clientes?", "options": [
-          {"v": "particulares", "l": "Particulares"}, {"v": "empresas", "l": "Empresas"}, {"v": "jovenes", "l": "Gente joven"},
-          {"v": "familias", "l": "Familias"}, {"v": "mayores", "l": "Personas mayores"}, {"v": "turistas", "l": "Turistas"}]}
-      ]},
-      {"title": "Objetivos", "intro": "Una buena web empieza por saber qué tiene que conseguir.", "fields": [
-        {"id": "objetivos", "type": "multi", "label": "¿Qué debe conseguir tu web?", "required": true, "options": [
-          {"v": "llamadas", "l": "Llamadas y mensajes"}, {"v": "reservas", "l": "Reservas o citas"}, {"v": "ventas", "l": "Ventas online"},
-          {"v": "trabajos", "l": "Enseñar mis trabajos"}, {"v": "confianza", "l": "Transmitir confianza"}, {"v": "gestion", "l": "Organizar mi trabajo"}]},
-        {"id": "prioridad", "type": "single", "label": "Si solo pudiera conseguir una cosa, sería…", "options": [
-          {"v": "clientes", "l": "Más clientes nuevos"}, {"v": "imagen", "l": "Mejor imagen"}, {"v": "tiempo", "l": "Ahorrar tiempo"}, {"v": "ventas", "l": "Vender más"}]},
-        {"id": "canales", "type": "multi", "label": "¿Cómo te encuentran hoy tus clientes?", "options": [
-          {"v": "boca", "l": "Boca a boca"}, {"v": "google", "l": "Google"}, {"v": "redes", "l": "Redes sociales"},
-          {"v": "plataformas", "l": "Plataformas y directorios"}, {"v": "local", "l": "Pasando por el local"}]}
-      ]},
-      {"title": "Contenido", "intro": "Elige las partes que tendría tu web. Las verás en la vista previa.", "fields": [
-        {"id": "secciones", "type": "multi", "label": "Secciones", "required": true, "options": [
-          {"v": "servicios", "l": "Servicios"}, {"v": "carta", "l": "Carta o menú"}, {"v": "catalogo", "l": "Catálogo o tienda"},
-          {"v": "galeria", "l": "Galería de trabajos"}, {"v": "reservas", "l": "Reservas o citas"}, {"v": "equipo", "l": "Equipo"},
-          {"v": "opiniones", "l": "Opiniones"}, {"v": "blog", "l": "Blog o noticias"}, {"v": "faq", "l": "Preguntas frecuentes"}, {"v": "contacto", "l": "Contacto y mapa"}]},
-        {"id": "logo", "type": "single", "label": "¿Tienes logo?", "options": [{"v": "si", "l": "Sí"}, {"v": "renovar", "l": "Sí, pero quiero renovarlo"}, {"v": "no", "l": "No"}]},
-        {"id": "fotos", "type": "single", "label": "¿Tienes fotos de calidad?", "options": [{"v": "si", "l": "Sí"}, {"v": "algunas", "l": "Algunas"}, {"v": "no", "l": "No"}]},
-        {"id": "textos", "type": "single", "label": "¿Quién escribe los textos?", "options": [{"v": "yo", "l": "Los escribo yo"}, {"v": "ayuda", "l": "Juntos"}, {"v": "noba", "l": "Escribidlos vosotros"}]}
-      ]},
-      {"title": "Estilo", "intro": "Cómo quieres que se sienta tu marca. Podrás ajustarlo después en la vista previa.", "fields": [
-        {"id": "estilo", "type": "single", "label": "Estilo", "required": true, "options": [
-          {"v": "minimal", "l": "Minimalista"}, {"v": "elegante", "l": "Elegante"}, {"v": "atrevido", "l": "Atrevido"}, {"v": "calido", "l": "Cálido y cercano"}, {"v": "tecnico", "l": "Tecnológico"}]},
-        {"id": "color", "type": "color", "label": "Color principal", "options": ["#2563EB", "#16A34A", "#E8893B", "#B06CFF", "#2BA3B8", "#B5786A", "#E2A400", "#0A0A0A"]},
-        {"id": "modo", "type": "single", "label": "Fondo", "options": [{"v": "claro", "l": "Claro"}, {"v": "oscuro", "l": "Oscuro"}]},
-        {"id": "referencias", "type": "text", "label": "Webs que te gustan (opcional)", "placeholder": "Pega uno o varios enlaces"}
-      ]},
-      {"title": "Funciones", "intro": "Lo que tu web debería saber hacer.", "fields": [
-        {"id": "funciones", "type": "multi", "label": "Funciones", "options": [
-          {"v": "reservas", "l": "Reservas online"}, {"v": "pagos", "l": "Pagos online"}, {"v": "idiomas", "l": "Varios idiomas"},
-          {"v": "whatsapp", "l": "Botón de WhatsApp"}, {"v": "presupuestos", "l": "Formulario de presupuesto"}, {"v": "clientes", "l": "Área de clientes"},
-          {"v": "newsletter", "l": "Boletín por email"}, {"v": "app", "l": "También una app"}]},
-        {"id": "dominio", "type": "single", "label": "Dominio (tunegocio.es)", "options": [{"v": "tengo", "l": "Ya tengo uno"}, {"v": "necesito", "l": "Necesito uno"}, {"v": "nose", "l": "No sé qué es"}]},
-        {"id": "mantenimiento", "type": "single", "label": "¿Quién se encargará de actualizarla?", "options": [{"v": "yo", "l": "Yo mismo"}, {"v": "noba", "l": "Vosotros"}, {"v": "nose", "l": "Aún no lo sé"}]}
-      ]},
-      {"title": "Plazos", "intro": "Para proponerte algo realista.", "fields": [
-        {"id": "plazo", "type": "single", "label": "¿Para cuándo la necesitas?", "required": true, "options": [
-          {"v": "ya", "l": "Cuanto antes"}, {"v": "1mes", "l": "En un mes"}, {"v": "3meses", "l": "En tres meses"}, {"v": "sinprisa", "l": "Sin prisa"}]},
-        {"id": "inversion", "type": "single", "label": "¿Qué inversión tienes en mente?", "options": [
-          {"v": "<500", "l": "Menos de 500 €"}, {"v": "500-1500", "l": "500 – 1.500 €"}, {"v": "1500-3000", "l": "1.500 – 3.000 €"}, {"v": ">3000", "l": "Más de 3.000 €"}, {"v": "nose", "l": "Aún no lo sé"}]}
-      ]}
+      {
+        "title": "Tu negocio",
+        "intro": "Empecemos por lo básico. Con esto ya podemos imaginar tu web.",
+        "fields": [
+          {
+            "id": "nombre_negocio",
+            "type": "text",
+            "label": "Nombre del negocio",
+            "required": true,
+            "placeholder": "Ej.: Bar La Plaza"
+          },
+          {
+            "id": "sector",
+            "type": "single",
+            "label": "Sector",
+            "required": true,
+            "options": [
+              {
+                "v": "hosteleria",
+                "l": "Bar o restaurante"
+              },
+              {
+                "v": "ocio",
+                "l": "Ocio nocturno"
+              },
+              {
+                "v": "salud",
+                "l": "Salud o clínica"
+              },
+              {
+                "v": "estetica",
+                "l": "Estética o peluquería"
+              },
+              {
+                "v": "reformas",
+                "l": "Reformas u oficios"
+              },
+              {
+                "v": "comercio",
+                "l": "Tienda o comercio"
+              },
+              {
+                "v": "creativo",
+                "l": "Creativo (foto, vídeo, diseño)"
+              },
+              {
+                "v": "servicios",
+                "l": "Servicios profesionales"
+              },
+              {
+                "v": "otro",
+                "l": "Otro"
+              }
+            ]
+          },
+          {
+            "id": "frase",
+            "type": "text",
+            "label": "Tu negocio en una frase",
+            "placeholder": "Ej.: Tapas de autor en el centro de Burgos"
+          },
+          {
+            "id": "actividad",
+            "type": "text",
+            "label": "¿A qué te dedicas exactamente?",
+            "placeholder": "Ej.: Vídeos corporativos para pequeñas empresas"
+          },
+          {
+            "id": "servicios_lista",
+            "type": "text",
+            "label": "Tus servicios principales (separados por comas)",
+            "placeholder": "Ej.: Vídeo corporativo, Contenido para redes, Bodas"
+          },
+          {
+            "id": "ciudad",
+            "type": "text",
+            "label": "¿Dónde trabajas?",
+            "placeholder": "Ej.: Burgos y provincia"
+          },
+          {
+            "id": "clientes",
+            "type": "multi",
+            "label": "¿Quiénes son tus clientes?",
+            "options": [
+              {
+                "v": "particulares",
+                "l": "Particulares"
+              },
+              {
+                "v": "empresas",
+                "l": "Empresas"
+              },
+              {
+                "v": "jovenes",
+                "l": "Gente joven"
+              },
+              {
+                "v": "familias",
+                "l": "Familias"
+              },
+              {
+                "v": "mayores",
+                "l": "Personas mayores"
+              },
+              {
+                "v": "turistas",
+                "l": "Turistas"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Objetivos",
+        "intro": "Una buena web empieza por saber qué tiene que conseguir.",
+        "fields": [
+          {
+            "id": "objetivos",
+            "type": "multi",
+            "label": "¿Qué debe conseguir tu web?",
+            "required": true,
+            "options": [
+              {
+                "v": "llamadas",
+                "l": "Llamadas y mensajes"
+              },
+              {
+                "v": "reservas",
+                "l": "Reservas o citas"
+              },
+              {
+                "v": "ventas",
+                "l": "Ventas online"
+              },
+              {
+                "v": "trabajos",
+                "l": "Enseñar mis trabajos"
+              },
+              {
+                "v": "confianza",
+                "l": "Transmitir confianza"
+              },
+              {
+                "v": "gestion",
+                "l": "Organizar mi trabajo"
+              }
+            ]
+          },
+          {
+            "id": "prioridad",
+            "type": "single",
+            "label": "Si solo pudiera conseguir una cosa, sería…",
+            "options": [
+              {
+                "v": "clientes",
+                "l": "Más clientes nuevos"
+              },
+              {
+                "v": "imagen",
+                "l": "Mejor imagen"
+              },
+              {
+                "v": "tiempo",
+                "l": "Ahorrar tiempo"
+              },
+              {
+                "v": "ventas",
+                "l": "Vender más"
+              }
+            ]
+          },
+          {
+            "id": "canales",
+            "type": "multi",
+            "label": "¿Cómo te encuentran hoy tus clientes?",
+            "options": [
+              {
+                "v": "boca",
+                "l": "Boca a boca"
+              },
+              {
+                "v": "google",
+                "l": "Google"
+              },
+              {
+                "v": "redes",
+                "l": "Redes sociales"
+              },
+              {
+                "v": "plataformas",
+                "l": "Plataformas y directorios"
+              },
+              {
+                "v": "local",
+                "l": "Pasando por el local"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contenido",
+        "intro": "Elige las partes que tendría tu web. Las verás en la vista previa.",
+        "fields": [
+          {
+            "id": "secciones",
+            "type": "multi",
+            "label": "Secciones",
+            "required": true,
+            "options": [
+              {
+                "v": "servicios",
+                "l": "Servicios"
+              },
+              {
+                "v": "carta",
+                "l": "Carta o menú"
+              },
+              {
+                "v": "catalogo",
+                "l": "Catálogo o tienda"
+              },
+              {
+                "v": "galeria",
+                "l": "Galería de trabajos"
+              },
+              {
+                "v": "reservas",
+                "l": "Reservas o citas"
+              },
+              {
+                "v": "equipo",
+                "l": "Equipo"
+              },
+              {
+                "v": "opiniones",
+                "l": "Opiniones"
+              },
+              {
+                "v": "blog",
+                "l": "Blog o noticias"
+              },
+              {
+                "v": "faq",
+                "l": "Preguntas frecuentes"
+              },
+              {
+                "v": "contacto",
+                "l": "Contacto y mapa"
+              }
+            ]
+          },
+          {
+            "id": "logo",
+            "type": "single",
+            "label": "¿Tienes logo?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Sí"
+              },
+              {
+                "v": "renovar",
+                "l": "Sí, pero quiero renovarlo"
+              },
+              {
+                "v": "no",
+                "l": "No"
+              }
+            ]
+          },
+          {
+            "id": "fotos",
+            "type": "single",
+            "label": "¿Tienes fotos de calidad?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Sí"
+              },
+              {
+                "v": "algunas",
+                "l": "Algunas"
+              },
+              {
+                "v": "no",
+                "l": "No"
+              }
+            ]
+          },
+          {
+            "id": "textos",
+            "type": "single",
+            "label": "¿Quién escribe los textos?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "Los escribo yo"
+              },
+              {
+                "v": "ayuda",
+                "l": "Juntos"
+              },
+              {
+                "v": "noba",
+                "l": "Escribidlos vosotros"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Estilo",
+        "intro": "Cómo quieres que se sienta tu marca. Podrás ajustarlo después en la vista previa.",
+        "fields": [
+          {
+            "id": "estilo",
+            "type": "single",
+            "label": "Estilo",
+            "required": true,
+            "options": [
+              {
+                "v": "minimal",
+                "l": "Minimalista"
+              },
+              {
+                "v": "elegante",
+                "l": "Elegante"
+              },
+              {
+                "v": "atrevido",
+                "l": "Atrevido"
+              },
+              {
+                "v": "calido",
+                "l": "Cálido y cercano"
+              },
+              {
+                "v": "tecnico",
+                "l": "Tecnológico"
+              }
+            ]
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "label": "Color principal",
+            "options": [
+              "#2563EB",
+              "#16A34A",
+              "#E8893B",
+              "#B06CFF",
+              "#2BA3B8",
+              "#B5786A",
+              "#E2A400",
+              "#0A0A0A"
+            ]
+          },
+          {
+            "id": "modo",
+            "type": "single",
+            "label": "Fondo",
+            "options": [
+              {
+                "v": "claro",
+                "l": "Claro"
+              },
+              {
+                "v": "oscuro",
+                "l": "Oscuro"
+              }
+            ]
+          },
+          {
+            "id": "referencias",
+            "type": "text",
+            "label": "Webs que te gustan (opcional)",
+            "placeholder": "Pega uno o varios enlaces"
+          }
+        ]
+      },
+      {
+        "title": "Funciones",
+        "intro": "Lo que tu web debería saber hacer.",
+        "fields": [
+          {
+            "id": "funciones",
+            "type": "multi",
+            "label": "Funciones",
+            "options": [
+              {
+                "v": "reservas",
+                "l": "Reservas online"
+              },
+              {
+                "v": "pagos",
+                "l": "Pagos online"
+              },
+              {
+                "v": "idiomas",
+                "l": "Varios idiomas"
+              },
+              {
+                "v": "whatsapp",
+                "l": "Botón de WhatsApp"
+              },
+              {
+                "v": "presupuestos",
+                "l": "Formulario de presupuesto"
+              },
+              {
+                "v": "clientes",
+                "l": "Área de clientes"
+              },
+              {
+                "v": "newsletter",
+                "l": "Boletín por email"
+              },
+              {
+                "v": "app",
+                "l": "También una app"
+              }
+            ]
+          },
+          {
+            "id": "dominio",
+            "type": "single",
+            "label": "Dominio (tunegocio.es)",
+            "options": [
+              {
+                "v": "tengo",
+                "l": "Ya tengo uno"
+              },
+              {
+                "v": "necesito",
+                "l": "Necesito uno"
+              },
+              {
+                "v": "nose",
+                "l": "No sé qué es"
+              }
+            ]
+          },
+          {
+            "id": "mantenimiento",
+            "type": "single",
+            "label": "¿Quién se encargará de actualizarla?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "Yo mismo"
+              },
+              {
+                "v": "noba",
+                "l": "Vosotros"
+              },
+              {
+                "v": "nose",
+                "l": "Aún no lo sé"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Plazos",
+        "intro": "Para proponerte algo realista.",
+        "fields": [
+          {
+            "id": "plazo",
+            "type": "single",
+            "label": "¿Para cuándo la necesitas?",
+            "required": true,
+            "options": [
+              {
+                "v": "ya",
+                "l": "Cuanto antes"
+              },
+              {
+                "v": "1mes",
+                "l": "En un mes"
+              },
+              {
+                "v": "3meses",
+                "l": "En tres meses"
+              },
+              {
+                "v": "sinprisa",
+                "l": "Sin prisa"
+              }
+            ]
+          },
+          {
+            "id": "inversion",
+            "type": "single",
+            "label": "¿Qué inversión tienes en mente?",
+            "options": [
+              {
+                "v": "<500",
+                "l": "Menos de 500 €"
+              },
+              {
+                "v": "500-1500",
+                "l": "500 – 1.500 €"
+              },
+              {
+                "v": "1500-3000",
+                "l": "1.500 – 3.000 €"
+              },
+              {
+                "v": ">3000",
+                "l": "Más de 3.000 €"
+              },
+              {
+                "v": "nose",
+                "l": "Aún no lo sé"
+              }
+            ]
+          }
+        ]
+      }
     ],
     "ui": {
-      "next": "Siguiente", "back": "Atrás", "finish": "Ver mi propuesta", "step": "Paso {n} de {total}", "required": "Completa los campos marcados para seguir.",
-      "custom": "Otro color", "skip": "Puedes dejar en blanco lo opcional."
+      "next": "Siguiente",
+      "back": "Atrás",
+      "finish": "Ver mi propuesta",
+      "step": "Paso {n} de {total}",
+      "required": "Completa los campos marcados para seguir.",
+      "custom": "Otro color",
+      "skip": "Puedes dejar en blanco lo opcional."
     }
   },
   "en": {
     "steps": [
-      {"title": "Your business", "intro": "Let's start with the basics. This is already enough to picture your website.", "fields": [
-        {"id": "nombre_negocio", "type": "text", "label": "Business name", "required": true, "placeholder": "e.g. The Plaza Bar"},
-        {"id": "sector", "type": "single", "label": "Sector", "required": true, "options": [
-          {"v": "hosteleria", "l": "Bar or restaurant"}, {"v": "ocio", "l": "Nightlife"}, {"v": "salud", "l": "Health or clinic"},
-          {"v": "estetica", "l": "Beauty or hair"}, {"v": "reformas", "l": "Renovations or trades"}, {"v": "comercio", "l": "Shop or retail"},
-          {"v": "servicios", "l": "Professional services"}, {"v": "otro", "l": "Other"}]},
-        {"id": "frase", "type": "text", "label": "Your business in one sentence", "placeholder": "e.g. Signature tapas in the heart of town"},
-        {"id": "ciudad", "type": "text", "label": "Where do you work?", "placeholder": "e.g. Burgos and province"},
-        {"id": "clientes", "type": "multi", "label": "Who are your customers?", "options": [
-          {"v": "particulares", "l": "Individuals"}, {"v": "empresas", "l": "Companies"}, {"v": "jovenes", "l": "Young people"},
-          {"v": "familias", "l": "Families"}, {"v": "mayores", "l": "Older people"}, {"v": "turistas", "l": "Tourists"}]}
-      ]},
-      {"title": "Goals", "intro": "A good website starts with knowing what it has to achieve.", "fields": [
-        {"id": "objetivos", "type": "multi", "label": "What should your website achieve?", "required": true, "options": [
-          {"v": "llamadas", "l": "Calls and messages"}, {"v": "reservas", "l": "Bookings or appointments"}, {"v": "ventas", "l": "Online sales"},
-          {"v": "trabajos", "l": "Show my work"}, {"v": "confianza", "l": "Build trust"}, {"v": "gestion", "l": "Organise my work"}]},
-        {"id": "prioridad", "type": "single", "label": "If it could achieve just one thing, it would be…", "options": [
-          {"v": "clientes", "l": "More new customers"}, {"v": "imagen", "l": "A better image"}, {"v": "tiempo", "l": "Saving time"}, {"v": "ventas", "l": "Selling more"}]},
-        {"id": "canales", "type": "multi", "label": "How do customers find you today?", "options": [
-          {"v": "boca", "l": "Word of mouth"}, {"v": "google", "l": "Google"}, {"v": "redes", "l": "Social media"},
-          {"v": "plataformas", "l": "Platforms and directories"}, {"v": "local", "l": "Walking past"}]}
-      ]},
-      {"title": "Content", "intro": "Choose the parts your site would have. You'll see them in the preview.", "fields": [
-        {"id": "secciones", "type": "multi", "label": "Sections", "required": true, "options": [
-          {"v": "servicios", "l": "Services"}, {"v": "carta", "l": "Menu"}, {"v": "catalogo", "l": "Catalogue or shop"},
-          {"v": "galeria", "l": "Work gallery"}, {"v": "reservas", "l": "Bookings"}, {"v": "equipo", "l": "Team"},
-          {"v": "opiniones", "l": "Reviews"}, {"v": "blog", "l": "Blog or news"}, {"v": "faq", "l": "FAQ"}, {"v": "contacto", "l": "Contact and map"}]},
-        {"id": "logo", "type": "single", "label": "Do you have a logo?", "options": [{"v": "si", "l": "Yes"}, {"v": "renovar", "l": "Yes, but I want a new one"}, {"v": "no", "l": "No"}]},
-        {"id": "fotos", "type": "single", "label": "Do you have good photos?", "options": [{"v": "si", "l": "Yes"}, {"v": "algunas", "l": "Some"}, {"v": "no", "l": "No"}]},
-        {"id": "textos", "type": "single", "label": "Who writes the copy?", "options": [{"v": "yo", "l": "I do"}, {"v": "ayuda", "l": "Together"}, {"v": "noba", "l": "You do"}]}
-      ]},
-      {"title": "Style", "intro": "How your brand should feel. You can fine-tune it in the preview.", "fields": [
-        {"id": "estilo", "type": "single", "label": "Style", "required": true, "options": [
-          {"v": "minimal", "l": "Minimal"}, {"v": "elegante", "l": "Elegant"}, {"v": "atrevido", "l": "Bold"}, {"v": "calido", "l": "Warm and friendly"}, {"v": "tecnico", "l": "Tech"}]},
-        {"id": "color", "type": "color", "label": "Main colour", "options": ["#2563EB", "#16A34A", "#E8893B", "#B06CFF", "#2BA3B8", "#B5786A", "#E2A400", "#0A0A0A"]},
-        {"id": "modo", "type": "single", "label": "Background", "options": [{"v": "claro", "l": "Light"}, {"v": "oscuro", "l": "Dark"}]},
-        {"id": "referencias", "type": "text", "label": "Websites you like (optional)", "placeholder": "Paste one or more links"}
-      ]},
-      {"title": "Features", "intro": "What your website should be able to do.", "fields": [
-        {"id": "funciones", "type": "multi", "label": "Features", "options": [
-          {"v": "reservas", "l": "Online bookings"}, {"v": "pagos", "l": "Online payments"}, {"v": "idiomas", "l": "Several languages"},
-          {"v": "whatsapp", "l": "WhatsApp button"}, {"v": "presupuestos", "l": "Quote request form"}, {"v": "clientes", "l": "Client area"},
-          {"v": "newsletter", "l": "Email newsletter"}, {"v": "app", "l": "An app as well"}]},
-        {"id": "dominio", "type": "single", "label": "Domain (yourbusiness.com)", "options": [{"v": "tengo", "l": "I already have one"}, {"v": "necesito", "l": "I need one"}, {"v": "nose", "l": "Not sure what that is"}]},
-        {"id": "mantenimiento", "type": "single", "label": "Who will keep it updated?", "options": [{"v": "yo", "l": "Me"}, {"v": "noba", "l": "You"}, {"v": "nose", "l": "Not sure yet"}]}
-      ]},
-      {"title": "Timing", "intro": "So we can suggest something realistic.", "fields": [
-        {"id": "plazo", "type": "single", "label": "When do you need it?", "required": true, "options": [
-          {"v": "ya", "l": "As soon as possible"}, {"v": "1mes", "l": "Within a month"}, {"v": "3meses", "l": "Within three months"}, {"v": "sinprisa", "l": "No rush"}]},
-        {"id": "inversion", "type": "single", "label": "What budget do you have in mind?", "options": [
-          {"v": "<500", "l": "Under €500"}, {"v": "500-1500", "l": "€500 – €1,500"}, {"v": "1500-3000", "l": "€1,500 – €3,000"}, {"v": ">3000", "l": "Over €3,000"}, {"v": "nose", "l": "Not sure yet"}]}
-      ]}
+      {
+        "title": "Your business",
+        "intro": "Let's start with the basics. This is already enough to picture your website.",
+        "fields": [
+          {
+            "id": "nombre_negocio",
+            "type": "text",
+            "label": "Business name",
+            "required": true,
+            "placeholder": "e.g. The Plaza Bar"
+          },
+          {
+            "id": "sector",
+            "type": "single",
+            "label": "Sector",
+            "required": true,
+            "options": [
+              {
+                "v": "hosteleria",
+                "l": "Bar or restaurant"
+              },
+              {
+                "v": "ocio",
+                "l": "Nightlife"
+              },
+              {
+                "v": "salud",
+                "l": "Health or clinic"
+              },
+              {
+                "v": "estetica",
+                "l": "Beauty or hair"
+              },
+              {
+                "v": "reformas",
+                "l": "Renovations or trades"
+              },
+              {
+                "v": "comercio",
+                "l": "Shop or retail"
+              },
+              {
+                "v": "creativo",
+                "l": "Creative (photo, video, design)"
+              },
+              {
+                "v": "servicios",
+                "l": "Professional services"
+              },
+              {
+                "v": "otro",
+                "l": "Other"
+              }
+            ]
+          },
+          {
+            "id": "frase",
+            "type": "text",
+            "label": "Your business in one sentence",
+            "placeholder": "e.g. Signature tapas in the heart of town"
+          },
+          {
+            "id": "actividad",
+            "type": "text",
+            "label": "What exactly do you do?",
+            "placeholder": "e.g. Corporate videos for small businesses"
+          },
+          {
+            "id": "servicios_lista",
+            "type": "text",
+            "label": "Your main services (comma-separated)",
+            "placeholder": "e.g. Corporate video, Social media content, Weddings"
+          },
+          {
+            "id": "ciudad",
+            "type": "text",
+            "label": "Where do you work?",
+            "placeholder": "e.g. Burgos and province"
+          },
+          {
+            "id": "clientes",
+            "type": "multi",
+            "label": "Who are your customers?",
+            "options": [
+              {
+                "v": "particulares",
+                "l": "Individuals"
+              },
+              {
+                "v": "empresas",
+                "l": "Companies"
+              },
+              {
+                "v": "jovenes",
+                "l": "Young people"
+              },
+              {
+                "v": "familias",
+                "l": "Families"
+              },
+              {
+                "v": "mayores",
+                "l": "Older people"
+              },
+              {
+                "v": "turistas",
+                "l": "Tourists"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Goals",
+        "intro": "A good website starts with knowing what it has to achieve.",
+        "fields": [
+          {
+            "id": "objetivos",
+            "type": "multi",
+            "label": "What should your website achieve?",
+            "required": true,
+            "options": [
+              {
+                "v": "llamadas",
+                "l": "Calls and messages"
+              },
+              {
+                "v": "reservas",
+                "l": "Bookings or appointments"
+              },
+              {
+                "v": "ventas",
+                "l": "Online sales"
+              },
+              {
+                "v": "trabajos",
+                "l": "Show my work"
+              },
+              {
+                "v": "confianza",
+                "l": "Build trust"
+              },
+              {
+                "v": "gestion",
+                "l": "Organise my work"
+              }
+            ]
+          },
+          {
+            "id": "prioridad",
+            "type": "single",
+            "label": "If it could achieve just one thing, it would be…",
+            "options": [
+              {
+                "v": "clientes",
+                "l": "More new customers"
+              },
+              {
+                "v": "imagen",
+                "l": "A better image"
+              },
+              {
+                "v": "tiempo",
+                "l": "Saving time"
+              },
+              {
+                "v": "ventas",
+                "l": "Selling more"
+              }
+            ]
+          },
+          {
+            "id": "canales",
+            "type": "multi",
+            "label": "How do customers find you today?",
+            "options": [
+              {
+                "v": "boca",
+                "l": "Word of mouth"
+              },
+              {
+                "v": "google",
+                "l": "Google"
+              },
+              {
+                "v": "redes",
+                "l": "Social media"
+              },
+              {
+                "v": "plataformas",
+                "l": "Platforms and directories"
+              },
+              {
+                "v": "local",
+                "l": "Walking past"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Content",
+        "intro": "Choose the parts your site would have. You'll see them in the preview.",
+        "fields": [
+          {
+            "id": "secciones",
+            "type": "multi",
+            "label": "Sections",
+            "required": true,
+            "options": [
+              {
+                "v": "servicios",
+                "l": "Services"
+              },
+              {
+                "v": "carta",
+                "l": "Menu"
+              },
+              {
+                "v": "catalogo",
+                "l": "Catalogue or shop"
+              },
+              {
+                "v": "galeria",
+                "l": "Work gallery"
+              },
+              {
+                "v": "reservas",
+                "l": "Bookings"
+              },
+              {
+                "v": "equipo",
+                "l": "Team"
+              },
+              {
+                "v": "opiniones",
+                "l": "Reviews"
+              },
+              {
+                "v": "blog",
+                "l": "Blog or news"
+              },
+              {
+                "v": "faq",
+                "l": "FAQ"
+              },
+              {
+                "v": "contacto",
+                "l": "Contact and map"
+              }
+            ]
+          },
+          {
+            "id": "logo",
+            "type": "single",
+            "label": "Do you have a logo?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Yes"
+              },
+              {
+                "v": "renovar",
+                "l": "Yes, but I want a new one"
+              },
+              {
+                "v": "no",
+                "l": "No"
+              }
+            ]
+          },
+          {
+            "id": "fotos",
+            "type": "single",
+            "label": "Do you have good photos?",
+            "options": [
+              {
+                "v": "si",
+                "l": "Yes"
+              },
+              {
+                "v": "algunas",
+                "l": "Some"
+              },
+              {
+                "v": "no",
+                "l": "No"
+              }
+            ]
+          },
+          {
+            "id": "textos",
+            "type": "single",
+            "label": "Who writes the copy?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "I do"
+              },
+              {
+                "v": "ayuda",
+                "l": "Together"
+              },
+              {
+                "v": "noba",
+                "l": "You do"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Style",
+        "intro": "How your brand should feel. You can fine-tune it in the preview.",
+        "fields": [
+          {
+            "id": "estilo",
+            "type": "single",
+            "label": "Style",
+            "required": true,
+            "options": [
+              {
+                "v": "minimal",
+                "l": "Minimal"
+              },
+              {
+                "v": "elegante",
+                "l": "Elegant"
+              },
+              {
+                "v": "atrevido",
+                "l": "Bold"
+              },
+              {
+                "v": "calido",
+                "l": "Warm and friendly"
+              },
+              {
+                "v": "tecnico",
+                "l": "Tech"
+              }
+            ]
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "label": "Main colour",
+            "options": [
+              "#2563EB",
+              "#16A34A",
+              "#E8893B",
+              "#B06CFF",
+              "#2BA3B8",
+              "#B5786A",
+              "#E2A400",
+              "#0A0A0A"
+            ]
+          },
+          {
+            "id": "modo",
+            "type": "single",
+            "label": "Background",
+            "options": [
+              {
+                "v": "claro",
+                "l": "Light"
+              },
+              {
+                "v": "oscuro",
+                "l": "Dark"
+              }
+            ]
+          },
+          {
+            "id": "referencias",
+            "type": "text",
+            "label": "Websites you like (optional)",
+            "placeholder": "Paste one or more links"
+          }
+        ]
+      },
+      {
+        "title": "Features",
+        "intro": "What your website should be able to do.",
+        "fields": [
+          {
+            "id": "funciones",
+            "type": "multi",
+            "label": "Features",
+            "options": [
+              {
+                "v": "reservas",
+                "l": "Online bookings"
+              },
+              {
+                "v": "pagos",
+                "l": "Online payments"
+              },
+              {
+                "v": "idiomas",
+                "l": "Several languages"
+              },
+              {
+                "v": "whatsapp",
+                "l": "WhatsApp button"
+              },
+              {
+                "v": "presupuestos",
+                "l": "Quote request form"
+              },
+              {
+                "v": "clientes",
+                "l": "Client area"
+              },
+              {
+                "v": "newsletter",
+                "l": "Email newsletter"
+              },
+              {
+                "v": "app",
+                "l": "An app as well"
+              }
+            ]
+          },
+          {
+            "id": "dominio",
+            "type": "single",
+            "label": "Domain (yourbusiness.com)",
+            "options": [
+              {
+                "v": "tengo",
+                "l": "I already have one"
+              },
+              {
+                "v": "necesito",
+                "l": "I need one"
+              },
+              {
+                "v": "nose",
+                "l": "Not sure what that is"
+              }
+            ]
+          },
+          {
+            "id": "mantenimiento",
+            "type": "single",
+            "label": "Who will keep it updated?",
+            "options": [
+              {
+                "v": "yo",
+                "l": "Me"
+              },
+              {
+                "v": "noba",
+                "l": "You"
+              },
+              {
+                "v": "nose",
+                "l": "Not sure yet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Timing",
+        "intro": "So we can suggest something realistic.",
+        "fields": [
+          {
+            "id": "plazo",
+            "type": "single",
+            "label": "When do you need it?",
+            "required": true,
+            "options": [
+              {
+                "v": "ya",
+                "l": "As soon as possible"
+              },
+              {
+                "v": "1mes",
+                "l": "Within a month"
+              },
+              {
+                "v": "3meses",
+                "l": "Within three months"
+              },
+              {
+                "v": "sinprisa",
+                "l": "No rush"
+              }
+            ]
+          },
+          {
+            "id": "inversion",
+            "type": "single",
+            "label": "What budget do you have in mind?",
+            "options": [
+              {
+                "v": "<500",
+                "l": "Under €500"
+              },
+              {
+                "v": "500-1500",
+                "l": "€500 – €1,500"
+              },
+              {
+                "v": "1500-3000",
+                "l": "€1,500 – €3,000"
+              },
+              {
+                "v": ">3000",
+                "l": "Over €3,000"
+              },
+              {
+                "v": "nose",
+                "l": "Not sure yet"
+              }
+            ]
+          }
+        ]
+      }
     ],
     "ui": {
-      "next": "Next", "back": "Back", "finish": "See my proposal", "step": "Step {n} of {total}", "required": "Fill in the marked fields to continue.",
-      "custom": "Other colour", "skip": "Optional fields can be left blank."
+      "next": "Next",
+      "back": "Back",
+      "finish": "See my proposal",
+      "step": "Step {n} of {total}",
+      "required": "Fill in the marked fields to continue.",
+      "custom": "Other colour",
+      "skip": "Optional fields can be left blank."
     }
   }
 }
