@@ -30,6 +30,8 @@
   <script>
     document.documentElement.classList.add('js');
     try { if (sessionStorage.getItem('noba-nav') === '1') document.documentElement.classList.add('is-entering'); } catch (e) {}
+    // Red de seguridad: si el script principal no llega a cargar, la página se muestra igualmente
+    setTimeout(function () { if (!window.Noba) document.documentElement.classList.remove('js', 'is-entering'); }, 4000);
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Noba","url":"{{ config.siteUrl }}/",

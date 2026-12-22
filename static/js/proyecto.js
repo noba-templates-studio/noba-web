@@ -312,16 +312,19 @@
       if (hasWeb()) fields[T('Configuración elegida', 'Chosen setup')] = `${T('Plantilla', 'Template')}: ${cfg.look} · ${T('Color', 'Colour')}: ${cfg.accent || LOOKS[cfg.look].ac} · ${T('Fondo', 'Background')}: ${cfg.mode} · ${T('Letra', 'Type')}: ${cfg.font || 'original'} · ${T('Secciones', 'Sections')}: ${cfg.sections.map(s => optLabel('secciones', s)).join(', ')}`;
       fields.idioma = lang;
       const btn = $('[type="submit"]', sendForm);
+      if (btn.disabled) return;
       btn.disabled = true; status.className = 'form__status'; status.textContent = T('Enviando…', 'Sending…');
       try {
-        const how = N ? await N.sendForm(fields, T('Nuevo proyecto · ', 'New project · ') + (answers.nombre_negocio || d.get('nombre'))) : 'demo';
+        const how = N ? await N.sendForm(fields, T('Nuevo proyecto · ', 'New project · ') + (answers.nombre_negocio || d.get('nombre')), sendForm) : 'demo';
         status.className = 'form__status is-ok';
         status.textContent = how === 'mailto'
           ? T('¡Gracias! Se ha abierto tu correo con todo preparado.', 'Thanks! Your email app has opened with everything ready.')
           : T('¡Proyecto recibido! Te escribimos en menos de 48 horas.', 'Project received! We will write to you within 48 hours.');
       } catch (er) {
         status.className = 'form__status is-error';
-        status.textContent = T('No se ha podido enviar. Inténtalo de nuevo o reserva una llamada.', 'It could not be sent. Please try again or book a call.');
+        status.textContent = er && er.offline
+          ? T('Parece que no tienes conexión. Revísala y vuelve a intentarlo.', 'You seem to be offline. Check your connection and try again.')
+          : T('No se ha podido enviar. Inténtalo de nuevo o reserva una llamada.', 'It could not be sent. Please try again or book a call.');
       }
       btn.disabled = false;
     });
@@ -332,9 +335,18 @@
   if (params.get('vuelta')) {
     try {
       const st = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-      if (st && st.answers) {
-        Object.assign(answers, st.answers);
-        Object.assign(cfg, st.cfg || {});
+      if (st && st.answers && typeof st.answers === 'object') {
+        // Solo se recuperan respuestas conocidas y con el tipo esperado
+        const known = new Set(ALL.flatMap(x => x.fields.map(f => f.id)));
+        const okVal = (v) => (typeof v === 'string' && v.length <= 2000) || (Array.isArray(v) && v.length <= 30 && v.every(x => typeof x === 'string' && x.length <= 40));
+        Object.keys(st.answers).forEach((k) => { if (known.has(k) && okVal(st.answers[k])) answers[k] = st.answers[k]; });
+        const c = st.cfg || {};
+        if (typeof c.name === 'string') cfg.name = c.name.slice(0, 60);
+        if (LOOKS[c.look]) cfg.look = c.look;
+        if (/^#[0-9a-f]{6}$/i.test(c.accent || '')) cfg.accent = c.accent;
+        if (c.mode === 'oscuro' || c.mode === 'claro') cfg.mode = c.mode;
+        if (typeof c.font === 'string' && /^[a-z]{0,20}$/.test(c.font)) cfg.font = c.font;
+        if (Array.isArray(c.sections)) cfg.sections = c.sections.filter(x => typeof x === 'string').slice(0, 12);
         refreshSteps();
         step = steps.length - 1;
         renderStep();

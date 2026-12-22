@@ -22,6 +22,7 @@
 
   <section class="wizard" data-theme="light" id="cuestionario">
     <div class="wrap">
+      <noscript><p class="noscript">{{ t('Para usar el cuestionario necesitas activar JavaScript. También puedes escribirnos desde el formulario de contacto o por correo.', 'You need JavaScript turned on to use the questionnaire. You can also write to us from the contact form or by email.') }}</p></noscript>
       <div class="wizard__box" data-wizard>
         <script type="application/json" data-wizard-data>{{ data.proyecto[lang]|tojson }}</script>
         <script type="application/json" data-wizard-results>{{ data.quiz[lang].results|tojson }}</script>
@@ -134,14 +135,15 @@
       </div>
       <form class="form" data-form="proyecto" novalidate>
         <div class="form__row">
-          <div class="field"><input id="p-name" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="p-name">{{ t('Tu nombre', 'Your name') }}</label></div>
-          <div class="field"><input id="p-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="p-mail">Email</label></div>
+          <div class="field"><input id="p-name" name="nombre" type="text" maxlength="80" placeholder=" " autocomplete="name" required><label for="p-name">{{ t('Tu nombre', 'Your name') }}</label></div>
+          <div class="field"><input id="p-mail" name="email" type="email" maxlength="120" placeholder=" " autocomplete="email" required><label for="p-mail">Email</label></div>
         </div>
         <div class="form__row">
-          <div class="field"><input id="p-tel" name="telefono" type="tel" placeholder=" " autocomplete="tel"><label for="p-tel">{{ t('Teléfono (opcional)', 'Phone (optional)') }}</label></div>
+          <div class="field"><input id="p-tel" name="telefono" type="tel" maxlength="30" placeholder=" " autocomplete="tel"><label for="p-tel">{{ t('Teléfono (opcional)', 'Phone (optional)') }}</label></div>
           <div class="field field--select"><select id="p-pref" name="preferencia"><option>{{ t('Llamada', 'Phone call') }}</option><option>Email</option><option>WhatsApp</option><option>{{ t('En persona en Burgos', 'In person in Burgos') }}</option><option>{{ t('Videollamada', 'Video call') }}</option></select><label for="p-pref">{{ t('¿Cómo prefieres que te contactemos?', 'How should we contact you?') }}</label></div>
         </div>
-        <div class="field"><textarea id="p-msg" name="comentarios" rows="3" placeholder=" "></textarea><label for="p-msg">{{ t('¿Algo más que debamos saber?', 'Anything else we should know?') }}</label></div>
+        <div class="field"><textarea id="p-msg" name="comentarios" rows="3" maxlength="3000" placeholder=" "></textarea><label for="p-msg">{{ t('¿Algo más que debamos saber?', 'Anything else we should know?') }}</label></div>
+        <div class="hp" aria-hidden="true"><label>{{ t('No rellenes este campo', 'Leave this field empty') }}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent"><input type="checkbox" name="privacidad" required><span>{{ t('He leído y acepto la', 'I have read and accept the') }} <a href="{{ url('privacidad') }}">{{ t('política de privacidad', 'privacy policy') }}</a>.</span></label>
         <div class="form__foot">
           <button class="btn" type="submit" data-magnetic><span>{{ t('Enviar mi proyecto', 'Send my project') }}</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>

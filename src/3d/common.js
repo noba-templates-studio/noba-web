@@ -14,7 +14,12 @@ export const range = (p, a, b) => clamp((p - a) / (b - a));
 export function hasWebGL() {
   try {
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (!gl) return false;
+    // Se libera enseguida: esta comprobación no debe ocupar un contexto WebGL
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return true;
   } catch (e) { return false; }
 }
 
@@ -23,8 +28,11 @@ export function hasWebGL() {
  * El bucle se detiene solo cuando el lienzo no se ve o la pestaña está oculta.
  */
 export function createStage(canvas, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(opts.dpr || 2, window.devicePixelRatio || 1));
+  // En móviles y tabletas la resolución se limita para ahorrar memoria y batería
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const maxDpr = Math.min(opts.dpr || 2, coarse ? 1.5 : 2);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !coarse || (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(maxDpr, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = opts.exposure || 1;
@@ -32,38 +40,71 @@ export function createStage(canvas, opts = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(opts.fov || 35, 1, 0.1, 200);
   const state = { w: 1, h: 1, aspect: 1 };
-  let onFrame = null, onResize = null, running = false, visible = true;
+  let onFrame = null, onResize = null, running = false, visible = true, disposed = false, lost = false;
   const t0 = performance.now();
   const reduced = prefersReduced();
+  const lostHandlers = [];
 
   function resize() {
+    if (disposed || lost) return;
     const r = canvas.getBoundingClientRect();
-    state.w = Math.max(1, r.width); state.h = Math.max(1, r.height); state.aspect = state.w / state.h;
+    if (r.width < 1 || r.height < 1) return;
+    state.w = r.width; state.h = r.height; state.aspect = state.w / state.h;
     renderer.setSize(state.w, state.h, false);
     camera.aspect = state.aspect; camera.updateProjectionMatrix();
     if (onResize) onResize(state);
-    if (reduced && onFrame) { onFrame(60, true); renderer.render(scene, camera); }
+    if (reduced && onFrame) draw(60, true);
+  }
+  function draw(t, still) {
+    try { onFrame(t, still); renderer.render(scene, camera); }
+    catch (e) { running = false; console.warn('3D:', e); }
   }
   function loop(now) {
-    if (!running) return;
+    if (!running || disposed || lost) { running = false; return; }
     if (!visible || document.hidden) { running = false; return; }
-    onFrame((now - t0) / 1000, false);
-    renderer.render(scene, camera);
-    requestAnimationFrame(loop);
+    draw((now - t0) / 1000, false);
+    if (running) requestAnimationFrame(loop);
   }
   function kick() {
-    if (reduced || running || !onFrame || !visible || document.hidden) return;
+    if (disposed || lost || reduced || running || !onFrame || !visible || document.hidden) return;
     running = true; requestAnimationFrame(loop);
   }
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { rootMargin: '200px' }).observe(canvas);
+  const ro = new ResizeObserver(resize); ro.observe(canvas);
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { rootMargin: '200px' });
+  io.observe(canvas);
   document.addEventListener('visibilitychange', kick);
+  // Si el sistema recupera la memoria de la tarjeta gráfica, la escena se para sin romper la página
+  const onLost = (e) => { e.preventDefault(); lost = true; running = false; lostHandlers.forEach(fn => fn()); };
+  canvas.addEventListener('webglcontextlost', onLost);
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true; running = false;
+    ro.disconnect(); io.disconnect();
+    document.removeEventListener('visibilitychange', kick);
+    canvas.removeEventListener('webglcontextlost', onLost);
+    const seen = new Set();
+    const freeMat = (m) => {
+      if (!m || seen.has(m)) return; seen.add(m);
+      Object.values(m).forEach(v => { if (v && v.isTexture) v.dispose(); });
+      m.dispose();
+    };
+    scene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(freeMat);
+    });
+    if (scene.environment && scene.environment.dispose) scene.environment.dispose();
+    renderer.dispose();
+    if (!lost) renderer.forceContextLoss();
+  }
 
   return {
     renderer, scene, camera, state, reduced,
     onResize(fn) { onResize = fn; resize(); },
-    start(fn) { onFrame = fn; resize(); if (reduced) { fn(60, true); renderer.render(scene, camera); } kick(); },
-    render() { renderer.render(scene, camera); }
+    start(fn) { onFrame = fn; resize(); if (reduced) draw(60, true); kick(); },
+    render() { if (!disposed && !lost) renderer.render(scene, camera); },
+    onLost(fn) { lostHandlers.push(fn); },
+    dispose,
   };
 }
 
@@ -118,12 +159,17 @@ export function radialTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255,2
 }
 
 /** Posición del puntero normalizada (-1..1), suavizada. */
-export function pointer(target = window) {
-  const p = { x: 0, y: 0, tx: 0, ty: 0, active: false };
-  target.addEventListener('pointermove', (e) => {
-    p.tx = (e.clientX / innerWidth) * 2 - 1; p.ty = -((e.clientY / innerHeight) * 2 - 1); p.active = true;
-  }, { passive: true });
-  p.update = (k = 0.06) => { p.x = lerp(p.x, p.tx, k); p.y = lerp(p.y, p.ty, k); return p; };
+// Una sola escucha del ratón para todas las escenas (no se acumulan al recrearlas)
+const sharedPtr = { tx: 0, ty: 0, on: false };
+export function pointer() {
+  if (!sharedPtr.on) {
+    sharedPtr.on = true;
+    addEventListener('pointermove', (e) => {
+      sharedPtr.tx = (e.clientX / innerWidth) * 2 - 1; sharedPtr.ty = -((e.clientY / innerHeight) * 2 - 1);
+    }, { passive: true });
+  }
+  const p = { x: 0, y: 0 };
+  p.update = (k = 0.06) => { p.x = lerp(p.x, sharedPtr.tx, k); p.y = lerp(p.y, sharedPtr.ty, k); return p; };
   return p;
 }
 

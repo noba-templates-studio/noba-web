@@ -28,7 +28,13 @@
   const g = graded.getContext('2d');
   const r = raw.getContext('2d');
   const sg = scope.getContext('2d');
-  const W = graded.width, H = graded.height;
+  // Tamaño lógico fijo (960×540); en móviles se dibuja a menor resolución y a 30 fps
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const SCALE = coarse ? 2 / 3 : 1;
+  const W = 960, H = 540;
+  graded.width = raw.width = Math.round(W * SCALE);
+  graded.height = raw.height = Math.round(H * SCALE);
+  const minFrame = coarse ? 1000 / 31 : 0;
   const DUR = 30, FPS = 25;
 
   /* ----------------------------------------------------------- Utilidades */
@@ -230,6 +236,7 @@
     const c = clipAt(time);
     const local = time - c.s;
     const shot = SHOTS[c.shot];
+    g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     g.save(); shot.draw(local); g.restore();
     // Fundido corto en los cortes
     const edge = Math.min(local, c.e - time);
@@ -282,17 +289,20 @@
     sg.globalCompositeOperation = 'source-over';
   }
 
+  let lastDraw = 0;
   function loop(now) {
-    if (!visible) { last = 0; return; }
+    if (!visible || document.hidden) { last = 0; running = false; return; }
+    requestAnimationFrame(loop);
+    if (now - lastDraw < minFrame) return;
+    lastDraw = now;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
     if (playing) { time += dt; if (time >= DUR) time = 0; }
-    render();
-    requestAnimationFrame(loop);
+    try { render(); } catch (e) { running = false; visible = false; console.warn('Edición:', e); }
   }
-  new IntersectionObserver(([e]) => {
-    const was = visible; visible = e.isIntersecting;
-    if (visible && !was) requestAnimationFrame(loop);
-  }, { rootMargin: '100px' }).observe(root);
+  let running = false;
+  const kick = () => { if (visible && !running && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { rootMargin: '100px' }).observe(root);
+  document.addEventListener('visibilitychange', kick);
 
   function setPlaying(v) { playing = v; root.classList.toggle('is-playing', v); }
   setPlaying(playing);
@@ -347,5 +357,11 @@
 
   /* -------------------------------------- Contador REC de la portada */
   const rec = document.querySelector('[data-rec-clock]');
-  if (rec && !reduced) { const t0 = performance.now(); setInterval(() => { rec.textContent = tc((performance.now() - t0) / 1000); }, 40); }
+  if (rec && !reduced) {
+    // Solo cuenta mientras se ve, para no gastar batería
+    const t0 = performance.now(); let timer = null;
+    const run = (on) => { clearInterval(timer); timer = on ? setInterval(() => { rec.textContent = tc((performance.now() - t0) / 1000); }, 40) : null; };
+    new IntersectionObserver(([e]) => run(e.isIntersecting && !document.hidden)).observe(rec);
+    document.addEventListener('visibilitychange', () => run(!document.hidden && rec.getBoundingClientRect().bottom > 0));
+  }
 })();

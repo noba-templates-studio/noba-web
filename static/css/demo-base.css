@@ -1,6 +1,6 @@
 /* Base común de las plantillas de sector. Cada plantilla define sus colores y letras en :root de su página. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body.demo { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--fb); -webkit-font-smoothing: antialiased; overflow-x: clip; --e: cubic-bezier(.2, .8, .2, 1); }
 img, svg { display: block; }
 a { color: inherit; }

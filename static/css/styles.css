@@ -25,7 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0; background: var(--ink); color: var(--cream);
   font: 400 17px/1.6 var(--body);
@@ -1149,3 +1149,7 @@ button { font: inherit; color: inherit; }
 .ahero, .team, .cta-final { position: relative; overflow: hidden; }
 .devices .title, .pillar .title { font-size: clamp(44px, 4.6vw, 76px); }
 @media (max-width: 700px) { .suite__scope { aspect-ratio: 3 / 1; } }
+
+/* Campo trampa para robots: invisible para las personas */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.noscript { padding: 18px 22px; border-radius: 16px; border: 1px solid var(--line); color: #D4D4D4; margin-bottom: 20px; }

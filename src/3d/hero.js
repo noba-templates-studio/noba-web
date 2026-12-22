@@ -34,6 +34,8 @@ const BG_FRAG = /* glsl */`
     gl_FragColor=vec4(col*uFade+vec3(.039)*(1.-uFade),1.);
   }`;
 
+let introPlayed = false;
+
 export function initHero(canvas) {
   const S = createStage(canvas, { fov: 32, exposure: 1.05 });
   const { scene, camera, renderer } = S;
@@ -69,10 +71,11 @@ export function initHero(canvas) {
   scene.add(new THREE.AmbientLight(0xffffff, 0.15));
 
   const ptr = pointer();
-  let introAt = null;
-  const startIntro = () => { if (introAt === null) introAt = performance.now(); };
+  // La entrada del logo solo se ve una vez; si la escena se vuelve a crear, aparece ya montado
+  let introAt = introPlayed ? performance.now() - 5000 : null;
+  const startIntro = () => { if (introAt === null) { introAt = performance.now(); introPlayed = true; } };
   if (document.body.classList.contains('is-ready')) startIntro();
-  document.addEventListener('noba:ready', startIntro);
+  document.addEventListener('noba:ready', startIntro, { once: true });
   setTimeout(startIntro, 2600);
 
   let base = { x: 2.7, y: 0.1, s: 1 };

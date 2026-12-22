@@ -57,13 +57,25 @@ Los textos están en `src/templates/`, con los dos idiomas juntos:
 
 ## Publicar
 
-Basta con `git push` a `main`: GitHub Actions genera la web y la publica (`.github/workflows/pages.yml`).
+Basta con `git push` a `main`: GitHub Actions genera la web, la **comprueba** y la publica (`.github/workflows/pages.yml`). Si la comprobación encuentra un problema, no se publica nada y la web anterior sigue en línea.
+
+## Seguridad y robustez
+
+- **Política de seguridad (CSP)** en cada página: solo se ejecuta el código de la propia web. `build.py` calcula la huella de cada script en línea; si añades uno, se incluye solo.
+- **`config.json` se valida** al generar la web: un email, teléfono, enlace o clave mal escritos detienen la generación con un mensaje claro.
+- **Formularios**: campo trampa contra robots, sin envíos dobles, límite de longitud, aviso si no hay conexión y tiempo máximo de espera.
+- **Vista previa de plantillas**: todo lo que llega por la URL se limpia (textos cortos, colores `#RRGGBB`, valores conocidos) y el botón «Volver a Noba» solo acepta direcciones de esta web.
+- **3D**: cada escena se crea al acercarse y se libera al alejarse (máximo 2 a la vez en móviles y 4 en ordenador), con menos resolución en móviles; si el navegador pierde la tarjeta gráfica, la escena se recupera o se queda la imagen fija sin romper la página.
+- **Red de seguridad**: si el script principal no llega a cargar, el contenido se muestra igualmente.
+
+Para comprobarla en local antes de subir: `python tools/check.py` (después de `python build.py`).
 
 ## Verla en local
 
 ```bash
-pip install jinja2 markdown
+pip install -r requirements.txt
 python build.py
+python tools/check.py
 cd dist && python -m http.server 8000
 # abrir http://localhost:8000
 ```

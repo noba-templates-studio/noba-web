@@ -17,6 +17,7 @@ import shutil
 from datetime import date
 
 import markdown
+import base64
 import hashlib
 from jinja2 import Environment, FileSystemLoader, pass_context
 from markupsafe import Markup
@@ -169,12 +170,73 @@ def write(path, content):
         f.write(content)
 
 
+# --------------------------------------------------------------- Seguridad
+def check_config():
+    """Comprueba config.json antes de generar la web: un valor raro no debe colarse en la página."""
+    errors = []
+    c = CONFIG
+    if c.get('email') and not re.fullmatch(r'[^@\s<>"\']+@[^@\s<>"\']+\.[A-Za-z]{2,}', c['email']):
+        errors.append('email no válido')
+    if c.get('whatsapp') and not re.fullmatch(r'\d{8,15}', c['whatsapp']):
+        errors.append('whatsapp: solo números con prefijo de país, por ejemplo 34600111222')
+    if c.get('web3formsKey') and not re.fullmatch(r'[A-Za-z0-9-]{20,64}', c['web3formsKey']):
+        errors.append('web3formsKey no válida')
+    if c.get('bookingUrl') and not re.fullmatch(r'https://[^\s<>"\']+', c['bookingUrl']):
+        errors.append('bookingUrl debe empezar por https://')
+    a = c.get('analytics') or {}
+    if a.get('provider') not in ('', None, 'cloudflare', 'goatcounter', 'umami'):
+        errors.append('analytics.provider: usa cloudflare, goatcounter, umami o déjalo vacío')
+    if a.get('id') and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', a['id']):
+        errors.append('analytics.id no válido')
+    if not re.fullmatch(r'https://[^\s<>"\']+', c.get('siteUrl', '')):
+        errors.append('siteUrl debe empezar por https://')
+    if errors:
+        raise SystemExit('Error en config.json:\n  - ' + '\n  - '.join(errors))
+
+
+ANALYTICS_HOSTS = {
+    'cloudflare': (['https://static.cloudflareinsights.com'], ['https://cloudflareinsights.com']),
+    'goatcounter': (['https://gc.zgo.at'], ['https://*.goatcounter.com']),
+    'umami': (['https://cloud.umami.is'], ['https://cloud.umami.is', 'https://api-gateway.umami.dev']),
+}
+INLINE_SCRIPT = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/(?:ld\+)?json")[^>]*>(.*?)</script>', re.S)
+
+
+def harden(html):
+    """Añade la política de seguridad de contenidos (CSP) con la huella de cada script en línea."""
+    hashes = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode() + "'"
+                     for m in INLINE_SCRIPT.finditer(html)})
+    a = CONFIG.get('analytics') or {}
+    a_script, a_connect = ANALYTICS_HOSTS.get(a.get('provider') or '', ([], [])) if a.get('id') else ([], [])
+    policy = '; '.join([
+        "default-src 'self'",
+        "script-src 'self' " + ' '.join(hashes + a_script),
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data: blob:" + (' https://*.goatcounter.com' if a.get('provider') == 'goatcounter' else ''),
+        "connect-src 'self' https://api.web3forms.com " + ' '.join(a_connect),
+        "media-src 'self'",
+        "worker-src 'self' blob:",
+        "frame-src 'none'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self' https://api.web3forms.com",
+        "manifest-src 'self'",
+    ])
+    policy = re.sub(r'\s+;', ';', policy).strip()
+    meta = (f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n'
+            '  <meta name="referrer" content="strict-origin-when-cross-origin">\n'
+            '  <meta http-equiv="X-Content-Type-Options" content="nosniff">')
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + meta, 1)
+
+
 def public_config():
     keys = ['email', 'whatsapp', 'web3formsKey', 'bookingUrl']
     return {k: CONFIG.get(k, '') for k in keys}
 
 
 def main():
+    check_config()
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, 'static'), DIST)
@@ -198,7 +260,7 @@ def main():
                 'post': pg.get('post'), 'demo': pg.get('demo'), 'doc': pg.get('doc'),
             }
             html = env.get_template(pg['tpl']).render(**ctx)
-            write(path + 'index.html', html)
+            write(path + 'index.html', harden(html))
             sitemap.append((path, alt))
 
     # 404 (rutas absolutas porque GitHub la sirve desde cualquier dirección)
@@ -206,7 +268,7 @@ def main():
                                                      page_path='', alt_url={}, abs_url={}, posts=[],
                                                      data=data, public_config=public_config(),
                                                      base=CONFIG['basePath'])
-    write('404.html', html)
+    write('404.html', harden(html))
 
     base = CONFIG['siteUrl'].rstrip('/') + '/'
     seen, urls = set(), []

@@ -16,8 +16,14 @@
     root.classList.add('is-preview');
     // Botón fijo para volver a la propuesta en la web de Noba
     const badge = $('.noba-badge');
-    const back = params.get('back') || '';
-    if (badge && back.startsWith('/') && !back.startsWith('//')) {
+    // Solo se acepta una dirección de esta misma web (evita redirigir a sitios externos)
+    let back = '';
+    try {
+      const raw = params.get('back') || '';
+      const u = new URL(raw, location.origin);
+      if (/^\/(?![\/\\])/.test(raw) && u.origin === location.origin) back = u.pathname + u.search + u.hash;
+    } catch (e) { back = ''; }
+    if (badge && back) {
       badge.href = back;
       badge.classList.add('noba-badge--back');
       badge.setAttribute('aria-label', 'Volver a Noba');
@@ -41,7 +47,29 @@
     const lists = $$('[data-list]').map(el => ({ el, key: el.dataset.list, html: el.innerHTML }));
     const works = $$('[data-work]').map(el => ({ el, html: el.innerHTML }));
     const loaded = new Set();
-    const apply = (c = {}) => {
+    // Limpia lo que llega por la URL: solo textos cortos, colores #RRGGBB y valores conocidos
+    const str = (v, max = 120) => (typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max) : '');
+    const clean = (c) => {
+      if (!c || typeof c !== 'object' || Array.isArray(c)) return {};
+      const out = {
+        name: str(c.name, 60),
+        accent: /^#[0-9a-f]{6}$/i.test(c.accent || '') ? c.accent : '',
+        font: Object.prototype.hasOwnProperty.call(FONTS, c.font) ? c.font : '',
+        mode: c.mode === 'oscuro' || c.mode === 'claro' ? c.mode : '',
+        plain: c.plain === true,
+        sections: Array.isArray(c.sections) ? c.sections.filter(x => typeof x === 'string' && /^[a-z]{2,20}$/.test(x)).slice(0, 12) : [],
+        fields: {}, lists: {},
+      };
+      if (c.fields && typeof c.fields === 'object') {
+        Object.keys(c.fields).slice(0, 20).forEach((k) => { if (/^[a-z-]{2,20}$/.test(k)) { const v = str(c.fields[k], 220); if (v) out.fields[k] = v; } });
+      }
+      if (c.lists && typeof c.lists === 'object' && Array.isArray(c.lists.servicios)) {
+        out.lists.servicios = c.lists.servicios.map(x => str(x, 60)).filter(Boolean).slice(0, 8);
+      }
+      return out;
+    };
+    const apply = (raw = {}) => {
+      const c = clean(raw);
       brands.forEach(({ el, html }) => { if (c.name) el.textContent = c.name; else el.innerHTML = html; });
       if (c.accent) body.style.setProperty('--ac', c.accent); else body.style.removeProperty('--ac');
       // Textos del cliente (frase, actividad, ciudad, llamada a la acción…)

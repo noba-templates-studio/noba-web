@@ -167,7 +167,16 @@
     html.classList.add('has-cursor');
     const dot = $('.cursor__dot'), ring = $('.cursor__ring'), label = $('.cursor__label');
     let x = -100, y = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`; }, { passive: true });
+    let looping = false;
+    const loop = () => {
+      rx = lerp(rx, x, 0.18); ry = lerp(ry, y, 0.18);
+      ring.style.transform = `translate(${rx}px,${ry}px)`;
+      if (Math.abs(rx - x) + Math.abs(ry - y) > 0.3) requestAnimationFrame(loop); else looping = false;
+    };
+    addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`;
+      if (!looping) { looping = true; requestAnimationFrame(loop); }
+    }, { passive: true });
     addEventListener('pointerdown', () => cur.classList.add('is-down'));
     addEventListener('pointerup', () => cur.classList.remove('is-down'));
     document.addEventListener('pointerover', (e) => {
@@ -177,8 +186,6 @@
       if (v) label.textContent = v.dataset.cursor;
       cur.classList.toggle('is-hover', !!h && !v);
     });
-    const loop = () => { rx = lerp(rx, x, 0.18); ry = lerp(ry, y, 0.18); ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
-    loop();
   })();
 
   /* ---------------------------------------------------------------- Magnético */
@@ -249,15 +256,15 @@
       cards.forEach(c => c.classList.toggle('is-on', c.classList.contains('pv--' + row.dataset.preview)));
     }));
     list.addEventListener('pointerleave', () => { on = false; pv.classList.remove('is-on'); });
+    let looping = false;
     const loop = () => {
-      if (on) {
-        px = lerp(px, x, reduced ? 1 : 0.14); py = lerp(py, y, reduced ? 1 : 0.14);
-        pv.style.left = px + 'px'; pv.style.top = py + 'px';
-        pv.style.rotate = (reduced ? 0 : clamp((x - px) * 0.08, -12, 12)) + 'deg';
-      }
+      if (!on) { looping = false; return; }
+      px = lerp(px, x, reduced ? 1 : 0.14); py = lerp(py, y, reduced ? 1 : 0.14);
+      pv.style.left = px + 'px'; pv.style.top = py + 'px';
+      pv.style.rotate = (reduced ? 0 : clamp((x - px) * 0.08, -12, 12)) + 'deg';
       requestAnimationFrame(loop);
     };
-    loop();
+    list.addEventListener('pointerover', () => { if (on && !looping) { looping = true; requestAnimationFrame(loop); } });
   })();
 
   /* ---------------------------------------------- Todo lo que depende del scroll */
@@ -285,54 +292,56 @@
     onScroll();
   }
 
+  // Primero se leen todas las medidas y después se escribe: así el navegador
+  // no tiene que recalcular el diseño varias veces en cada fotograma.
   function onScroll() {
+    /* --- Lectura --- */
     const y = scrollY;
     const dy = y - lastY; lastY = y;
     const docH = document.documentElement.scrollHeight - vh;
+    let underTheme = 'dark', current = null;
+    if (nav) {
+      const under = themed.find(el => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+      if (under) underTheme = under.dataset.theme;
+      navLinks.forEach(a => {
+        if (a.pathname !== location.pathname) return;
+        const sec = document.getElementById(a.hash.slice(1)); if (!sec) return;
+        const r = sec.getBoundingClientRect();
+        if (r.top <= vh * 0.4 && r.bottom > vh * 0.4) current = a;
+      });
+    }
+    const words = wordBlocks.map(({ el, words: w }) => {
+      const r = el.getBoundingClientRect();
+      const p = reduced ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      return Math.round(p * w.length);
+    });
+    const procP = (proc && track && procDist > 0) ? clamp(-proc.getBoundingClientRect().top / procDist) : null;
+    const trioT = trio ? (reduced ? 1 : clamp((vh - trio.getBoundingClientRect().top) / (vh * 0.8))) : null;
+    let footP = null;
+    if (footerWord) { const r = footerWord.getBoundingClientRect(); footP = reduced ? 1 : clamp((vh - r.top) / (r.height * 1.1)); }
+
+    /* --- Escritura --- */
     if (progress) progress.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
     mVel += dy * 0.06;
-
     if (nav) {
       nav.classList.toggle('is-scrolled', y > 20);
       if (!body.classList.contains('menu-open')) {
         if (dy > 4 && y > 240) nav.classList.add('is-hidden');
         else if (dy < -4) nav.classList.remove('is-hidden');
       }
-      const under = themed.find(el => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
-      nav.dataset.theme = under ? under.dataset.theme : 'dark';
-      let current = null;
-      navLinks.forEach(a => {
-        if (a.pathname !== location.pathname) return;
-        const s = document.getElementById(a.hash.slice(1)); if (!s) return;
-        const r = s.getBoundingClientRect();
-        if (r.top <= vh * 0.4 && r.bottom > vh * 0.4) current = a;
-      });
+      if (nav.dataset.theme !== underTheme) nav.dataset.theme = underTheme;
       navLinks.forEach(a => a.classList.toggle('is-current', a === current));
     }
-
-    wordBlocks.forEach(({ el, words }) => {
-      const r = el.getBoundingClientRect();
-      const p = reduced ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
-      const n = Math.round(p * words.length);
-      for (let i = 0; i < words.length; i++) words[i].classList.toggle('is-on', i < n);
+    wordBlocks.forEach(({ words: w }, k) => {
+      const n = words[k];
+      for (let i = 0; i < w.length; i++) w[i].classList.toggle('is-on', i < n);
     });
-
-    if (proc && track && procDist > 0) {
-      const r = proc.getBoundingClientRect();
-      const p = clamp(-r.top / procDist);
-      track.style.transform = `translate3d(${-p * procDist}px,0,0)`;
-      if (procBar) procBar.style.setProperty('--p', p.toFixed(4));
+    if (procP !== null) {
+      track.style.transform = `translate3d(${-procP * procDist}px,0,0)`;
+      if (procBar) procBar.style.setProperty('--p', procP.toFixed(4));
     }
-
-    if (trio) {
-      const r = trio.getBoundingClientRect();
-      trio.style.setProperty('--t', reduced ? 1 : clamp((vh - r.top) / (vh * 0.8)).toFixed(3));
-    }
-
-    if (footerWord) {
-      const r = footerWord.getBoundingClientRect();
-      footerWord.style.setProperty('--p', reduced ? 1 : clamp((vh - r.top) / (r.height * 1.1)).toFixed(4));
-    }
+    if (trioT !== null) trio.style.setProperty('--t', trioT.toFixed(3));
+    if (footP !== null) footerWord.style.setProperty('--p', footP.toFixed(4));
   }
 
   let ticking = false;
@@ -347,21 +356,24 @@
   // Marquesina con la inercia del scroll
   (() => {
     if (!marquee) return;
-    let last = performance.now(), visible = true, pos = 0;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(marquee);
+    if (reduced) return;
+    let last = 0, visible = false, pos = 0, half = 0, looping = false;
+    const measure = () => { half = marquee.scrollWidth / 2; };
+    measure();
+    addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     const loop = (now) => {
-      const dt = Math.min(64, now - last); last = now;
-      if (visible && !reduced) {
-        const half = marquee.scrollWidth / 2;
-        mVel *= 0.9;
-        pos -= (0.06 + Math.abs(mVel) * 0.02) * dt * (mVel < -0.5 ? -1 : 1);
-        if (pos <= -half) pos += half;
-        if (pos > 0) pos -= half;
-        marquee.style.transform = `translate3d(${pos}px,0,0)`;
-      }
+      if (!visible || document.hidden) { looping = false; return; }
+      const dt = last ? Math.min(64, now - last) : 16; last = now;
+      mVel *= 0.9;
+      pos -= (0.06 + Math.abs(mVel) * 0.02) * dt * (mVel < -0.5 ? -1 : 1);
+      if (half > 0) { if (pos <= -half) pos += half; if (pos > 0) pos -= half; }
+      marquee.style.transform = `translate3d(${pos}px,0,0)`;
       requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    const kick = () => { if (visible && !looping && !document.hidden) { looping = true; last = 0; requestAnimationFrame(loop); } };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(marquee);
+    document.addEventListener('visibilitychange', kick);
   })();
 
   // Piezas de la cabecera de "Sobre Noba" que siguen al ratón
@@ -430,21 +442,39 @@
   })();
 
   /* ------------------------------------------------------- Envío de formularios */
-  async function sendForm(fields, subject) {
+  // Envía un formulario. Protegido contra bots (campo trampa), envíos dobles,
+  // falta de conexión y esperas infinitas.
+  let sending = false;
+  async function sendForm(fields, subject, form) {
     const key = (CONFIG.web3formsKey || '').trim();
     const email = (CONFIG.email || '').trim();
+    const trap = form && form.querySelector('[name="botcheck"]');
+    if (trap && trap.checked) return 'sent'; // un robot ha marcado el campo oculto: no se envía nada
+    if (sending) throw new Error('busy');
+    // Textos limpios y con longitud máxima
+    const clean = {};
+    Object.entries(fields).forEach(([k, v]) => { clean[k] = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 5000); });
+    subject = String(subject).replace(/[\r\n]+/g, ' ').slice(0, 150);
     if (key) {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, subject, from_name: 'Web de Noba', ...fields })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === false) throw new Error(data.message || 'Error');
-      return 'sent';
+      if (navigator.onLine === false) { const er = new Error('offline'); er.offline = true; throw er; }
+      sending = true;
+      const ctrl = 'AbortController' in window ? new AbortController() : null;
+      const timer = setTimeout(() => ctrl && ctrl.abort(), 20000);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: key, subject, from_name: 'Web de Noba', botcheck: '', ...clean }),
+          signal: ctrl ? ctrl.signal : undefined,
+          referrerPolicy: 'strict-origin-when-cross-origin'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || 'Error');
+        return 'sent';
+      } finally { clearTimeout(timer); sending = false; }
     }
     if (email) {
-      const text = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const text = Object.entries(clean).map(([k, v]) => `${k}: ${v}`).join('\n').slice(0, 1800);
       location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
       return 'mailto';
     }
@@ -484,11 +514,12 @@
       const chips = $$('.chip[aria-pressed="true"]', contactForm).map(c => c.dataset.chip).join(', ') || '-';
       const nombre = String(d.get('nombre')).trim();
       const btn = $('[type="submit"]', contactForm);
+      if (btn.disabled) return;
       btn.disabled = true;
       status.className = 'form__status';
       status.textContent = T('Enviando…', 'Sending…');
       try {
-        const how = await sendForm({ name: nombre, email: d.get('email'), replyto: d.get('email'), negocio: d.get('negocio') || '-', necesita: chips, mensaje: d.get('mensaje'), idioma: lang }, T('Nuevo contacto · ', 'New contact · ') + nombre);
+        const how = await sendForm({ name: nombre, email: d.get('email'), replyto: d.get('email'), negocio: d.get('negocio') || '-', necesita: chips, mensaje: d.get('mensaje'), idioma: lang }, T('Nuevo contacto · ', 'New contact · ') + nombre, contactForm);
         status.className = 'form__status is-ok';
         status.textContent = how === 'mailto'
           ? T(`¡Gracias, ${nombre}! Se ha abierto tu correo con el mensaje preparado.`, `Thanks, ${nombre}! Your email app has opened with the message ready.`)
@@ -497,7 +528,9 @@
         $$('.chip', contactForm).forEach(c => c.setAttribute('aria-pressed', 'false'));
       } catch (err) {
         status.className = 'form__status is-error';
-        status.textContent = T('No se ha podido enviar. Inténtalo de nuevo o escríbenos por WhatsApp.', 'It could not be sent. Please try again or message us on WhatsApp.');
+        status.textContent = err && err.offline
+          ? T('Parece que no tienes conexión. Revísala y vuelve a intentarlo.', 'You seem to be offline. Check your connection and try again.')
+          : T('No se ha podido enviar. Inténtalo de nuevo o escríbenos por WhatsApp.', 'It could not be sent. Please try again or message us on WhatsApp.');
       }
       btn.disabled = false;
     });
